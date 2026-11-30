@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const { rateLimit } = require("express-rate-limit");
 const { z } = require("zod");
 
@@ -8,6 +8,8 @@ const {
 } = require("../services/admin-auth");
 
 const router = express.Router();
+const runtime = require("../config/runtime");
+const { verifyAdminMfa } = require("../services/admin-mfa");
 
 const lifetime = 30 * 60 * 1000;
 
@@ -23,9 +25,10 @@ router.use((req,res,next) => {
     res.set("Cache-Control","no-store");
 
     if (
-        process.env.NODE_ENV !== "development" ||
-        req.socket.remoteAddress !== "127.0.0.1" ||
-        req.get("host") !== "127.0.0.1:3200"
+        (runtime.production
+    ? (!req.secure || req.get("host") !== new URL(runtime.origin).host)
+    : (req.socket.remoteAddress !== "127.0.0.1" ||
+       req.get("host") !== new URL(runtime.origin).host))
     ) {
         return res.status(403).json({
             success:false
@@ -35,7 +38,7 @@ router.use((req,res,next) => {
     if (
         req.method !== "GET" &&
         (
-            req.get("origin") !== "http://127.0.0.1:3200" ||
+            req.get("origin") !== require("../config/runtime").origin ||
             !req.is("application/json")
         )
     ) {
@@ -49,7 +52,8 @@ router.use((req,res,next) => {
 
 const loginSchema = z.object({
     contact:z.string().min(7).max(254),
-    password:z.string().min(16).max(144)
+    password:z.string().min(16).max(144),
+    code:z.string().regex(/^[0-9]{6}$/).optional()
 }).strict();
 
 async function requireAdmin(req,res,next) {
@@ -61,6 +65,7 @@ async function requireAdmin(req,res,next) {
         if (
             !session ||
             !session.adminId ||
+            (runtime.production && process.env.ADMIN_MFA_REQUIRED !== "false" && session.adminMfaVerified !== true) ||
             session.userId ||
             !Number.isSafeInteger(session.adminAuthenticatedAt) ||
             session.adminAuthenticatedAt > Date.now() ||
@@ -73,7 +78,7 @@ async function requireAdmin(req,res,next) {
 
         const admin = await getAdmin(session.adminId);
 
-        if (!admin) {
+        if (!admin || admin.status !== "active" || admin.role !== "super_admin") {
             return res.status(403).json({
                 success:false
             });
@@ -107,10 +112,26 @@ router.post("/login",loginLimiter,async(req,res) => {
             parsed.data.password
         );
 
-        if (!admin) {
+        if (!admin || admin.status !== "active" || admin.role !== "super_admin") {
             return res.status(401).json({
                 success:false
             });
+        }
+
+        let mfaVerified = false;
+
+        if ((runtime.production && process.env.ADMIN_MFA_REQUIRED !== "false") || parsed.data.code) {
+
+            mfaVerified = await verifyAdminMfa(
+                admin.id,
+                parsed.data.code
+            );
+
+            if (!mfaVerified) {
+                return res.status(401).json({
+                    success:false
+                });
+            }
         }
 
         await new Promise((resolve,reject) => {
@@ -122,7 +143,7 @@ router.post("/login",loginLimiter,async(req,res) => {
 
         req.session.adminId = admin.id;
         req.session.adminAuthenticatedAt = Date.now();
-        req.session.adminMfaVerified = false;
+        req.session.adminMfaVerified = mfaVerified;
         req.session.cookie.maxAge = lifetime;
 
         await new Promise((resolve,reject) => {
@@ -135,7 +156,7 @@ router.post("/login",loginLimiter,async(req,res) => {
         return res.json({
             success:true,
             role:admin.role,
-            developmentOnly:true
+            developmentOnly:!runtime.production
         });
 
     } catch {
@@ -154,7 +175,7 @@ router.get("/me",requireAdmin,(req,res) => {
             role:req.admin.role,
             status:req.admin.status
         },
-        developmentOnly:true
+        developmentOnly:!runtime.production
     });
 });
 

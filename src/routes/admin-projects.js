@@ -23,7 +23,7 @@ module.exports=function(router){
 
     function writeGuard(req,res,next){
 
-        if(req.get("origin")!=="http://127.0.0.1:3200" ||
+        if(req.get("origin") !== require("../config/runtime").origin ||
            !req.is("application/json")){
 
             return res.sendStatus(403);

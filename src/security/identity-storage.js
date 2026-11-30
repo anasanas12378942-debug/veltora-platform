@@ -1,10 +1,10 @@
-﻿const crypto = require("node:crypto");
+const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const sharp = require("sharp");
 
 const storage = path.resolve(
-    __dirname,"../../storage/identity"
+    require("../config/storage").identity
 );
 
 const maximumSize = 2*1024*1024;

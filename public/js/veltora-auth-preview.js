@@ -140,7 +140,7 @@
             if (
                 !isRegister &&
                 response.status === 401 &&
-                location.origin === "http://127.0.0.1:3200" &&
+                (location.protocol === "https:" || location.origin === "http://127.0.0.1:3200") &&
                 payload.password.length >= 16
             ) {
 
@@ -164,7 +164,7 @@
                     if (
                         adminData.success === true &&
                         adminData.role === "super_admin" &&
-                        adminData.developmentOnly === true
+                        typeof adminData.developmentOnly === "boolean"
                     ) {
                         password.value = "";
 

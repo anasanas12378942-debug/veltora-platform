@@ -4,15 +4,17 @@ const { adminPool } = require("../database/admin-connection");
 const { getAdmin } = require("../services/admin-auth");
 
 const router = express.Router();
+const runtime = require("../config/runtime");
 
 router.use(async (req,res,next) => {
 
     res.set("Cache-Control","no-store");
 
     if (
-        process.env.NODE_ENV !== "development" ||
-        req.socket.remoteAddress !== "127.0.0.1" ||
-        req.get("host") !== "127.0.0.1:3200"
+        (runtime.production
+    ? (!req.secure || req.get("host") !== new URL(runtime.origin).host)
+    : (req.socket.remoteAddress !== "127.0.0.1" ||
+       req.get("host") !== new URL(runtime.origin).host))
     ) {
         return res.sendStatus(403);
     }
@@ -22,6 +24,7 @@ router.use(async (req,res,next) => {
     if (
         !session ||
         !session.adminId ||
+        (runtime.production && process.env.ADMIN_MFA_REQUIRED !== "false" && session.adminMfaVerified !== true) ||
         session.userId ||
         !Number.isSafeInteger(session.adminAuthenticatedAt) ||
         session.adminAuthenticatedAt > Date.now() ||

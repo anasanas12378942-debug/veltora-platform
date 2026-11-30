@@ -9,7 +9,7 @@ module.exports = function(router) {
         res.set("Cache-Control","no-store");
 
         if(req.method !== "GET" &&
-            (req.get("origin") !== "http://127.0.0.1:3200" ||
+            (req.get("origin") !== require("../config/runtime").origin ||
              !req.is("application/json"))) {
             return res.status(403).json({success:false});
         }

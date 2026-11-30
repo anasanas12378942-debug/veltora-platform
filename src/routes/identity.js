@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const multer = require("multer");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -103,7 +103,7 @@ router.get("/status",requireMember,async(req,res) => {
 function validateUploadRequest(req,res,next) {
 
     if (
-        req.get("origin") !== "http://127.0.0.1:3200" ||
+        req.get("origin") !== require("../config/runtime").origin ||
         !req.is("multipart/form-data")
     ) {
         return res.status(403).json({
@@ -229,8 +229,7 @@ router.post(
 
                 await fs.unlink(
                     path.resolve(
-                        __dirname,
-                        "../../storage/identity",
+                        require("../config/storage").identity,
                         documentId+".enc"
                     )
                 ).catch(() => {

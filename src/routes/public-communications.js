@@ -23,7 +23,7 @@ router.use((req,res,next)=>{
     }
 
     if(req.method!=="GET"&&(
-        req.get("origin")!=="http://127.0.0.1:3200"||
+        req.get("origin") !== require("../config/runtime").origin||
         !req.is("application/json")
     )){
         return res.sendStatus(403);

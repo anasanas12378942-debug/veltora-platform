@@ -9,7 +9,7 @@ module.exports = function(router) {
     function validateWrite(req,res,next) {
 
         if (
-            req.get("origin") !== "http://127.0.0.1:3200" ||
+            req.get("origin") !== require("../config/runtime").origin ||
             !req.is("application/json")
         ) {
             return res.sendStatus(403);

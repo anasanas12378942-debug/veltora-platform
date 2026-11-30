@@ -1,24 +1,31 @@
-﻿const { Pool } = require("pg");
+"use strict";
 
-if (
-    process.env.DB_NAME !== "veltora" ||
-    process.env.DB_USER !== "veltora_app" ||
-    process.env.DB_HOST !== "127.0.0.1"
-) {
-    throw new Error("INVALID VELTORA DATABASE CONFIGURATION");
+const { Pool } = require("pg");
+const runtime = require("../config/runtime");
+
+const encoded = process.env.DB_PASSWORD_BASE64;
+
+if (!encoded) {
+    throw new Error("DATABASE PASSWORD MISSING");
+}
+
+const password = Buffer.from(encoded, "base64").toString("utf8");
+
+if (!password) {
+    throw new Error("INVALID DATABASE PASSWORD");
 }
 
 const pool = new Pool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 5432),
-    database: process.env.DB_NAME,
-    user: process.env.DB_USER,
-    password: Buffer.from(
-        process.env.DB_PASSWORD_BASE64,
-        "base64"
-    ).toString("utf8"),
-    max: 10,
-    connectionTimeoutMillis: 5000,
+    host: runtime.databaseHost,
+    port: runtime.databasePort,
+    database: runtime.databaseName,
+    user: runtime.databaseUser,
+    password,
+    ssl: runtime.production
+        ? { rejectUnauthorized: true }
+        : false,
+    max: runtime.production ? 5 : 10,
+    connectionTimeoutMillis: 10000,
     idleTimeoutMillis: 30000
 });
 
@@ -34,8 +41,8 @@ async function healthCheck() {
     `);
 
     return (
-        result.rows[0].database === "veltora" &&
-        result.rows[0].username === "veltora_app"
+        result.rows[0].database === runtime.databaseName &&
+        result.rows[0].username === runtime.databaseUser
     );
 }
 

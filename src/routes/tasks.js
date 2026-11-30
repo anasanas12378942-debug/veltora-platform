@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const { z } = require("zod");
 const { rateLimit } = require("express-rate-limit");
 const { pool } = require("../database/connection");
@@ -90,7 +90,7 @@ router.post("/complete",rateLimit({
 }),async(req,res)=>{
 
     if (
-        req.get("origin")!=="http://127.0.0.1:3200" ||
+        req.get("origin") !== require("../config/runtime").origin ||
         !req.is("application/json")
     ) {
         return res.sendStatus(403);
