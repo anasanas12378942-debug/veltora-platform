@@ -5,7 +5,7 @@ const helmet = require("helmet");
 const path = require("path");
 
 const runtime = require("./config/runtime");
-const privateAccess = require("./middleware/private-access");
+
 const { healthCheck } = require("./database/connection");
 
 const app = express();
@@ -71,39 +71,6 @@ app.use((req, res, next) => {
     next();
 });
 
-const publicPages = new Set([
-    "/",
-    "/index.html",
-    "/login.html",
-    "/register.html",
-    "/forgot-password.html",
-    "/terms.html",
-    "/privacy.html",
-    "/financial-policy.html",
-    "/investment-policy.html",
-    "/aml-policy.html",
-    "/account-closure.html",
-    "/about.html",
-    "/faq.html",
-    "/contact.html"
-]);
-
-app.use((req,res,next) => {
-
-    const publicAsset =
-        /^\/(?:css|js|images|assets|fonts)\//i.test(req.path) &&
-        /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?|gif)$/i.test(req.path);
-
-    if (
-        ["GET","HEAD"].includes(req.method) &&
-        (publicPages.has(req.path) || publicAsset)
-    ) {
-        return next();
-    }
-
-    return privateAccess(req,res,next);
-});
-
 app.use(express.json({limit:"32kb"}));
 
 const sessionMiddleware = require("./security/session");
@@ -149,7 +116,7 @@ async function startServer() {
     console.log("VELTORA SERVER ONLINE");
     console.log("ENVIRONMENT:", runtime.environment);
     console.log("PORT:", runtime.port);
-    console.log("PRIVATE ACCESS:", runtime.production ? "ENABLED" : "LOCAL");
+    console.log("ACCESS MODE: NORMAL ACCOUNT LOGIN");
 });
 }
 
