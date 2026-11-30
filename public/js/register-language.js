@@ -21,7 +21,7 @@
       faq: "Frequently Asked Questions",
       about: "About Us",
       support: "Contact Us",
-      phonePlaceholder: "Enter your phone number",
+      phonePlaceholder: "00963912345678",
       emailPlaceholder: "Enter your email address"
     },
 
@@ -46,7 +46,7 @@
       faq: "الأسئلة الشائعة",
       about: "من نحن",
       support: "تواصل معنا",
-      phonePlaceholder: "أدخل رقم هاتفك",
+      phonePlaceholder: "00963912345678",
       emailPlaceholder: "أدخل بريدك الإلكتروني"
     }
   };

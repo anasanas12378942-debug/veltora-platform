@@ -8,6 +8,12 @@
 
     function authenticated(role) {
 
+        if (role === "super_admin") {
+            location.replace("/api/admin/management/dashboard");
+            return;
+        }
+
+
         form.hidden = true;
         logout.hidden = false;
 

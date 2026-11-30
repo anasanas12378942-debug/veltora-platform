@@ -13,7 +13,11 @@ const contactSchema = z.string()
     .max(254);
 
 function normalizeContact(value) {
-    const contact = contactSchema.parse(value);
+    let contact = contactSchema.parse(value);
+
+    if (contact.startsWith("00") && !contact.includes("@")) {
+        contact = "+" + contact.slice(2);
+    }
 
     if (contact.includes("@")) {
         return {
