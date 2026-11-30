@@ -14,6 +14,25 @@
     let busy = false;
     let feeBps = null;
     let pendingOperation = null;
+    let pendingWithdrawal = false;
+    let withdrawableCents = 0n;
+    let walletLoaded = false;
+
+    async function refreshWithdrawalBalance() {
+        if(admin) return;
+
+        walletLoaded = false;
+
+        const data = await api("/overview");
+
+        const available = BigInt(data.balance.available_cents);
+
+        withdrawableCents = available > 65000n
+            ? available - 65000n
+            : 0n;
+
+        walletLoaded = true;
+    }
 
     function money(value) {
         const n = BigInt(value || "0");
@@ -79,6 +98,13 @@
         if(!Array.isArray(items)) {
             throw new Error("Unsupported requests response");
         }
+
+        pendingWithdrawal = items.some(item =>
+            (item.request_type || item.type) === "withdrawal" &&
+            ["pending","approved"].includes(item.status)
+        );
+
+        await refreshWithdrawalBalance();
 
         rows.replaceChildren();
 
@@ -218,6 +244,17 @@
         const estimate = root.querySelector("[data-estimate]");
 
         function updateEstimate() {
+
+            const withdrawal = type.value === "withdrawal";
+
+            amount.min = withdrawal ? "50" : "1";
+            amount.max = withdrawal ? "500" : "1000000";
+
+            if(withdrawal && pendingWithdrawal) {
+                estimate.textContent =
+                    "An unresolved withdrawal request already exists. / لديك طلب سحب قيد المعالجة.";
+                return;
+            }
             try {
                 const value = cents(amount.value);
 
@@ -248,6 +285,34 @@
 
             run(async() => {
                 const value = cents(amount.value);
+
+                if(type.value === "withdrawal") {
+
+                    if(value < 5000n || value > 50000n) {
+                        throw new Error(
+                            "Withdrawal amount must be between $50 and $500. / مبلغ السحب يجب أن يكون بين 50 و500 دولار."
+                        );
+                    }
+
+                    await refreshWithdrawalBalance();
+
+                    if(!walletLoaded) {
+                        throw new Error("Balance unavailable. / تعذر تحميل الرصيد.");
+                    }
+
+                    if(pendingWithdrawal) {
+                        throw new Error(
+                            "An unresolved withdrawal request already exists. / لديك طلب سحب قيد المعالجة."
+                        );
+                    }
+
+                    if(value > withdrawableCents) {
+                        throw new Error(
+                            "Insufficient withdrawable balance / الرصيد غير كافٍ للسحب. المتاح: "+
+                            money(withdrawableCents)
+                        );
+                    }
+                }
 
                 if(value<100n || value>100000000n) {
                     throw new Error("Amount outside permitted range");
