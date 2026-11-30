@@ -71,7 +71,38 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(privateAccess);
+const publicPages = new Set([
+    "/",
+    "/index.html",
+    "/login.html",
+    "/register.html",
+    "/forgot-password.html",
+    "/terms.html",
+    "/privacy.html",
+    "/financial-policy.html",
+    "/investment-policy.html",
+    "/aml-policy.html",
+    "/account-closure.html",
+    "/about.html",
+    "/faq.html",
+    "/contact.html"
+]);
+
+app.use((req,res,next) => {
+
+    const publicAsset =
+        /^\/(?:css|js|images|assets|fonts)\//i.test(req.path) &&
+        /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?|gif)$/i.test(req.path);
+
+    if (
+        ["GET","HEAD"].includes(req.method) &&
+        (publicPages.has(req.path) || publicAsset)
+    ) {
+        return next();
+    }
+
+    return privateAccess(req,res,next);
+});
 
 app.use(express.json({limit:"32kb"}));
 
