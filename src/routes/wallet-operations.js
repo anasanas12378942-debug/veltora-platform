@@ -1,7 +1,19 @@
 const { pool } = require("../database/connection");
 const { z } = require("zod");
 
+const { rateLimit } = require("express-rate-limit");
+
+const walletWriteLimiter = rateLimit({
+    windowMs: 60000,
+    limit: 10,
+    standardHeaders: "draft-7",
+    legacyHeaders: false
+});
+
 module.exports = function(router) {
+
+    router.use("/requests/create", walletWriteLimiter);
+    router.use("/requests/cancel", walletWriteLimiter);
 
     router.get("/financial-policy", async(req,res) => {
         try {
@@ -32,6 +44,19 @@ module.exports = function(router) {
                 operationId:z.string().uuid(),
                 amountCents:z.string().regex(/^[1-9]\d{0,8}$/)
             }).strict().parse(req.body);
+
+            if (data.type === "withdrawal") {
+    const amount = BigInt(data.amountCents);
+
+    if (amount < 5000n || amount > 50000n) {
+        return res.status(400).json({
+            success: false,
+            code: "WITHDRAWAL_LIMIT",
+            minimumCents: 5000,
+            maximumCents: 50000
+        });
+    }
+}
 
             const sql = data.type === "deposit"
                 ? "SELECT finance.member_create_deposit_request($1,$2,$3) AS id"
@@ -64,6 +89,8 @@ module.exports = function(router) {
                 type:z.enum(["deposit","withdrawal"]),
                 requestId:z.string().uuid()
             }).strict().parse(req.body);
+
+            
 
             const sql = data.type === "deposit"
                 ? "SELECT finance.member_cancel_deposit_request($1,$2) AS changed"

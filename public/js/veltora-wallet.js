@@ -91,12 +91,12 @@
 
         if(id("walletAvailable")){
             id("walletAvailable").textContent=
-                money(balance.available_cents);
+                money(Math.max(0,Number(balance.available_cents)-65000));
         }
 
         if(id("walletReserved")){
             id("walletReserved").textContent=
-                money(balance.reserved_cents);
+                money(Number(balance.reserved_cents)+Math.min(65000,Math.max(0,Number(balance.available_cents))));
         }
 
         const history=id("walletHistory");
