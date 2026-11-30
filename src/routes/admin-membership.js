@@ -67,7 +67,7 @@ module.exports=function(router){
         try {
 
             const result=await adminPool.query(
-                "SELECT membership.admin_review_join_request($1,$2,$3,$4,$5) AS reviewed",
+                "SELECT membership.review_and_activate($1,$2,$3,$4,$5) AS reviewed",
                 [
                     req.admin.id,
                     data.requestId,
