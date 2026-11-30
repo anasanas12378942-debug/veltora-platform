@@ -1,0 +1,466 @@
+/* A.T.B. AI - Independent Floating Assistant */
+
+body > #atbAiLauncher,
+body > #atbAiPanel {
+    --ai-gradient: linear-gradient(110deg,
+        #70edff, #8daaff, #d6c4ff);
+    --ai-border: rgba(141, 170, 255, .30);
+    box-sizing: border-box !important;
+    font-family: inherit;
+}
+
+/* Floating robot */
+
+body > #atbAiLauncher {
+    position: fixed !important;
+    inset: auto 22px 30px auto !important;
+    width: 90px !important;
+    height: 90px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 2px solid #bca4ff !important;
+    background: #080f1e !important;
+    display: block !important;
+    overflow: hidden !important;
+    cursor: pointer;
+    z-index: 99990 !important;
+    box-shadow: 0 0 25px #8daaff88;
+    animation: atbAiFloat 3s ease-in-out infinite;
+}
+
+body > #atbAiLauncher::before,
+body > #atbAiLauncher::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+}
+
+body > #atbAiLauncher img {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    transform: none !important;
+}
+
+/* Independent chat window */
+
+body > #atbAiPanel {
+    position: fixed !important;
+    inset: auto 22px 140px auto !important;
+    width: 410px !important;
+    max-width: calc(100vw - 32px) !important;
+    height: 570px !important;
+    max-height: calc(100vh - 165px) !important;
+    max-height: calc(100dvh - 165px) !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    background: #0b1425 !important;
+    border: 2px solid #8daaffaa !important;
+    border-radius: 24px !important;
+    box-shadow:
+        0 20px 70px #000b,
+        0 0 28px #8daaff44 !important;
+    overflow: hidden !important;
+    direction: rtl;
+    color: #fff !important;
+    z-index: 99991 !important;
+    isolation: isolate;
+    transform: none !important;
+    animation: atbAiAppear .25s ease-out;
+}
+
+body > #atbAiPanel[hidden] {
+    display: none !important;
+}
+
+body > #atbAiPanel::before,
+body > #atbAiPanel::after {
+    content: none !important;
+    display: none !important;
+}
+
+#atbAiPanel * {
+    box-sizing: border-box !important;
+}
+
+/* Header */
+
+#atbAiPanel .atb-ai-header {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    gap: 12px;
+    padding: 14px !important;
+    margin: 0 !important;
+    background: linear-gradient(
+        120deg, #203457, #25203e
+    ) !important;
+    border-bottom: 1px solid var(--ai-border);
+}
+
+#atbAiPanel .atb-ai-avatar {
+    position: relative !important;
+    width: 64px !important;
+    height: 64px !important;
+    flex: 0 0 64px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: 2px solid #bca4ff;
+    box-shadow: 0 0 18px #8daaff88;
+}
+
+#atbAiPanel .atb-ai-avatar::before,
+#atbAiPanel .atb-ai-avatar::after {
+    content: none !important;
+    display: none !important;
+}
+
+#atbAiPanel .atb-ai-avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+}
+
+#atbAiPanel .atb-ai-title {
+    flex: 1;
+    min-width: 0;
+}
+
+#atbAiPanel .atb-ai-title strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 900;
+    background: var(--ai-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent !important;
+}
+
+#atbAiPanel .atb-ai-title small {
+    color: #d6c4ff !important;
+    font-size: 12px;
+}
+
+#atbAiPanel #atbAiClose {
+    position: static !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+    background: #ffffff10 !important;
+    border: 1px solid #ffffff22 !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Messages */
+
+#atbAiPanel #atbAiMessages {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 14px !important;
+    gap: 12px;
+    overscroll-behavior: contain;
+    background: #0b1425 !important;
+}
+
+#atbAiPanel .atb-ai-message {
+    max-width: 92%;
+    padding: 12px 15px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+#atbAiPanel .atb-ai-message.bot {
+    align-self: flex-start;
+    background: linear-gradient(
+        135deg, #192d49, #25223e
+    ) !important;
+    border: 1px solid #8daaff55;
+    color: #edf5ff !important;
+}
+
+#atbAiPanel .atb-ai-message.user {
+    align-self: flex-end;
+    background: linear-gradient(
+        120deg, #29476b, #39365e
+    ) !important;
+    color: #fff !important;
+}
+
+#atbAiPanel .atb-ai-message a {
+    display: block;
+    margin-top: 8px;
+    color: #70edff !important;
+    font-weight: bold;
+}
+
+#atbAiPanel .atb-ai-bot-picture {
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 1px solid #bca4ff;
+    margin-bottom: 8px;
+    box-shadow: 0 0 12px #8daaff66;
+}
+
+/* Quick questions */
+
+#atbAiPanel .atb-ai-quick {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, 36px) !important;
+    grid-auto-columns: max-content !important;
+    flex: 0 0 auto !important;
+    gap: 7px;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #8daaff66 transparent;
+    overscroll-behavior-x: contain;
+    background: #101c30 !important;
+    border-top: 1px solid var(--ai-border);
+}
+
+#atbAiPanel .atb-ai-quick button {
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    padding: 7px 13px !important;
+    border-radius: 12px !important;
+    background: #8daaff15 !important;
+    border: 1px solid #8daaff55 !important;
+    color: #dce8ff !important;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Input */
+
+#atbAiPanel #atbAiForm {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 60px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    gap: 8px;
+    background: #101c30 !important;
+    border-top: 1px solid var(--ai-border);
+}
+
+#atbAiPanel #atbAiInput {
+    display: block !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    background: #080f1e !important;
+    border: 1px solid var(--ai-border) !important;
+    border-radius: 14px !important;
+    color: #fff !important;
+    font-size: 16px;
+    outline: none;
+}
+
+#atbAiPanel #atbAiInput:focus {
+    border-color: #70edff !important;
+}
+
+#atbAiPanel #atbAiSend {
+    position: static !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: var(--ai-gradient) !important;
+    color: #081323 !important;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#atbAiPanel button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* Thinking animation */
+
+#atbAiPanel .atb-ai-thinking,
+#atbAiPanel.atb-ai-busy .atb-ai-avatar,
+body > #atbAiLauncher.atb-ai-busy {
+    animation: atbAiThinking 1s infinite;
+}
+
+@keyframes atbAiFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 18px #8daaff55;
+    }
+
+    50% {
+        transform: translateY(-4px);
+        box-shadow: 0 0 32px #bca4ff99;
+    }
+}
+
+@keyframes atbAiThinking {
+    0%, 100% {
+        box-shadow: 0 0 10px #8daaff55;
+    }
+
+    50% {
+        box-shadow: 0 0 28px #bca4ffbb;
+    }
+}
+
+@keyframes atbAiAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    body > #atbAiLauncher {
+        inset: auto 15px calc(
+            95px + env(safe-area-inset-bottom, 0px)
+        ) auto !important;
+        width: 72px !important;
+        height: 72px !important;
+    }
+
+    body > #atbAiPanel {
+        inset: auto 12px calc(
+            180px + env(safe-area-inset-bottom, 0px)
+        ) 12px !important;
+        width: auto !important;
+        max-width: none !important;
+        height: 530px !important;
+        max-height: calc(
+            100vh - 200px -
+            env(safe-area-inset-bottom, 0px)
+        ) !important;
+        max-height: calc(
+            100dvh - 200px -
+            env(safe-area-inset-bottom, 0px)
+        ) !important;
+        border-radius: 22px !important;
+    }
+
+    #atbAiPanel .atb-ai-avatar {
+        width: 52px !important;
+        height: 52px !important;
+        flex-basis: 52px !important;
+    }
+
+    #atbAiPanel .atb-ai-header {
+        padding: 10px !important;
+    }
+
+    #atbAiPanel .atb-ai-title strong {
+        font-size: 19px;
+    }
+
+    #atbAiPanel .atb-ai-quick {
+        grid-template-rows: repeat(2, 34px) !important;
+        gap: 5px;
+        padding: 8px !important;
+    }
+
+    #atbAiPanel .atb-ai-quick button {
+        min-height: 34px !important;
+        font-size: 11px;
+        padding: 5px 10px !important;
+    }
+
+    #atbAiPanel #atbAiMessages {
+        padding: 10px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > #atbAiLauncher,
+    body > #atbAiPanel,
+    #atbAiPanel * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ATB AI - Launcher Isolation */
+html body button#atbAiLauncher {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    clip-path: circle(50%);
+    background-image: none !important;
+}
+
+html body button#atbAiLauncher::before,
+html body button#atbAiLauncher::after {
+    content: none !important;
+    display: none !important;
+    visibility: hidden !important;
+    animation: none !important;
+}
+
+html body button#atbAiLauncher img {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+
+/* ATB AI - Final Launcher Fix */
+html body #atbAiLauncher {
+    box-shadow: none !important;
+    outline: none !important;
+    animation: none !important;
+    filter: none !important;
+    clip-path: circle(50%) !important;
+    border-radius: 50% !important;
+}

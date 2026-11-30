@@ -1,0 +1,227 @@
+﻿/* A.T.B. — IMMERSIVE DIGITAL WORLD PREVIEW */
+
+body:has(.atb-digital-universe) {
+  background: #030916;
+}
+
+body:has(.atb-digital-universe) .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 850px;
+  padding: 440px 20px 85px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 25%, #123d7566, transparent 58%),
+    linear-gradient(180deg, #030916, #061327 75%, #030916);
+}
+
+body:has(.atb-digital-universe) .hero-content {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 900px);
+  max-width: 900px;
+  text-align: center;
+}
+
+body:has(.atb-digital-universe) .hero-content h1 {
+  font-size: clamp(36px, 5vw, 70px);
+  line-height: 1.3;
+  letter-spacing: -1px;
+  color: #fff;
+  text-shadow: 0 0 35px #188bff55;
+}
+
+body:has(.atb-digital-universe) .hero-content p {
+  max-width: 620px;
+  margin: 20px auto;
+  color: #b9d4ee;
+}
+
+body:has(.atb-digital-universe) .hero-actions {
+  justify-content: center;
+}
+
+body:has(.atb-digital-universe) .hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.atb-digital-universe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, #1369b52b, transparent 55%),
+    transparent;
+  isolation: isolate;
+}
+
+.atb-digital-universe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #b9efff99 1px, transparent 2px);
+  background-size: 79px 87px;
+  opacity: .18;
+  transform: none;
+}
+
+.atb-digital-globe {
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  width: min(70vw, 570px);
+  height: min(70vw, 570px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 35% 27%, #66dfff35, transparent 35%),
+    radial-gradient(circle at 55% 55%, #0d3975, #020a19 72%);
+  border: 1px solid #4bcfff88;
+  box-shadow:
+    inset -55px -35px 85px #000c,
+    inset 20px 15px 55px #5deaff30,
+    0 0 55px #178dff44,
+    0 0 150px #1679e922;
+  animation: none;
+  display: grid;
+  place-items: center;
+}
+
+.atb-digital-globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 29px,
+      #5cdbff20 30px 31px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 34px,
+      #5cdbff20 35px 36px
+    );
+  box-shadow: none;
+  transform: none;
+  animation: atbWorldSpin 55s linear infinite;
+}
+
+.atb-digital-globe::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  border: 1px solid #5ce4ff55;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #3bcaff33;
+  transform: rotate(-28deg) scaleY(.42);
+}
+
+.atb-digital-logo {
+  position: relative;
+  z-index: 3;
+  color: white;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow:
+    0 0 18px #70e8ff,
+    0 0 50px #168dff,
+    0 0 100px #168dff;
+}
+
+.atb-digital-orbit {
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  width: min(90vw, 760px);
+  height: min(90vw, 760px);
+  border: 1px solid #57cfff33;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: none;
+}
+
+.atb-digital-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  border: 1px dashed #70e5ff44;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  animation: atbWorldSpin 70s linear infinite reverse;
+}
+
+@keyframes atbWorldSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+body:has(.atb-digital-universe) .yasmin-market-motion,
+body:has(.atb-digital-universe) .home-visuals {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  body:has(.atb-digital-universe) .hero {
+    min-height: 690px;
+    padding: 340px 18px 55px;
+  }
+
+  .atb-digital-globe {
+    top: 28%;
+    width: 310px;
+    height: 310px;
+    max-width: 85vw;
+    max-height: 85vw;
+  }
+
+  .atb-digital-orbit {
+    top: 28%;
+    width: 370px;
+    height: 370px;
+    max-width: 100vw;
+    max-height: 100vw;
+  }
+
+  body:has(.atb-digital-universe) .hero-content h1 {
+    font-size: clamp(30px, 8vw, 43px);
+  }
+
+  .atb-digital-globe::before {
+    animation-duration: 90s;
+  }
+
+  .atb-digital-orbit::before {
+    animation-duration: 110s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atb-digital-globe::before,
+  .atb-digital-orbit::before {
+    animation: none !important;
+  }
+}

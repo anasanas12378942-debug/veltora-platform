@@ -1,0 +1,117 @@
+﻿#atb-ios-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%,
+    #163354 0%, #080f20 42%, #020409 85%);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: opacity .55s ease, visibility .55s ease;
+}
+
+#atb-ios-splash.atb-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.atb-splash-emblem {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  display: grid;
+  place-items: center;
+  animation: atbAppear 1s ease both;
+}
+
+.atb-splash-emblem img {
+  width: 128px;
+  height: 128px;
+  border-radius: 30px;
+  box-shadow: 0 0 45px #70edff45;
+}
+
+.atb-splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #e4faff;
+  border-right-color: #70edff;
+  filter: drop-shadow(0 0 9px #70edff);
+  animation: atbOrbit 1.8s linear infinite;
+}
+
+.atb-splash-title {
+  margin: 32px 0 10px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 9px;
+  color: #fff;
+  text-shadow: 0 0 25px #70edff80;
+  animation: atbAppear 1.2s ease both;
+}
+
+.atb-splash-tagline {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #b6d6ef;
+  text-align: center;
+  animation: atbAppear 1.5s ease both;
+}
+
+.atb-splash-loader {
+  width: 120px;
+  height: 3px;
+  margin-top: 40px;
+  border-radius: 10px;
+  background: #ffffff15;
+  overflow: hidden;
+}
+
+.atb-splash-loader::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, #70edff, #fff);
+  animation: atbLoading 1.2s ease-in-out infinite;
+}
+
+.atb-splash-footer {
+  position: absolute;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #8199b5;
+}
+
+@keyframes atbOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes atbAppear {
+  from { opacity: 0; transform: translateY(12px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes atbLoading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #atb-ios-splash,
+  #atb-ios-splash *,
+  .atb-splash-loader::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

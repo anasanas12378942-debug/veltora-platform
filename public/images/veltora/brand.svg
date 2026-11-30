@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160">
+  <image href="logo.svg" x="10" y="10"
+         width="140" height="140"/>
+
+  <text x="180" y="86"
+        font-family="Arial, sans-serif"
+        font-size="54"
+        font-weight="700"
+        letter-spacing="9"
+        fill="#D4AF37">VELTORA</text>
+
+  <text x="183" y="118"
+        font-family="Arial, sans-serif"
+        font-size="15"
+        letter-spacing="2"
+        fill="#F5F1E8">Building Value. Shaping Tomorrow.</text>
+</svg>

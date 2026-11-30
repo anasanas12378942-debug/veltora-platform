@@ -1,0 +1,74 @@
+
+/* VELTORA SIGNATURE IDENTITY */
+
+body.vex .vex-logo {
+    width:120px;
+    height:120px;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    animation:none;
+}
+
+body.vex .vex-logo img {
+    width:105px;
+    height:105px;
+    filter:drop-shadow(0 10px 20px #0009)
+           drop-shadow(0 0 15px #d4af3733);
+}
+
+body.vex .royal-emblem {
+    width:200px;
+    height:200px;
+    left:55px;
+}
+
+body.vex .royal-emblem::before,
+body.vex .royal-emblem::after {
+    display:none;
+}
+
+body.vex .royal-emblem img {
+    width:170px;
+    height:170px;
+    animation:signatureFloat 6s ease-in-out infinite;
+    filter:drop-shadow(0 15px 25px #0009)
+           drop-shadow(0 0 22px #d4af3744);
+}
+
+body.vex .vrt-brand img {
+    width:48px;
+    height:48px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 8px #d4af3755);
+}
+
+body.vex .vex-nav-brand strong {
+    color:#f3ddb0;
+    font-size:22px;
+    letter-spacing:5px;
+}
+
+@keyframes signatureFloat {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-5px)}
+}
+
+@media(max-width:850px) {
+    body.vex .royal-emblem {
+        display:none;
+    }
+}
+
+@media(max-width:700px) {
+    body.vex .vrt-brand img {
+        width:30px;
+        height:30px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body.vex .royal-emblem img {
+        animation:none!important;
+    }
+}

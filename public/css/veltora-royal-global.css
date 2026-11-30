@@ -1,0 +1,535 @@
+
+/* VELTORA ROYAL GLOBAL DESIGN */
+
+body.vrg {
+    --royal-gold:#e7c77f;
+    --royal-green:#65e8b3;
+    --royal-blue:#9bbfff;
+    --royal-purple:#c8afff;
+    --royal-red:#ff929d;
+    --royal-surface:#151920;
+    color:#f5f1e8;
+}
+
+body.vrg.member-body {
+    background:
+        radial-gradient(ellipse at 10% 5%,#30271d,transparent 35%),
+        radial-gradient(ellipse at 90% 90%,#142823,transparent 40%),
+        #080a0e;
+}
+
+.vrg [hidden] {
+    display:none!important;
+}
+
+.vrg .member-header,
+.vrg .auth-header,
+.vrg .navigation {
+    background:linear-gradient(110deg,#20232b,#0d1016);
+    border-bottom:1px solid #e7c77f55;
+    box-shadow:0 12px 35px #0006;
+    min-height:84px;
+    backdrop-filter:blur(20px);
+}
+
+.vrg .member-header,
+.vrg .auth-header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:12px 25px;
+}
+
+.vrg .brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.vrg .brand img {
+    width:55px;
+    height:55px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px #d4af3755);
+}
+
+.vrg .brand span {
+    font-size:clamp(17px,2.4vw,27px);
+    font-weight:900;
+    letter-spacing:4px;
+    background:linear-gradient(120deg,#ad813b,#fff3cb,#d4af37);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.vrg .language-button,
+.vrg .vrg-menu,
+.vrg .auth-header-actions a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:46px;
+    padding:11px 15px;
+    border-radius:14px;
+    background:linear-gradient(145deg,#2b303a,#14171e);
+    color:#f0d9a1;
+    border:1px solid #e7c77f55;
+    box-shadow:0 6px 18px #0004;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.vrg .vrg-menu {
+    display:none;
+}
+
+.vrg-icon {
+    width:24px;
+    height:24px;
+    flex-shrink:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.vrg .member-layout {
+    grid-template-columns:265px minmax(0,1fr);
+}
+
+.vrg .member-sidebar {
+    position:sticky;
+    top:84px;
+    align-self:start;
+    max-height:calc(100vh - 84px);
+    overflow:auto;
+    padding:20px 14px;
+    background:linear-gradient(165deg,#1c2028,#0c0e13);
+    border-inline-end:1px solid #d4af3740;
+}
+
+.vrg .member-sidebar a {
+    min-height:57px;
+    border-radius:14px;
+    padding:13px;
+    margin-bottom:9px;
+    color:#cdd0d7;
+    font-weight:600;
+}
+
+.vrg .member-sidebar .member-icon {
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    color:var(--room-color,#e7c77f);
+    background:#ffffff07;
+    border:1px solid #ffffff12;
+}
+
+.vrg .member-sidebar svg {
+    filter:drop-shadow(0 0 6px currentColor);
+}
+
+.vrg .member-sidebar a.active,
+.vrg .member-sidebar a[aria-current="page"] {
+    background:linear-gradient(110deg,#ffffff06,#ffffff12);
+    border-color:var(--room-color,#e7c77f);
+    color:white;
+}
+
+.vrg .member-main {
+    padding:30px;
+    max-width:1600px;
+    width:100%;
+    margin:auto;
+}
+
+.vrg .member-banner,
+html[dir="rtl"] .vrg .member-banner {
+    min-height:225px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding:35px;
+    padding-inline-end:210px;
+    border-radius:26px;
+    background:
+        radial-gradient(circle at 85% 50%,#d4af3720,transparent 40%),
+        linear-gradient(125deg,#252a33,#101319);
+    border:1px solid #e7c77f70;
+    box-shadow:0 18px 40px #0005;
+}
+
+.vrg .member-banner h1 {
+    color:#fff;
+    font-weight:800;
+    text-shadow:0 0 25px #ffffff18;
+}
+
+.vrg .member-banner p {
+    color:#c8cbd2;
+}
+
+.vrg-banner-logo {
+    position:absolute;
+    inset-inline-end:35px;
+    top:50%;
+    transform:translateY(-50%);
+    width:155px;
+    height:155px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 25px #d4af3744);
+    pointer-events:none;
+}
+
+.vrg .member-grid,
+.vrg .wallet-grid,
+.vrg .vpwr-stats {
+    gap:20px;
+}
+
+.vrg .member-card,
+.vrg .wallet-panel,
+.vrg .signal-panel,
+.vrg .vpwr-panel,
+.vrg .vfo-panel,
+.vrg .vs-panel,
+.vrg .vc-panel,
+.vrg .veltora-project-panel,
+.vrg .veltora-card,
+.vrg .market-panel {
+    border:1px solid #ffffff1b;
+    border-radius:23px;
+    background:linear-gradient(145deg,#242932,#11141a);
+    box-shadow:0 15px 40px #0005,inset 0 1px 0 #ffffff0d;
+}
+
+.vrg .member-card {
+    position:relative;
+    overflow:hidden;
+    padding:26px;
+    border-bottom:2px solid #e7c77f80;
+}
+
+.vrg .member-card:nth-child(2) {
+    border-bottom-color:#65e8b3;
+}
+
+.vrg .member-card:nth-child(3) {
+    border-bottom-color:#9bbfff;
+}
+
+.vrg .member-value,
+.vrg #walletTotal {
+    color:#65e8b3;
+    font-size:clamp(28px,4vw,40px);
+    font-weight:800;
+    text-shadow:0 0 18px #65e8b325;
+}
+
+.vrg #walletAvailable {
+    color:#65e8b3;
+}
+
+.vrg #walletReserved {
+    color:#ffbf70;
+}
+
+.vrg .digital-card {
+    min-height:230px;
+    background:
+        repeating-linear-gradient(120deg,transparent 0 25px,#ffffff03 26px 27px),
+        linear-gradient(125deg,#101318,#42351f,#15191f);
+    border:1px solid #e7c77f99;
+    box-shadow:0 18px 45px #0005;
+    border-radius:25px;
+}
+
+.vrg .digital-card img {
+    width:85px;
+    filter:drop-shadow(0 0 15px #d4af3755);
+}
+
+.vrg .member-section h2 {
+    color:#f5f1e8;
+    font-weight:700;
+}
+
+.vrg .project-image {
+    border-radius:17px;
+}
+
+.vrg .member-notice {
+    background:#ffffff04;
+    border-color:#ffffff16;
+}
+
+.vrg .veltora-notification-bell {
+    width:49px;
+    height:49px;
+    border-radius:15px;
+    background:linear-gradient(145deg,#392f20,#17191e);
+    border:1px solid #e7c77f77;
+    color:#ffe2a0;
+    font-size:0;
+    box-shadow:0 0 20px #d4af3722;
+}
+
+.vrg .veltora-notification-bell svg {
+    filter:drop-shadow(0 0 7px #d4af3777);
+}
+
+.vrg .veltora-notification-count {
+    color:#fff;
+    background:linear-gradient(145deg,#ff647b,#b91d3d);
+    border:2px solid #15171c;
+    font-size:11px;
+}
+
+.vrg .veltora-notification-bell.vrg-in-header {
+    position:relative;
+    inset:auto;
+    margin:0;
+    flex-shrink:0;
+}
+
+.vrg-header-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+body.vrg.auth-page {
+    background:
+        radial-gradient(ellipse at 50% 10%,#59442555,transparent 50%),
+        linear-gradient(120deg,#080a0ef5,#11151ee8),
+        url("/images/veltora/architecture/tower-01.jpg") center/cover fixed;
+}
+
+.vrg .auth-card,
+.vrg .identity-card {
+    background:linear-gradient(145deg,#252a33,#11141a);
+    border:1px solid #e7c77f66;
+    border-radius:28px;
+    box-shadow:0 25px 80px #0009,0 0 40px #d4af3715;
+}
+
+.vrg .auth-logo {
+    width:115px;
+    height:115px;
+    object-fit:contain;
+    animation:vrgFloat 6s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px #d4af3755);
+}
+
+.vrg .auth-card h1 {
+    color:#fff;
+}
+
+.vrg .auth-field input,
+.vrg .auth-field select {
+    background:#0b0e14;
+    border:1px solid #ffffff25;
+    border-radius:13px;
+    min-height:54px;
+}
+
+.vrg .auth-field input:focus,
+.vrg .auth-field select:focus {
+    border-color:#e7c77f;
+    box-shadow:0 0 20px #d4af3725;
+}
+
+.vrg .auth-submit,
+.vrg .gold-button,
+.vrg .veltora-button {
+    background:linear-gradient(120deg,#b38a45,#f7dda0,#d4af65);
+    color:#16130e;
+    border:1px solid #ffe4a8;
+    border-radius:13px;
+    font-weight:800;
+    box-shadow:0 7px 25px #d4af3725;
+}
+
+.vrg .identity-top {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.vrg .identity-top img {
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.vrg .identity-top strong {
+    color:#e7c77f;
+    letter-spacing:3px;
+}
+
+.vrg :focus-visible {
+    outline:2px solid #f5d992;
+    outline-offset:3px;
+}
+
+@keyframes vrgFloat {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-5px)}
+}
+
+@media(max-width:900px) {
+
+    .vrg .member-layout {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .vrg .member-header {
+        padding:10px 12px;
+        min-height:76px;
+    }
+
+    .vrg .member-sidebar {
+        display:none;
+        position:fixed;
+        inset-inline-start:0;
+        top:76px;
+        bottom:0;
+        width:min(290px,85vw);
+        max-height:none;
+        z-index:99;
+        overflow:auto;
+        box-shadow:0 20px 50px #000a;
+    }
+
+    .vrg.vrg-menu-open .member-sidebar {
+        display:block;
+    }
+
+    .vrg .vrg-menu {
+        display:inline-flex;
+        width:44px;
+        padding:10px;
+    }
+
+    .vrg .member-main {
+        padding:18px;
+    }
+
+    .vrg .brand img {
+        width:42px;
+        height:42px;
+    }
+
+    .vrg .brand span {
+        font-size:18px;
+        letter-spacing:2px;
+    }
+
+    .vrg .member-banner,
+    html[dir="rtl"] .vrg .member-banner {
+        min-height:180px;
+        padding:25px;
+        padding-inline-end:120px;
+    }
+
+    .vrg-banner-logo {
+        width:90px;
+        height:90px;
+        inset-inline-end:20px;
+    }
+}
+
+@media(max-width:550px) {
+
+    .vrg .member-main {
+        padding:12px;
+    }
+
+    .vrg .member-header {
+        gap:6px;
+    }
+
+    .vrg-header-actions {
+        gap:6px;
+    }
+
+    .vrg .member-header .brand span {
+        font-size:13px;
+        letter-spacing:1px;
+    }
+
+    .vrg .member-header .brand img {
+        width:32px;
+        height:32px;
+    }
+
+    .vrg .language-button {
+        min-height:39px;
+        padding:8px;
+        font-size:12px;
+    }
+
+    .vrg .veltora-notification-bell {
+        width:39px;
+        height:39px;
+        padding:7px;
+    }
+
+    .vrg .vrg-menu {
+        width:39px;
+        min-height:39px;
+    }
+
+    .vrg .member-banner,
+    html[dir="rtl"] .vrg .member-banner {
+        padding:22px;
+        padding-inline-end:85px;
+    }
+
+    .vrg-banner-logo {
+        width:65px;
+        height:65px;
+        inset-inline-end:12px;
+    }
+
+    .vrg .member-card {
+        padding:20px;
+    }
+
+    .vrg .auth-header {
+        padding:12px;
+        gap:8px;
+    }
+
+    .vrg .auth-header-actions {
+        gap:6px;
+    }
+
+    .vrg .auth-header-actions a {
+        padding:8px;
+        min-height:39px;
+        font-size:12px;
+    }
+
+    .vrg .auth-card {
+        padding:25px 20px;
+    }
+
+    .vrg .auth-logo {
+        width:95px;
+        height:95px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .vrg .auth-logo {
+        animation:none!important;
+    }
+}

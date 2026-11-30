@@ -1,0 +1,134 @@
+﻿* {
+    box-sizing:border-box;
+}
+
+body {
+    min-height:100vh;
+    margin:0;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:
+        radial-gradient(ellipse at top,#35291a,#08090b 65%);
+    color:#f5f1e8;
+    font-family:Arial,sans-serif;
+}
+
+.identity-card {
+    width:min(100%,520px);
+    padding:30px;
+    background:#15171c;
+    border:1px solid #80662e;
+    border-radius:24px;
+    box-shadow:0 20px 70px #0009;
+    text-align:center;
+}
+
+.identity-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.identity-top strong {
+    color:#d4af37;
+    letter-spacing:4px;
+    font-size:22px;
+}
+
+.identity-icon {
+    font-size:48px;
+    margin:30px auto 15px;
+    filter:drop-shadow(0 0 15px #d4af3766);
+}
+
+h1 {
+    color:#f1d58a;
+    font-size:26px;
+}
+
+p {
+    color:#b9b5ac;
+    line-height:1.8;
+}
+
+.identity-status {
+    padding:18px;
+    margin:20px 0;
+    border:1px solid #d4af3755;
+    background:#d4af370b;
+    border-radius:12px;
+    color:#f1d58a;
+}
+
+.upload-area {
+    display:grid;
+    gap:14px;
+    padding:24px 12px;
+    border:1px dashed #d4af37;
+    border-radius:16px;
+    background:#08090b;
+    cursor:pointer;
+}
+
+.upload-icon {
+    font-size:32px;
+}
+
+.upload-area span {
+    color:#b9b5ac;
+}
+
+input[type=file] {
+    width:100%;
+    color:#f5f1e8;
+}
+
+button {
+    cursor:pointer;
+    border-radius:10px;
+    padding:12px;
+    font-weight:bold;
+}
+
+.gold-button {
+    width:100%;
+    margin-top:18px;
+    background:linear-gradient(135deg,#f1d58a,#b88645);
+    color:#08090b;
+    border:0;
+}
+
+.secondary-button,
+#languageButton {
+    background:transparent;
+    color:#d4af37;
+    border:1px solid #80662e;
+}
+
+.secondary-button {
+    margin:5px;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.identity-notice {
+    font-size:12px;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+@media(max-width:480px) {
+    .identity-card {
+        padding:20px;
+    }
+
+    h1 {
+        font-size:22px;
+    }
+}

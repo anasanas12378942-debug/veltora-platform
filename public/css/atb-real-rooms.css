@@ -1,0 +1,37 @@
+/* A.T.B. REAL ROOMS / structural rebuild */
+body.atb-rebuilt{--copper:#e7a66a;--copper2:#ffcf97;--ink:#050c17;--panel:#0e1b2b;--edge:rgba(235,173,107,.25);background:radial-gradient(ellipse at 10% 10%,rgba(217,117,39,.14),transparent 42%),radial-gradient(ellipse at 85% 75%,rgba(30,95,125,.18),transparent 40%),#050c17!important;color:#f3e9dd!important;min-height:100vh;font-family:Tahoma,Arial,sans-serif}
+body.atb-rebuilt::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)}
+body.atb-rebuilt .atb-rebuilt-header{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:17px clamp(16px,4vw,60px)!important;background:rgba(5,12,23,.94)!important;border-bottom:1px solid var(--edge)!important;box-shadow:0 10px 40px #0005!important}
+body.atb-rebuilt .atb-rebuilt-brand{display:flex;align-items:center;gap:13px;text-decoration:none!important;color:var(--copper2)!important}
+.atb-brand-orbit{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--copper);border-radius:50%;font-size:28px;color:var(--copper2);box-shadow:0 0 28px #d9914b66,inset 0 0 18px #d9914b44;animation:atb-orbit 16s linear infinite}
+@keyframes atb-orbit{to{transform:rotate(360deg)}}
+body.atb-rebuilt .atb-rebuilt-brand strong{color:var(--copper2)!important;font-size:25px;letter-spacing:2px}
+body.atb-rebuilt .atb-rebuilt-brand small{color:#c4a88b!important}
+.atb-room-shell{position:relative;z-index:1;display:grid;grid-template-columns:255px minmax(0,1fr);gap:28px;max-width:1600px;margin:0 auto;padding:26px clamp(14px,3vw,44px) 40px;align-items:start}
+.atb-room-sidebar{position:sticky;top:22px;padding:25px 15px;border-radius:25px;background:linear-gradient(160deg,rgba(23,40,58,.98),rgba(8,17,29,.98))!important;border:1px solid var(--edge);box-shadow:0 22px 65px #0007, inset 0 1px #ffffff15;max-height:calc(100vh - 42px);overflow:auto}
+.atb-sidebar-eyebrow{color:#ba8c62;font-size:10px;letter-spacing:2px;text-align:center;direction:ltr}.atb-sidebar-title{text-align:center;color:var(--copper2)!important;font-size:22px;margin:15px 0 25px}
+body.atb-rebuilt .atb-room-nav{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important;padding:0!important;grid-template-columns:none!important}
+body.atb-rebuilt .atb-room-navlink,body.atb-rebuilt .atb-room-entry{display:block!important;padding:13px 16px!important;border:1px solid transparent!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;color:#e8e4df!important;text-decoration:none!important;text-align:right!important;font-weight:700!important;font-size:14px!important;transition:transform .2s,background .2s,border-color .2s!important;box-shadow:none!important}
+body.atb-rebuilt .atb-room-navlink:hover,body.atb-rebuilt .atb-room-entry:hover{transform:translateX(-4px)!important;border-color:var(--edge)!important;background:rgba(217,149,82,.16)!important;color:var(--copper2)!important}
+body.atb-rebuilt .atb-room-entry{margin-top:12px!important;background:linear-gradient(110deg,#55331f,#251d1a)!important;border-color:var(--edge)!important}
+body.atb-rebuilt .atb-room-main{max-width:none!important;width:100%!important;margin:0!important;padding:5px 0 20px!important;min-width:0}
+body.atb-rebuilt .atb-room-main h1{font-size:clamp(27px,3vw,43px)!important;line-height:1.25;color:var(--copper2)!important;text-shadow:0 0 24px #c87a3c3d}
+body.atb-rebuilt .atb-room-main h2,body.atb-rebuilt .atb-room-main h3{color:#f5c28d!important}
+body.atb-rebuilt .atb-room-main p,body.atb-rebuilt .atb-room-main small{color:#c4cbd2!important}
+body.atb-rebuilt .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+body.atb-rebuilt .dash-card,body.atb-rebuilt .admin-card,body.atb-rebuilt #dashboardTaskProgress,body.atb-rebuilt #lastLoginCard,body.atb-rebuilt #dailyTaskSummary,body.atb-rebuilt .atb-admin-feature,body.atb-rebuilt .atb-power-card{background:linear-gradient(140deg,rgba(26,46,66,.98),rgba(11,23,38,.98))!important;border:1px solid var(--edge)!important;border-radius:22px!important;padding:25px!important;box-shadow:0 16px 38px #0006,inset 0 1px #ffffff12!important;color:#f5ede5!important;transition:transform .22s,border-color .22s!important}
+body.atb-rebuilt .dash-card:hover,body.atb-rebuilt .admin-card:hover{transform:translateY(-5px);border-color:#d89c65!important}
+body.atb-rebuilt .account-balance-card{grid-column:1/-1!important;background:radial-gradient(circle at 20% 20%,rgba(235,154,78,.22),transparent 50%),linear-gradient(135deg,#38271f,#112638)!important;text-align:right!important}
+body.atb-rebuilt .account-balance-card h2{color:var(--copper2)!important;font-size:clamp(30px,4vw,53px)!important}
+body.atb-rebuilt .account-balance-card small{color:var(--copper2)!important}
+body.atb-rebuilt .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+body.atb-rebuilt .admin-card strong{color:var(--copper2)!important;font-size:38px!important}
+body.atb-rebuilt .atb-room-main .btn,body.atb-rebuilt .atb-room-main button,body.atb-rebuilt .atb-rebuilt-header button,body.atb-rebuilt .atb-admin-feature a{background:linear-gradient(125deg,#ad6933,#f3b573)!important;color:#121014!important;border:1px solid #ffd49e!important;border-radius:12px!important;font-weight:800!important;box-shadow:0 5px 22px #cc87494a!important;text-decoration:none!important}
+body.atb-rebuilt #dashboardProgressBar{background:linear-gradient(90deg,#b36e39,#ffc78a)!important}
+body.atb-rebuilt .atb-room-main a:not(.btn){color:var(--copper2)}
+body.atb-rebuilt footer{position:relative;z-index:1;background:#091421!important;border-top:1px solid var(--edge)!important;color:#c6b6a7!important}
+body.atb-rebuilt footer a{color:#e9b987!important}
+body.atb-rebuilt .atb-room-main .admin-links{display:none!important}
+@media(max-width:950px){.atb-room-shell{grid-template-columns:1fr;gap:16px}.atb-room-sidebar{position:static;max-height:none}.atb-room-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.atb-room-sidebar .atb-room-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:540px){body.atb-rebuilt .dash-grid,body.atb-rebuilt .admin-grid{grid-template-columns:1fr!important}.atb-room-sidebar .atb-room-nav{grid-template-columns:1fr!important}.atb-room-shell{padding:14px 10px}.atb-room-sidebar{padding:18px 12px}}
+@media(prefers-reduced-motion:reduce){.atb-brand-orbit{animation:none!important}body.atb-rebuilt *{transition:none!important}}

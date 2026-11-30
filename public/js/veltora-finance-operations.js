@@ -1,0 +1,291 @@
+(() => {
+    const root = document.getElementById("veltoraFinanceOperations");
+    if(!root) return;
+
+    const admin = root.dataset.admin === "true";
+    const base = admin
+        ? "/api/admin/management/finance"
+        : "/api/wallet";
+
+    const status = root.querySelector("[data-status]");
+    const rows = root.querySelector("[data-rows]");
+    const form = root.querySelector("form");
+
+    let busy = false;
+    let feeBps = null;
+    let pendingOperation = null;
+
+    function money(value) {
+        const n = BigInt(value || "0");
+        const a = n < 0n ? -n : n;
+        return (n < 0n ? "-" : "") +
+            "$"+(a/100n)+"."+
+            String(a%100n).padStart(2,"0");
+    }
+
+    function cents(value) {
+        if(!/^\d{1,7}(\.\d{1,2})?$/.test(value)) {
+            throw new Error("Invalid amount");
+        }
+
+        const [whole,fraction=""] = value.split(".");
+        return BigInt(whole)*100n +
+            BigInt(fraction.padEnd(2,"0"));
+    }
+
+    async function api(path,body) {
+        const options = {
+            credentials:"same-origin",
+            cache:"no-store"
+        };
+
+        if(body !== undefined) {
+            options.method = "POST";
+            options.headers = {"Content-Type":"application/json"};
+            options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(base+path,options);
+        const data = await response.json();
+
+        if(!response.ok || data.success === false) {
+            throw new Error("Request failed / تعذر تنفيذ الطلب");
+        }
+
+        return data;
+    }
+
+    function line(card,text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        card.appendChild(p);
+    }
+
+    function button(card,title,action) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = title;
+        b.onclick = () => run(action);
+        card.appendChild(b);
+    }
+
+    async function refresh() {
+        const data = await api("/requests");
+
+        const items = Array.isArray(data)
+            ? data
+            : data.requests || data.rows;
+
+        if(!Array.isArray(items)) {
+            throw new Error("Unsupported requests response");
+        }
+
+        rows.replaceChildren();
+
+        for(const item of items) {
+            const id = item.request_id || item.id;
+            const type = item.request_type || item.type;
+
+            const card = document.createElement("div");
+            card.className = "vfo-card";
+
+            line(card,
+                type === "deposit"
+                    ? "Deposit / إيداع"
+                    : "Withdrawal / سحب"
+            );
+
+            line(card,money(item.amount_cents));
+            line(card,"Status / الحالة: "+item.status);
+            line(card,String(item.created_at || ""));
+
+            if(admin) {
+                line(card,"Member: "+String(item.member_id || ""));
+            }
+
+            if(item.status === "pending") {
+
+                if(admin) {
+                    for(const decision of ["approved","rejected"]) {
+
+                        button(card,
+                            decision === "approved"
+                                ? "موافقة اختبارية"
+                                : "رفض الطلب",
+                            async() => {
+
+                                const note = prompt("ملاحظة المراجعة");
+                                if(!note || note.trim().length<3) return;
+
+                                let reference;
+
+                                if(type === "deposit" &&
+                                    decision === "approved") {
+                                    reference = prompt("مرجع اختباري يبدأ بـ TEST-");
+                                    if(!reference) return;
+                                }
+
+                                if(!confirm("تأكيد مراجعة الطلب؟")) return;
+
+                                await api("/requests/review",{
+                                    type,
+                                    requestId:id,
+                                    decision,
+                                    note,
+                                    reference
+                                });
+
+                                await refresh();
+                            }
+                        );
+                    }
+                } else {
+                    button(card,"Cancel / إلغاء",async() => {
+                        if(!confirm("Cancel request / إلغاء الطلب؟")) return;
+
+                        await api("/requests/cancel",{
+                            type,requestId:id
+                        });
+
+                        await refresh();
+                    });
+                }
+            }
+
+            if(admin && item.status === "approved") {
+                button(card,"تنفيذ التسوية الاختبارية",async() => {
+
+                    const reference = prompt(
+                        "أدخل مرجع التسوية الاختباري TEST-"
+                    );
+
+                    if(!reference) return;
+
+                    if(!/^TEST-[A-Za-z0-9_-]{6,190}$/.test(reference)) {
+                        throw new Error("مرجع اختباري غير صالح");
+                    }
+
+                    if(!confirm("تأكيد تسجيل القيد الاختباري؟")) return;
+
+                    await api("/requests/settle",{
+                        requestId:id,
+                        reference
+                    });
+
+                    await refresh();
+                });
+            }
+
+            if(item.status === "settled") {
+                line(card,"Test settlement completed / تمت التسوية الاختبارية");
+            }
+
+            rows.appendChild(card);
+        }
+
+        if(!items.length) {
+            rows.textContent = "No requests / لا توجد طلبات";
+        }
+    }
+
+    async function run(action) {
+        if(busy) return;
+        busy = true;
+
+        root.querySelectorAll("button").forEach(
+            b => b.disabled = true
+        );
+
+        status.textContent = "Processing / جاري التنفيذ";
+
+        try {
+            await action();
+            status.textContent = "Updated / تم التحديث";
+        } catch(e) {
+            status.textContent = e.message;
+        } finally {
+            busy = false;
+
+            root.querySelectorAll("button").forEach(
+                b => b.disabled = false
+            );
+        }
+    }
+
+    if(form) {
+        const amount = form.querySelector("[name=amount]");
+        const type = form.querySelector("[name=type]");
+        const estimate = root.querySelector("[data-estimate]");
+
+        function updateEstimate() {
+            try {
+                const value = cents(amount.value);
+
+                if(type.value === "withdrawal") {
+                    if(feeBps === null) {
+                        estimate.textContent = "Fee unavailable";
+                        return;
+                    }
+
+                    const fee = (value*feeBps+5000n)/10000n;
+
+                    estimate.textContent =
+                        "Fee / الرسوم: "+money(fee)+
+                        " | Net / الصافي: "+money(value-fee);
+                } else {
+                    estimate.textContent = money(value);
+                }
+            } catch {
+                estimate.textContent = "";
+            }
+        }
+
+        amount.addEventListener("input",updateEstimate);
+        type.addEventListener("change",updateEstimate);
+
+        form.addEventListener("submit",event => {
+            event.preventDefault();
+
+            run(async() => {
+                const value = cents(amount.value);
+
+                if(value<100n || value>100000000n) {
+                    throw new Error("Amount outside permitted range");
+                }
+
+                const key = type.value+":"+value;
+
+                if(!pendingOperation || pendingOperation.key !== key) {
+                    pendingOperation = {
+                        key,
+                        id:crypto.randomUUID()
+                    };
+                }
+
+                await api("/requests/create",{
+                    type:type.value,
+                    amountCents:value.toString(),
+                    operationId:pendingOperation.id
+                });
+
+                pendingOperation = null;
+                form.reset();
+                updateEstimate();
+                await refresh();
+            });
+        });
+
+        run(async() => {
+            const data = await api("/financial-policy");
+            feeBps = BigInt(data.policy.withdrawalFeeBps);
+            await refresh();
+        });
+
+    } else {
+        run(refresh);
+    }
+
+    root.querySelector("[data-refresh]").onclick =
+        () => run(refresh);
+
+})();

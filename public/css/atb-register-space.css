@@ -1,0 +1,100 @@
+#atbRegisterSpace {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;direction:ltr;}
+#atbRegisterSpace ~ .auth-wrap {position:relative;z-index:1;}
+#atbRegisterSpace .atbs-halo {position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#459dff26,transparent 65%);animation:atbsPulse 6s ease-in-out infinite;}
+#atbRegisterSpace .atbs-globe {position:absolute;right:3%;top:25%;width:clamp(130px,19vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid #70edff;overflow:hidden;background:radial-gradient(circle at 32% 28%,#70edff55,#132541 65%,#080b20);box-shadow:0 0 45px #459dff88,inset 0 0 35px #70edff66;}
+#atbRegisterSpace .atbs-globe i {position:absolute;inset:0;border:1px solid #8daaff99;border-radius:50%;animation:atbsSpin 9s linear infinite;}
+#atbRegisterSpace .atbs-globe i:nth-child(2){animation-delay:-3s;}
+#atbRegisterSpace .atbs-globe i:nth-child(3){animation-delay:-6s;}
+#atbRegisterSpace .atbs-globe b,#atbRegisterSpace .atbs-globe em{position:absolute;left:0;right:0;height:45%;border:1px solid #8daaff99;border-radius:50%;top:27%;}
+#atbRegisterSpace .atbs-globe em{height:75%;top:12%;}
+#atbRegisterSpace .atbs-globe:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 38%,#fff 0 2px,#70edff 3px,transparent 8px),radial-gradient(circle at 72% 60%,#fff 0 2px,#70edff 3px,transparent 8px),radial-gradient(circle at 54% 22%,#fff 0 2px,#70edff 3px,transparent 8px);animation:atbsPulse 3s infinite;}
+#atbRegisterSpace .atbs-orbit{position:absolute;right:1%;top:23%;width:23vw;aspect-ratio:1;border:2px dashed #8daaff88;border-radius:50%;animation:atbsOrbit 24s linear infinite;}
+#atbRegisterSpace .atbs-icons{position:absolute;left:3%;top:17%;width:20%;display:grid;justify-items:center;gap:26px;}
+#atbRegisterSpace .atbs-tile{width:110px;height:110px;display:grid;place-content:center;justify-items:center;gap:8px;border:1px solid #8daaff99;border-radius:25px;background:linear-gradient(145deg,#193b62,#10162d);color:#e8faff;box-shadow:0 0 25px #459dff66;animation:atbsFloat 5s ease-in-out infinite;}
+#atbRegisterSpace .atbs-tile:nth-child(2){animation-delay:-1.7s;margin-left:40px;}
+#atbRegisterSpace .atbs-tile:nth-child(3){animation-delay:-3.4s;}
+#atbRegisterSpace svg{width:48px;height:48px;filter:drop-shadow(0 0 7px #8daaff);}
+#atbRegisterSpace .atbs-tile span{font:700 9px Arial,sans-serif;letter-spacing:1px;}
+#atbRegisterSpace .atbs-wordmark{position:absolute;right:5%;top:65%;font:900 clamp(25px,4vw,65px) Georgia,serif;letter-spacing:8px;color:#70edff66;text-shadow:0 0 25px #70edff;}
+@keyframes atbsSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@keyframes atbsOrbit{to{transform:rotate(360deg)}}
+@keyframes atbsFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg);box-shadow:0 0 38px #70edff99}}
+@keyframes atbsPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:1100px){#atbRegisterSpace .atbs-globe,#atbRegisterSpace .atbs-orbit,#atbRegisterSpace .atbs-icons,#atbRegisterSpace .atbs-wordmark{display:none}}
+@media(prefers-reduced-motion:reduce){#atbRegisterSpace,#atbRegisterSpace * ,#atbRegisterSpace *:after{animation:none!important}}
+
+/* ATB MOBILE COSMIC DESIGN */
+
+@media(max-width:1100px){
+
+    #atbRegisterSpace {
+        position:relative!important;
+        inset:auto!important;
+        width:100%;
+        height:235px;
+        z-index:0;
+        overflow:hidden;
+    }
+
+    #atbRegisterSpace .atbs-globe {
+        display:block!important;
+        width:105px;
+        right:calc(50% - 52px);
+        top:15px;
+        box-shadow:0 0 30px #70edff99;
+    }
+
+    #atbRegisterSpace .atbs-orbit {
+        display:block!important;
+        width:130px;
+        right:calc(50% - 65px);
+        top:2px;
+    }
+
+    #atbRegisterSpace .atbs-icons {
+        display:flex!important;
+        justify-content:center;
+        align-items:center;
+        gap:18px;
+        left:0;
+        top:150px;
+        width:100%;
+    }
+
+    #atbRegisterSpace .atbs-tile {
+        width:72px;
+        height:72px;
+        border-radius:18px;
+        margin:0!important;
+        gap:5px;
+        box-shadow:0 0 18px #70edff88;
+    }
+
+    #atbRegisterSpace svg {
+        width:30px;
+        height:30px;
+    }
+
+    #atbRegisterSpace .atbs-tile span {
+        font-size:8px;
+        letter-spacing:.5px;
+    }
+
+    #atbRegisterSpace .atbs-wordmark {
+        display:none!important;
+    }
+
+    #atbRegisterSpace .atbs-halo {
+        background:radial-gradient(
+            ellipse at center,
+            #459dff44,
+            transparent 75%
+        );
+    }
+
+    #atbRegisterSpace ~ .auth-wrap {
+        margin-top:5px!important;
+    }
+}
+
+/* END ATB MOBILE COSMIC DESIGN */

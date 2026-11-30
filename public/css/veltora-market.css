@@ -1,0 +1,128 @@
+.market-center {
+    padding: 65px 8%;
+    background: linear-gradient(135deg,#08090B,#18150F);
+    border-top: 1px solid var(--border);
+}
+
+.market-center h2 {
+    font-size: clamp(28px,4vw,46px);
+    margin: 20px 0;
+}
+
+.market-ticker {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #101114;
+    padding: 18px 0;
+    margin: 30px 0;
+}
+
+.market-track {
+    display: flex;
+    width: max-content;
+    animation: marketScroll 35s linear infinite;
+}
+
+.market-ticker:hover .market-track,
+.market-ticker:focus-within .market-track {
+    animation-play-state: paused;
+}
+
+.market-group {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.market-item {
+    min-width: 220px;
+    padding: 5px 25px;
+    border-right: 1px solid var(--border);
+}
+
+.market-item strong {
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.market-item span {
+    font-size: 15px;
+}
+
+.market-up { color: #2ECC91; }
+.market-down { color: #EF6464; }
+
+.market-panel {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    background: #0D0E11;
+    box-shadow: 0 0 35px #D4AF3710;
+}
+
+.market-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.market-panel-header strong {
+    color: var(--gold-light);
+    font-size: 22px;
+}
+
+.market-indicator {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #D4AF37;
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: marketPulse 2s infinite;
+}
+
+.market-chart {
+    display: block;
+    width: 100%;
+    height: 300px;
+}
+
+.market-note {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+@keyframes marketScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes marketPulse {
+    0%,100% { box-shadow: 0 0 5px #D4AF37; }
+    50% { box-shadow: 0 0 18px #D4AF37; }
+}
+
+@media(max-width:760px) {
+    .market-center { padding: 45px 5%; }
+    .market-panel { padding: 15px; }
+    .market-chart { height: 230px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .market-track {
+        animation: none;
+    }
+    .market-ticker {
+        overflow-x: auto;
+    }
+    .market-indicator {
+        animation: none;
+    }
+}

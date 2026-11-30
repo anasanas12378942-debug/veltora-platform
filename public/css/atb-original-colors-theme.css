@@ -1,0 +1,15 @@
+/* A.T.B. Original Colors — visual styling only. No app logic changed. */
+:root{--atb-navy:#06121e;--atb-deep:#081826;--atb-panel:#10273a;--atb-orange:#f58b32;--atb-cyan:#69c5df;--atb-white:#edf5fa}
+html{background-color:var(--atb-navy)}
+body{background-color:var(--atb-navy);color:var(--atb-white)}
+header,nav,.navbar,.topbar,.sidebar,aside{border-color:#6ab8d32b}
+.card,.panel,.stat-card,.dashboard-card,.widget,.feature-card,.box,.table-container{border-color:#6ab8d340;box-shadow:0 8px 35px #0005,0 0 15px #f58b3210}
+a:hover,.nav a:hover,button:hover{filter:brightness(1.1)}
+.brand,.logo,.brand-name,.logo-text,[class*="brand-logo"]{color:var(--atb-white);text-shadow:0 0 9px #f58b3266,0 0 22px #f58b3233;animation:atbBrandGlow 3.6s ease-in-out infinite}
+@keyframes atbBrandGlow{0%,100%{filter:drop-shadow(0 0 2px #f58b3266)}50%{filter:drop-shadow(0 0 10px #f58b32b0)}}
+@media(prefers-reduced-motion:reduce){.brand,.logo,.brand-name,.logo-text,[class*="brand-logo"]{animation:none}}
+/* Opt-in rotating halo for logo wrappers; never rotate readable letters. */
+.atb-orbit-logo{position:relative;isolation:isolate}
+.atb-orbit-logo:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:var(--atb-orange);border-right-color:var(--atb-cyan);box-shadow:0 0 13px #f58b3266;animation:atbOrbit 8s linear infinite;pointer-events:none}
+@keyframes atbOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.atb-orbit-logo:before{animation:none}}

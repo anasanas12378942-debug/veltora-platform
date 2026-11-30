@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTORA | Member Center</title>
+<link rel="icon" href="images/veltora/logo.svg">
+<link rel="stylesheet" href="css/veltora-theme.css">
+<link rel="stylesheet" href="css/veltora-home.css">
+<link rel="stylesheet" href="css/veltora-architecture.css">
+<link rel="stylesheet" href="css/veltora-member.css">
+<link rel="stylesheet" href="css/veltora-operations.css"><link rel="stylesheet" href="/css/veltora-projects-live.css">
+<link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/css/veltora-legal-footer.css">
+</head>
+<body class="member-body">
+
+<header class="member-header">
+    <a class="brand" href="index.html">
+        <img src="images/veltora/logo.svg" alt="">
+        <span>VELTORA</span>
+    </a>
+    <button id="languageButton" class="language-button"
+            type="button">العربية</button>
+</header>
+
+<div class="member-layout">
+<aside class="member-sidebar">
+    <a href="dashboard.html">
+        <span class="member-icon">◈</span>
+        <span data-t="dashboard">Dashboard</span>
+    </a>
+    <a href="wallet.html">
+        <span class="member-icon">▣</span>
+        <span data-t="wallet">Wallet</span>
+    </a>
+    <a href="projects.html">
+        <span class="member-icon">▥</span>
+        <span data-t="projects">Real Estate Projects</span>
+    </a>
+    <a href="market.html">
+        <span class="member-icon">↗</span>
+        <span data-t="markets">Markets</span>
+    </a>
+    <a href="notifications.html">
+        <span class="member-icon">◎</span>
+        <span data-t="notifications">Notifications</span>
+    </a>
+    <a href="support.html">
+        <span class="member-icon">◇</span>
+        <span data-t="support">Support</span>
+    </a>
+    <a href="profile.html">
+        <span class="member-icon">◉</span>
+        <span data-t="profile">My Profile</span>
+    </a>
+    <a href="index.html">
+        <span class="member-icon">⌂</span>
+        <span data-t="home">Home</span>
+    </a>
+    <a href="tasks.html">
+        <span class="member-icon">✦</span>
+        <span data-t="tasks">Daily Tasks</span>
+    </a>
+    <a href="weekly.html">
+        <span class="member-icon">◈</span>
+        <span data-t="weekly">Weekly Distribution</span>
+    </a>
+</aside>
+<main class="member-main"><section class="member-banner">
+    <h1 data-t="projects">Real Estate Projects</h1>
+</section>
+<div class="member-grid">
+    <article class="member-card">
+        <img class="project-image" src="images/veltora/architecture/tower-01.jpg" alt="">
+    </article>
+    <article class="member-card">
+        <img class="project-image" src="images/veltora/architecture/tower-02.jpg" alt="">
+    </article>
+    <article class="member-card">
+        <img class="project-image" src="images/veltora/architecture/tower-03.jpg" alt="">
+    </article>
+</div>
+<p data-t="projectNote">Illustrative architectural photography.</p>
+<div class="member-card member-empty" data-t="noProjects">
+No verified projects published yet.
+</div><div class="member-notice" data-t="demoNotice">
+Real financial transactions are currently unavailable.
+</div>
+<section class="veltora-project-panel" id="liveProjectsPanel">
+
+<h2 id="liveProjectsTitle">Verified real estate projects</h2>
+
+<div id="liveProjectsList" class="vp-grid"></div>
+
+<p id="liveProjectsStatus" role="status"></p>
+
+</section>
+</main>
+</div>
+<script src="js/veltora-member.js"></script>
+<script src="/js/veltora-projects-live.js"></script>
+<link rel="stylesheet" href="/css/veltora-ai.css">
+
+<div id="veltoraAI">
+    <section id="vaiPanel" hidden aria-label="VELTORA AI">
+        <header class="vai-header">
+            <div>
+                <strong>VELTORA AI</strong>
+                <small id="vaiSubtitle"></small>
+            </div>
+            <button id="vaiClose" type="button" aria-label="Close">×</button>
+        </header>
+
+        <div id="vaiMessages" aria-live="polite"></div>
+
+        <div id="vaiSuggestions"></div>
+
+        <form id="vaiForm">
+            <input id="vaiInput" maxlength="500"
+                   autocomplete="off" aria-label="Message" required>
+            <button id="vaiSend" type="submit">Send</button>
+        </form>
+    </section>
+
+    <button id="vaiToggle" type="button"
+            aria-label="VELTORA AI"
+            aria-expanded="false">AI</button>
+</div>
+
+<script src="/js/veltora-ai.js"></script>
+<script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+</body>
+</html>
+

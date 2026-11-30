@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELTORA | الإدارة المركزية</title>
+<link rel="stylesheet" href="/css/veltora-admin-live.css">
+<link rel="stylesheet" href="/css/veltora-notifications.css">
+<link rel="stylesheet" href="/css/veltora-projects-live.css">
+<link rel="stylesheet" href="/css/veltora-support.css">
+<link rel="stylesheet" href="/css/veltora-communications.css">
+<meta name="google" content="notranslate">
+</head>
+<body data-notification-role="admin">
+
+<header>
+<div>
+<strong class="brand">VELTORA</strong>
+<p>الإدارة المركزية</p>
+</div>
+<button id="logout">تسجيل الخروج</button>
+</header>
+
+<main>
+
+<h1>نظرة عامة على المنصة</h1>
+<p class="muted">لوحة المدير الأعلى — البيئة التجريبية</p>
+
+<div id="message" role="status">جارٍ تحميل البيانات...</div>
+
+<section class="statistics">
+
+<article><span>إجمالي الأعضاء</span><strong id="total">—</strong></article>
+<article><span>الأعضاء النشطون</span><strong id="active">—</strong></article>
+<article><span>قيد الانتظار</span><strong id="pending">—</strong></article>
+<article><span>الهويات قيد المراجعة</span><strong id="identity_pending">—</strong></article>
+<article><span>الحسابات المعلقة</span><strong id="suspended">—</strong></article>
+<article><span>الحسابات المقبولة</span><strong id="approved">—</strong></article>
+
+</section>
+
+<section class="panel">
+
+<div class="panel-heading">
+<h2>إدارة الأعضاء</h2>
+<button id="refresh">تحديث البيانات</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>الحساب</th>
+<th>حالة العضوية</th>
+<th>حالة الهوية</th>
+<th>الوثيقة</th>
+<th>تاريخ التسجيل</th><th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="members"></tbody>
+</table>
+</div>
+
+<div class="pagination">
+<button id="previous" disabled>السابق</button>
+<span id="page">1</span>
+<button id="next" disabled>التالي</button>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>سجل العمليات</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>القسم</th>
+<th>التاريخ</th>
+</tr>
+</thead>
+<tbody id="events"></tbody>
+</table>
+</div>
+
+</section>
+
+<section class="panel">
+
+<div class="panel-heading">
+<h2>الإدارة المالية</h2>
+<button id="financeRefresh">تحديث الأرصدة</button>
+</div>
+
+<div class="statistics">
+
+<article>
+<span>السيولة المسجلة</span>
+<strong id="financeCash">—</strong>
+</article>
+
+<article>
+<span>أرصدة الأعضاء المتاحة</span>
+<strong id="financeAvailable">—</strong>
+</article>
+
+<article>
+<span>الأرصدة المحجوزة</span>
+<strong id="financeReserved">—</strong>
+</article>
+
+<article>
+<span>إيرادات العضويات</span>
+<strong id="financeRevenue">—</strong>
+</article>
+
+<article>
+<span>مصروفات التوزيعات</span>
+<strong id="financeDistribution">—</strong>
+</article>
+
+<article>
+<span>القيود المحاسبية</span>
+<strong id="financeJournals">—</strong>
+</article>
+
+</div>
+
+<p id="financeStatus" role="status"></p>
+
+</section>
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>
+            طلبات الانضمام
+            <span id="joinPendingCount">0</span>
+        </h2>
+
+        <button id="joinAdminRefresh">تحديث الطلبات</button>
+
+    </div>
+
+    <p class="muted">
+        مراجعة طلبات العضوية والتسويات المحاسبية الاختبارية
+    </p>
+
+    <p id="joinAdminStatus" role="status"></p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>العضو</th>
+                    <th>الاشتراك</th>
+                    <th>الرسوم</th>
+                    <th>الصافي</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody id="joinAdminRows"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="pagination">
+        <button id="joinPrevious">السابق</button>
+        <span id="joinPage">1</span>
+        <button id="joinNext">التالي</button>
+    </div>
+
+</section>
+
+<section class="panel veltora-project-panel">
+
+<h2>إدارة المشاريع العقارية</h2>
+
+<p>إنشاء المشاريع وتوثيقها وإدارة سجلاتها المالية.</p>
+
+<form id="projectCreateForm" class="vp-form">
+
+<input name="code" placeholder="رمز المشروع" required
+pattern="[A-Z0-9-]{3,30}">
+
+<input name="nameAr" placeholder="اسم المشروع بالعربية" required>
+
+<input name="nameEn" placeholder="اسم المشروع بالإنكليزية" required>
+
+<input name="location" placeholder="موقع المشروع" required>
+
+<textarea name="descriptionAr" placeholder="الوصف بالعربية" required></textarea>
+
+<textarea name="descriptionEn" placeholder="الوصف بالإنكليزية" required></textarea>
+
+<button type="submit">إنشاء المشروع</button>
+
+</form>
+
+<div id="adminProjectList" class="vp-grid"></div>
+
+</section>
+
+<section class="panel veltora-project-panel">
+
+<h2>الإيرادات والمصاريف العقارية</h2>
+
+<form id="projectRecordForm" class="vp-form">
+
+<select name="projectId" id="financialProjectSelect" required></select>
+
+<select name="type">
+<option value="revenue">إيراد محقق</option>
+<option value="expense">مصروف</option>
+</select>
+
+<input name="amount" type="number" min="0.01"
+max="10000000000" step="0.01" placeholder="المبلغ بالدولار" required>
+
+<input name="realizedDate" type="date" required>
+
+<input name="reference" placeholder="مرجع المستند المالي" required>
+
+<textarea name="description" placeholder="تفاصيل العملية" required></textarea>
+
+<button type="submit">تسجيل العملية المالية</button>
+
+</form>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>المشروع</th>
+<th>النوع</th>
+<th>المبلغ</th>
+<th>التاريخ</th>
+<th>المرجع</th>
+<th>الحالة</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="projectRecordRows"></tbody>
+</table>
+</div>
+
+</section>
+
+<section class="panel veltora-project-panel">
+
+<h2>الأرباح الأسبوعية</h2>
+
+<form id="weeklyReportForm" class="vp-form">
+
+<label>تاريخ نهاية الأسبوع - الجمعة
+<input name="periodEnd" type="date" required>
+</label>
+
+<label>التوزيع المقترح بالدولار
+<input name="distribution" type="number" min="0"
+max="10000000000" step="0.01" required>
+</label>
+
+<input name="reference" placeholder="مرجع التقرير المالي" required>
+
+<button type="submit">إنشاء التقرير الأسبوعي</button>
+
+</form>
+
+<p>اعتماد التقرير لا ينفذ تحويلات مالية.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>بداية الفترة</th>
+<th>نهاية الفترة</th>
+<th>الإيرادات</th>
+<th>المصاريف</th>
+<th>صافي النتيجة</th>
+<th>التوزيع المقترح</th>
+<th>الحالة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody id="weeklyReportRows"></tbody>
+</table>
+</div>
+
+<button id="projectAdminRefresh">تحديث جميع البيانات</button>
+
+<p id="projectAdminStatus" role="status"></p>
+
+</section>
+<section class="panel veltora-project-panel">
+
+<h2>VELTORA POWER - إدارة النشاط</h2>
+
+<form id="powerActivityForm" class="vp-form">
+
+<input name="memberId"
+       placeholder="معرف العضو UUID"
+       required>
+
+<select name="type">
+
+<option value="participation">المشاركة والنشاط</option>
+<option value="consistency">الالتزام والاستمرارية</option>
+<option value="verified_service">خدمة فعلية موثقة</option>
+
+</select>
+
+<input name="points"
+       type="number"
+       min="1"
+       max="100"
+       step="1"
+       placeholder="عدد النقاط"
+       required>
+
+<textarea name="reference"
+          minlength="5"
+          maxlength="500"
+          placeholder="مرجع إثبات النشاط أو الخدمة"
+          required></textarea>
+
+<button type="submit">توثيق النشاط</button>
+
+</form>
+
+<p>النقاط لا تنفذ تحويلات مالية ولا تغير حصة الاستثمار.</p>
+
+<div class="vp-scroll">
+
+<table class="vp-table">
+
+<thead>
+<tr>
+<th>العضو</th>
+<th>النشاط</th>
+<th>النقاط</th>
+<th>المرجع</th>
+<th>التاريخ</th>
+</tr>
+</thead>
+
+<tbody id="powerActivityRows"></tbody>
+
+</table>
+
+</div>
+
+<button type="button" id="powerActivityRefresh">
+تحديث السجلات
+</button>
+
+<p id="powerActivityStatus" role="status"></p>
+
+</section>
+<section class="vs-panel" id="veltoraSupport" data-admin="true">
+
+    <header class="vs-header">
+        <span>VELTORA</span>
+        <h2 id="vsTitle">Support Center</h2>
+        <p id="vsSubtitle"></p>
+    </header>
+
+    <form id="vsCreate" class="vs-create">
+
+        <h3 id="vsCreateTitle">New conversation</h3>
+
+        <input id="vsSubject"
+               maxlength="150"
+               minlength="3"
+               required>
+
+        <textarea id="vsInitialMessage"
+                  maxlength="4000"
+                  minlength="3"
+                  required></textarea>
+
+        <button id="vsCreateButton" type="submit">
+            Create ticket
+        </button>
+
+    </form>
+
+    <div class="vs-layout">
+
+        <aside class="vs-sidebar">
+
+            <h3 id="vsTicketsTitle">Conversations</h3>
+
+            <button id="vsRefresh" type="button">
+                Refresh
+            </button>
+
+            <div id="vsTickets"></div>
+
+            <div id="vsTicketPagination" class="vs-pagination" hidden>
+
+                <button id="vsPreviousTickets" type="button">
+                    Previous
+                </button>
+
+                <button id="vsNextTickets" type="button">
+                    Next
+                </button>
+
+            </div>
+
+        </aside>
+
+        <section class="vs-conversation">
+
+            <header class="vs-conversation-header">
+
+                <div>
+                    <h3 id="vsConversationTitle">---</h3>
+                    <span id="vsConversationStatus"></span>
+                </div>
+
+                <button id="vsClose" type="button" hidden>
+                    Close
+                </button>
+
+            </header>
+
+            <button id="vsOlder" type="button" hidden>
+                Older messages
+            </button>
+
+            <div id="vsMessages"
+                 class="vs-messages"
+                 role="log"
+                 aria-live="polite">
+            </div>
+
+            <form id="vsReply" class="vs-reply" hidden>
+
+                <textarea id="vsReplyMessage"
+                          maxlength="4000"
+                          required></textarea>
+
+                <button id="vsSend" type="submit">
+                    Send
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <p id="vsStatus" role="status"></p>
+
+</section>
+<section class="vc-panel" id="veltoraCommunications" data-admin="true">
+
+<header class="vc-header">
+    <span>VELTORA COMMUNITY</span>
+    <h2 id="vcTitle">Community Center</h2>
+</header>
+
+<section class="vc-announcements">
+
+    <h3 id="vcAnnouncementsTitle">Official announcements</h3>
+
+    <form id="vcPublish" hidden>
+
+        <input id="vcAnnouncementTitle"
+               minlength="3"
+               maxlength="150"
+               placeholder="عنوان الإعلان"
+               required>
+
+        <textarea id="vcAnnouncementMessage"
+                  minlength="3"
+                  maxlength="10000"
+                  placeholder="محتوى الإعلان"
+                  required></textarea>
+
+        <label>
+            <input id="vcPinned" type="checkbox">
+            تثبيت الإعلان
+        </label>
+
+        <button type="submit">نشر الإعلان</button>
+
+    </form>
+
+    <div id="vcAnnouncementList"></div>
+
+</section>
+
+<section class="vc-chat">
+
+    <h3 id="vcChatTitle">Community chat</h3>
+
+    <p id="vcChatNotice"></p>
+
+    <div id="vcMessages" class="vc-messages"></div>
+
+    <form id="vcSend">
+
+        <textarea id="vcMessage"
+                  maxlength="1000"
+                  required></textarea>
+
+        <button id="vcSendButton" type="submit">
+            Send
+        </button>
+
+    </form>
+
+</section>
+
+<button id="vcRefresh" type="button">Refresh</button>
+
+<p id="vcStatus" role="status"></p>
+
+</section>
+<footer>VELTORA — الإدارة المركزية</footer>
+
+</main>
+
+<script src="/js/veltora-admin-actions.js"></script>
+<script src="/js/veltora-admin-live.js"></script>
+
+<script src="/js/veltora-admin-finance.js"></script><script src="/js/veltora-admin-membership.js"></script>
+<script src="/js/veltora-notifications.js"></script>
+<script src="/js/veltora-admin-projects.js"></script>
+<script src="/js/veltora-admin-community.js"></script>
+<script src="/js/veltora-support.js"></script>
+<script src="/js/veltora-communications.js"></script>
+<link rel="stylesheet" href="/css/veltora-weekly-finance.css">
+
+<section id="veltoraWeeklyFinance">
+    <h2>إدارة الأرباح الأسبوعية</h2>
+    <p>التوزيعات الاختبارية وفق الحصص الاستثمارية</p>
+
+    <form id="vwfForm">
+        <label>
+            تاريخ نهاية الأسبوع
+            <input id="vwfDate" type="date" required>
+        </label>
+
+        <label>
+            مبلغ التوزيع بالدولار
+            <input id="vwfAmount" type="number"
+                   min="0.01" step="0.01" required>
+        </label>
+
+        <label>
+            مرجع الأرباح
+            <input id="vwfReference" type="text"
+                   minlength="3" maxlength="500" required>
+        </label>
+
+        <button type="submit">إعداد التوزيع الأسبوعي</button>
+    </form>
+
+    <p id="vwfStatus" role="status"></p>
+
+    <button id="vwfRefresh" type="button">تحديث البيانات</button>
+
+    <div id="vwfRows"></div>
+</section>
+
+<script src="/js/veltora-weekly-finance.js"></script>
+<link rel="stylesheet" href="/css/veltora-finance-operations.css">
+<section class="vfo-panel" id="veltoraFinanceOperations"
+         data-admin="true" dir="rtl">
+    <h2>إدارة الإيداعات والسحوبات</h2>
+    <p>مراجعة الطلبات الاختبارية</p>
+    <p data-status role="status"></p>
+    <button data-refresh type="button">تحديث الطلبات</button>
+    <div data-rows></div>
+</section>
+<script src="/js/veltora-finance-operations.js"></script>
+
+
+<section class="vfo-panel" id="veltoraInvestment" dir="rtl">
+
+    <h2>إعداد الحصص والتوزيعات</h2>
+    <p>الوضع الاختباري - لا توجد تحويلات حقيقية</p>
+
+    <details>
+        <summary>تسجيل حصة استثمارية</summary>
+
+        <form id="viContract">
+
+            <label>معرف العضو
+                <input name="memberId" required>
+            </label>
+
+            <label>معرف المشروع
+                <input name="projectId" required>
+            </label>
+
+            <label>مرجع العقد الاختباري
+                <input name="reference"
+                       placeholder="TEST-CONTRACT-001" required>
+            </label>
+
+            <label>رأس المال بالدولار
+                <input name="capital" type="number"
+                       min="0.01" step="0.01" required>
+            </label>
+
+            <label>نسبة الحصة %
+                <input name="share" type="number"
+                       min="0.01" max="100"
+                       step="0.01" required>
+            </label>
+
+            <label>تاريخ البداية
+                <input name="start" type="date" required>
+            </label>
+
+            <label>تاريخ النهاية - اختياري
+                <input name="end" type="date">
+            </label>
+
+            <button type="submit">تسجيل الحصة</button>
+
+        </form>
+    </details>
+
+    <details>
+        <summary>إعداد معاينة التوزيع</summary>
+
+        <form id="viPreview">
+
+            <label>معرف التقرير الأسبوعي
+                <input name="reportId" required>
+            </label>
+
+            <label>معرف المشروع
+                <input name="projectId" required>
+            </label>
+
+            <label>ربح المشروع المسجل بالدولار
+                <input name="profit" type="number"
+                       min="0.01" step="0.01" required>
+            </label>
+
+            <label>مبلغ التوزيع بالدولار
+                <input name="budget" type="number"
+                       min="0.01" step="0.01" required>
+            </label>
+
+            <label>المرجع الاختباري
+                <input name="reference"
+                       placeholder="TEST-WEEKLY-001" required>
+            </label>
+
+            <button type="submit">إعداد المعاينة</button>
+
+        </form>
+    </details>
+
+    <p data-status role="status"></p>
+
+</section>
+
+<script src="/js/veltora-investment.js"></script>
+<section class="vfo-panel" id="veltoraAccountingHealth" dir="rtl">
+    <h2>سلامة النظام المحاسبي</h2>
+    <button type="button">فحص الحسابات</button>
+    <pre dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</section>
+<script src="/js/veltora-accounting-health.js"></script>
+<link rel="stylesheet" href="/css/veltora-executive.css"><script src="/js/veltora-executive.js"></script><link rel="stylesheet" href="/css/veltora-royal.css"><script src="/js/veltora-royal.js"></script><link rel="stylesheet" href="/css/veltora-royal-topbar.css"><script src="/js/veltora-royal-topbar.js"></script><link rel="stylesheet" href="/css/veltora-signature.css"><script src="/js/veltora-signature.js"></script></body>
+</html>

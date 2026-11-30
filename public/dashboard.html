@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTORA | Member Center</title>
+<link rel="icon" href="images/veltora/logo.svg">
+<link rel="stylesheet" href="css/veltora-theme.css">
+<link rel="stylesheet" href="css/veltora-home.css">
+<link rel="stylesheet" href="css/veltora-architecture.css">
+<link rel="stylesheet" href="css/veltora-member.css">
+<link rel="stylesheet" href="css/veltora-operations.css"><link rel="stylesheet" href="/css/veltora-notifications.css">
+<link rel="stylesheet" href="/css/veltora-power.css">
+<link rel="stylesheet" href="/css/veltora-communications.css">
+<link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/css/veltora-legal-footer.css">
+</head>
+<body class="member-body">
+
+<header class="member-header">
+    <a class="brand" href="index.html">
+        <img src="images/veltora/logo.svg" alt="">
+        <span>VELTORA</span>
+    </a>
+    <button id="languageButton" class="language-button"
+            type="button">العربية</button>
+</header>
+
+<div class="member-layout">
+<aside class="member-sidebar">
+    <a href="dashboard.html">
+        <span class="member-icon">◈</span>
+        <span data-t="dashboard">Dashboard</span>
+    </a>
+    <a href="wallet.html">
+        <span class="member-icon">▣</span>
+        <span data-t="wallet">Wallet</span>
+    </a>
+    <a href="projects.html">
+        <span class="member-icon">▥</span>
+        <span data-t="projects">Real Estate Projects</span>
+    </a>
+    <a href="market.html">
+        <span class="member-icon">↗</span>
+        <span data-t="markets">Markets</span>
+    </a>
+    <a href="notifications.html">
+        <span class="member-icon">◎</span>
+        <span data-t="notifications">Notifications</span>
+    </a>
+    <a href="support.html">
+        <span class="member-icon">◇</span>
+        <span data-t="support">Support</span>
+    </a>
+    <a href="profile.html">
+        <span class="member-icon">◉</span>
+        <span data-t="profile">My Profile</span>
+    </a>
+    <a href="index.html">
+        <span class="member-icon">⌂</span>
+        <span data-t="home">Home</span>
+    </a>
+    <a href="tasks.html">
+        <span class="member-icon">✦</span>
+        <span data-t="tasks">Daily Tasks</span>
+    </a>
+    <a href="weekly.html">
+        <span class="member-icon">◈</span>
+        <span data-t="weekly">Weekly Distribution</span>
+    </a>
+</aside>
+<main class="member-main"><section class="member-banner">
+    <span class="preview-badge" data-t="preview">Platform Access</span>
+    <h1 data-t="welcome">Welcome to VELTORA</h1>
+    <p data-t="subtitle">Your digital experience in one place.</p>
+</section>
+
+<div class="member-grid">
+    <article class="member-card">
+        <span class="member-icon">▣</span>
+        <h3 data-w="total">Total Balance</h3>
+        <div class="member-value" id="walletTotal">—</div>
+    </article>
+    
+    
+</div>
+
+<section class="member-section">
+    <h2 data-t="membership">VELTORA Membership</h2>
+    <div class="digital-card">
+        <img src="images/veltora/logo.svg" alt="">
+        <br><br>
+        <strong>VELTORA</strong>
+        <p>VELTORA MEMBER</p>
+        
+    </div>
+</section>
+
+<section class="member-card member-section">
+    <h2 data-t="marketCenter">Market Intelligence</h2>
+    <canvas id="memberChart" class="member-chart"></canvas>
+    <p class="member-notice" data-t="simulation">
+        Market simulation only. Not live prices.
+    </p>
+</section>
+
+<section class="member-section">
+    <h2 data-t="projects">Real Estate Projects</h2>
+    <div class="member-grid">
+        <article class="member-card">
+            <img class="project-image"
+                 src="images/veltora/architecture/tower-01.jpg" alt="">
+        </article>
+        <article class="member-card">
+            <img class="project-image"
+                 src="images/veltora/architecture/tower-02.jpg" alt="">
+        </article>
+        <article class="member-card">
+            <img class="project-image"
+                 src="images/veltora/architecture/tower-03.jpg" alt="">
+        </article>
+    </div>
+    <p data-t="projectNote">Illustrative architectural photography.</p>
+    <p><a class="veltora-button" href="projects.html">Explore Projects</a></p>
+</section>
+
+<div class="member-notice" data-t="demoNotice">
+Real financial transactions are currently unavailable.
+</div>
+<section class="vpwr-panel" id="veltoraPowerPanel">
+
+    <header class="vpwr-header">
+        <span class="vpwr-brand">VELTORA</span>
+        <h2>POWER</h2>
+        <p id="powerSubtitle"></p>
+    </header>
+
+    <div class="vpwr-layout">
+
+        <div class="vpwr-main">
+
+            <div class="vpwr-ring" id="powerRing"
+                 role="progressbar"
+                 aria-label="VELTORA POWER"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+                <div class="vpwr-center">
+                    <strong id="powerPercent">--%</strong>
+                    <span id="powerLevel">---</span>
+                </div>
+
+            </div>
+
+            <div class="vpwr-badge" id="powerBadge">POWER</div>
+
+        </div>
+
+        <div class="vpwr-stats">
+
+            <article>
+                <span id="powerBaseLabel">Base POWER</span>
+                <strong id="powerBase">--</strong>
+            </article>
+
+            <article>
+                <span id="powerTeamLabel">Team members</span>
+                <strong id="powerTeam">--</strong>
+            </article>
+
+            <article>
+                <span id="powerTeamPointsLabel">Team points</span>
+                <strong id="powerTeamPoints">--</strong>
+            </article>
+
+            <article>
+                <span id="powerTasksLabel">Daily activity</span>
+                <strong id="powerTasks">--</strong>
+            </article>
+
+            <article>
+                <span id="powerActivityLabel">Activity points</span>
+                <strong id="powerActivity">--</strong>
+            </article>
+
+            <article>
+                <span id="powerServiceLabel">Verified services</span>
+                <strong id="powerService">--</strong>
+            </article>
+
+        </div>
+
+    </div>
+
+    <div class="vpwr-invite">
+
+        <h3 id="powerInviteTitle">Invitation code</h3>
+
+        <code id="powerInviteCode">---</code>
+
+        <button id="powerCopy" type="button">Copy</button>
+
+        <p id="powerInviteNotice"></p>
+
+    </div>
+
+    <div class="vpwr-team">
+
+        <h3 id="powerTeamTitle">My team</h3>
+
+        <div class="vpwr-root" id="powerRoot">YOU</div>
+
+        <div class="vpwr-connector"></div>
+
+        <div class="vpwr-team-grid" id="powerTeamGrid"></div>
+
+        <div class="vpwr-pagination">
+
+            <button id="powerPrevious" type="button">Previous</button>
+
+            <span id="powerPage">1</span>
+
+            <button id="powerNext" type="button">Next</button>
+
+        </div>
+
+    </div>
+
+    <p id="powerNotice"></p>
+
+    <p id="powerStatus" role="status"></p>
+
+</section>
+<section class="vc-panel" id="veltoraCommunications">
+
+<header class="vc-header">
+    <span>VELTORA COMMUNITY</span>
+    <h2 id="vcTitle">Community Center</h2>
+</header>
+
+<section class="vc-announcements">
+
+    <h3 id="vcAnnouncementsTitle">Official announcements</h3>
+
+    <form id="vcPublish" hidden>
+
+        <input id="vcAnnouncementTitle"
+               minlength="3"
+               maxlength="150"
+               placeholder="عنوان الإعلان"
+               required>
+
+        <textarea id="vcAnnouncementMessage"
+                  minlength="3"
+                  maxlength="10000"
+                  placeholder="محتوى الإعلان"
+                  required></textarea>
+
+        <label>
+            <input id="vcPinned" type="checkbox">
+            تثبيت الإعلان
+        </label>
+
+        <button type="submit">نشر الإعلان</button>
+
+    </form>
+
+    <div id="vcAnnouncementList"></div>
+
+</section>
+
+<section class="vc-chat">
+
+    <h3 id="vcChatTitle">Community chat</h3>
+
+    <p id="vcChatNotice"></p>
+
+    <div id="vcMessages" class="vc-messages"></div>
+
+    <form id="vcSend">
+
+        <textarea id="vcMessage"
+                  maxlength="1000"
+                  required></textarea>
+
+        <button id="vcSendButton" type="submit">
+            Send
+        </button>
+
+    </form>
+
+</section>
+
+<button id="vcRefresh" type="button">Refresh</button>
+
+<p id="vcStatus" role="status"></p>
+
+</section>
+</main>
+</div>
+<script src="js/veltora-member.js"></script>
+<script src="js/veltora-wallet.js"></script><script src="/js/veltora-notifications.js"></script>
+<script src="/js/veltora-power.js"></script>
+<script src="/js/veltora-communications.js"></script>
+<link rel="stylesheet" href="/css/veltora-ai.css">
+
+<div id="veltoraAI">
+    <section id="vaiPanel" hidden aria-label="VELTORA AI">
+        <header class="vai-header">
+            <div>
+                <strong>VELTORA AI</strong>
+                <small id="vaiSubtitle"></small>
+            </div>
+            <button id="vaiClose" type="button" aria-label="Close">×</button>
+        </header>
+
+        <div id="vaiMessages" aria-live="polite"></div>
+
+        <div id="vaiSuggestions"></div>
+
+        <form id="vaiForm">
+            <input id="vaiInput" maxlength="500"
+                   autocomplete="off" aria-label="Message" required>
+            <button id="vaiSend" type="submit">Send</button>
+        </form>
+    </section>
+
+    <button id="vaiToggle" type="button"
+            aria-label="VELTORA AI"
+            aria-expanded="false">AI</button>
+</div>
+
+<script src="/js/veltora-ai.js"></script>
+<script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+</body>
+</html>
+

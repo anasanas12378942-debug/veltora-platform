@@ -1,0 +1,222 @@
+/* A.T.B. PREMIUM TRADING DESIGN — VISUAL ONLY */
+
+:root {
+  --atb-bg: #060d1c;
+  --atb-panel: rgba(13, 28, 52, .92);
+  --atb-blue: #258bff;
+  --atb-gold: #e8b95b;
+  --atb-text: #edf5ff;
+  --atb-border: rgba(85, 155, 245, .25);
+}
+
+html {
+  background: var(--atb-bg);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%,
+      rgba(24, 91, 177, .24), transparent 45%),
+    radial-gradient(ellipse at 0% 85%,
+      rgba(19, 73, 140, .16), transparent 45%),
+    linear-gradient(145deg, #071225, #030814) !important;
+
+  color: var(--atb-text) !important;
+  min-height: 100vh;
+}
+
+/* Premium glass panels */
+
+.panel,
+.card,
+.stat-card,
+.task-card,
+.task-history,
+.dashboard-card,
+.admin-card,
+section.panel,
+main > section {
+  background: var(--atb-panel) !important;
+  color: var(--atb-text) !important;
+  border: 1px solid var(--atb-border) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* Headers */
+
+header,
+.topbar {
+  background: rgba(5, 15, 32, .96) !important;
+  border-bottom: 1px solid var(--atb-border) !important;
+}
+
+h1, h2, h3, h4,
+label,
+.card-title {
+  color: var(--atb-text) !important;
+}
+
+/* Inputs */
+
+input,
+select,
+textarea {
+  background: #0b1b32 !important;
+  color: #f5f9ff !important;
+  border: 1px solid #345477 !important;
+  border-radius: 9px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--atb-blue) !important;
+  outline: 2px solid rgba(37, 139, 255, .2);
+}
+
+/* Buttons */
+
+.btn,
+button[type="submit"] {
+  border-radius: 9px !important;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.btn-primary,
+button[type="submit"] {
+  background: linear-gradient(
+    135deg, #1263bd, #259aff
+  ) !important;
+  color: white !important;
+  border: 1px solid #409dff !important;
+  box-shadow: 0 5px 18px rgba(24, 116, 226, .22);
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(24, 116, 226, .4);
+}
+
+/* Tables */
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: #102847 !important;
+  color: #e8b95b !important;
+}
+
+td {
+  color: #e5efff !important;
+  border-color: rgba(110, 155, 215, .2) !important;
+}
+
+/* Navigation */
+
+nav,
+.sidebar {
+  border-color: var(--atb-border) !important;
+}
+
+a {
+  transition: color .2s;
+}
+
+a:hover {
+  color: var(--atb-gold);
+}
+
+/* Small screens */
+
+@media (max-width: 768px) {
+  .panel,
+  .card,
+  .task-card {
+    border-radius: 12px !important;
+  }
+
+  main {
+    max-width: 100%;
+  }
+
+  table {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  button,
+  a {
+    transition: none !important;
+  }
+}
+/* A.T.B. PURPLE NEON EFFECTS */
+
+:root {
+  --neon-purple: #b66cff;
+  --neon-light: #dfbaff;
+}
+
+h1, h2, h3, h4,
+.brand strong,
+.card-title,
+.stat-value {
+  color: #e8d4ff !important;
+  text-shadow:
+    0 0 5px rgba(182,108,255,.75),
+    0 0 15px rgba(140,65,255,.45);
+}
+
+svg,
+.icon,
+[class*="icon"],
+.stat-icon {
+  filter: drop-shadow(0 0 6px rgba(182,108,255,.8));
+}
+
+.panel,
+.card,
+.stat-card,
+.task-card,
+.dashboard-card,
+.admin-card {
+  border-color: rgba(182,108,255,.4) !important;
+  box-shadow:
+    0 0 16px rgba(130,55,255,.14),
+    inset 0 1px 0 rgba(220,180,255,.08) !important;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+  box-shadow: 0 0 22px rgba(182,108,255,.6) !important;
+}
+
+@keyframes atbPurplePulse {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(182,108,255,.55);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(182,108,255,.95),
+      0 0 24px rgba(150,65,255,.65);
+  }
+}
+
+h1, h2, h3,
+.brand strong {
+  animation: atbPurplePulse 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1, h2, h3,
+  .brand strong {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,40 @@
+body.atb-register-page {min-height:100vh;background:radial-gradient(ellipse at 15% 20%,#1868ac66,transparent 45%),radial-gradient(ellipse at 85% 75%,#4b4b9166,transparent 45%),linear-gradient(145deg,#060b19,#10172e,#0c142b)!important;color:#fff!important;}
+body.atb-register-page::before {content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#8daaff 1px,transparent 2px),radial-gradient(circle,#fff8 1px,transparent 2px);background-size:91px 91px,147px 147px;opacity:.24;animation:atbRegStars 35s linear infinite;}
+body.atb-register-page .topbar {position:relative;background:#080e20ed!important;border-bottom:1px solid #70edff55!important;}
+body.atb-register-page .auth-wrap {position:relative;box-sizing:border-box;width:100%;max-width:590px!important;margin:38px auto!important;padding:0 16px!important;}
+body.atb-register-page .auth-card {box-sizing:border-box;position:relative;padding:36px!important;border-radius:28px!important;border:1px solid #8daaff99!important;background:linear-gradient(145deg,#142b49,#0c1429,#191d3c)!important;box-shadow:0 25px 80px #0008,0 0 35px #459dff44!important;}
+.atb-reg-identity {display:flex;flex-direction:column;align-items:center;padding:25px 0 24px;}
+.atb-reg-emblem {position:relative;display:grid;place-items:center;width:106px;height:106px;border-radius:50%;border:3px solid #70edff;background:radial-gradient(circle at 30% 20%,#70edff,#254c91 45%,#071323 85%);color:white;font:900 29px Georgia,serif;letter-spacing:2px;text-shadow:0 0 15px #e8faff;animation:atbRegPulse 3s ease-in-out infinite;}
+.atb-reg-emblem::before,.atb-reg-emblem::after {content:"";position:absolute;border-radius:50%;pointer-events:none;}
+.atb-reg-emblem::before {inset:-12px;border:2px solid transparent;border-top-color:#e8faff;border-bottom-color:#70edff;filter:drop-shadow(0 0 8px #8daaff);animation:atbRegOrbit 4s linear infinite;}
+.atb-reg-emblem::after {inset:-21px;border:2px solid #70edff44;border-left-color:#70edff;border-right-color:#70edff;filter:drop-shadow(0 0 10px #70edff);animation:atbRegOrbit 7s linear infinite reverse;}
+.atb-reg-caption {margin-top:34px;color:#70edff;font-size:10px;letter-spacing:3px;direction:ltr;text-align:center;}
+body.atb-register-page .auth-card h1 {color:#fff!important;text-align:center;font-size:28px!important;}
+body.atb-register-page .auth-card>p {color:#d4e5f7!important;text-align:center;}
+body.atb-register-page #registerForm .field {position:relative;margin-bottom:20px!important;}
+body.atb-register-page #registerForm label {color:#f0f8ff!important;font-weight:700;}
+body.atb-register-page #registerForm .field label[for]::before,body.atb-register-page #captchaQuestion::before {content:"\2726";display:inline-block;margin-inline-end:8px;color:#70edff;text-shadow:0 0 12px #70edff;animation:atbRegIcon 3s ease-in-out infinite;}
+body.atb-register-page #registerForm input:not([type=checkbox]),body.atb-register-page #registerForm select {box-sizing:border-box;width:100%!important;min-height:49px;padding:12px!important;border:1px solid #70edff77!important;border-radius:12px!important;background:#090e20!important;color:#fff!important;font-size:16px!important;}
+body.atb-register-page #registerForm input:not([type=checkbox]):focus,body.atb-register-page #registerForm select:focus {outline:2px solid #8daaff66!important;border-color:#70edff!important;box-shadow:0 0 18px #70edff44!important;}
+body.atb-register-page #registerForm select option {background:#101d35;color:#fff;}
+body.atb-register-page #registerForm #identityDocument {border:1px dashed #8daaff!important;background:#142943!important;max-width:100%;}
+body.atb-register-page #identityDocument::file-selector-button {background:#2864a5!important;color:#fff!important;border:1px solid #8daaff;border-radius:8px;padding:9px;cursor:pointer;margin-inline-end:8px;}
+body.atb-register-page #registerForm small {color:#d4e5f7!important;}
+body.atb-register-page #registerForm .terms-label {display:flex!important;align-items:flex-start;gap:10px;}
+body.atb-register-page #registerForm input[type=checkbox] {width:18px!important;height:18px!important;flex:0 0 18px;accent-color:#459dff;}
+body.atb-register-page #registerForm .captcha-box {padding:16px!important;border:1px solid #70edff77!important;border-radius:14px!important;background:#142943!important;}
+body.atb-register-page #registerForm button[type=button] {background:linear-gradient(135deg,#20264b,#254c91)!important;color:#e8faff!important;border:1px solid #8daaff!important;border-radius:10px!important;padding:9px 15px!important;box-shadow:0 0 12px #70edff55!important;}
+body.atb-register-page #registerForm button.auth-submit {position:relative;overflow:hidden;width:100%!important;min-height:55px;background:linear-gradient(120deg,#1766bc,#459dff,#665fc4)!important;color:#fff!important;border:1px solid #70edff!important;border-radius:15px!important;font-size:17px!important;font-weight:800;animation:atbRegPulse 3s ease-in-out infinite!important;}
+body.atb-register-page #registerForm button.auth-submit::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent,#fff4,transparent);animation:atbRegShine 4s infinite;}
+body.atb-register-page #registerForm button:disabled {opacity:.6;cursor:not-allowed;}
+body.atb-register-page .auth-card a,body.atb-register-page footer a {color:#e8faff!important;}
+body.atb-register-page .auth-links {text-align:center;color:#d4e5f7!important;}
+body.atb-register-page .auth-links a {display:block;margin-top:12px;padding:13px;border:1px solid #70edff77;border-radius:12px;background:#70edff15;}
+body.atb-register-page footer {position:relative;border-top-color:#70edff44!important;}
+@keyframes atbRegOrbit {to{transform:rotate(360deg)}}
+@keyframes atbRegPulse {0%,100%{box-shadow:0 0 14px #459dff66}50%{box-shadow:0 0 32px #70edffaa}}
+@keyframes atbRegIcon {0%,100%{opacity:.7}50%{opacity:1;filter:drop-shadow(0 0 6px #8daaff)}}
+@keyframes atbRegStars {to{background-position:91px 182px,147px 294px}}
+@keyframes atbRegShine {0%,20%{transform:translateX(-150%)}65%,100%{transform:translateX(150%)}}
+@media(max-width:520px){body.atb-register-page .auth-card{padding:22px!important}.atb-reg-emblem{width:88px;height:88px;font-size:24px}body.atb-register-page .auth-card h1{font-size:24px!important}}
+@media(prefers-reduced-motion:reduce){body.atb-register-page::before,.atb-reg-emblem,.atb-reg-emblem::before,.atb-reg-emblem::after,body.atb-register-page #registerForm label::before,body.atb-register-page #registerForm button.auth-submit,body.atb-register-page #registerForm button.auth-submit::before{animation:none!important}}

@@ -1,0 +1,218 @@
+﻿.member-body {
+    background:#08090B;
+    color:#F5F1E8;
+    min-height:100vh;
+}
+
+.member-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 5%;
+    border-bottom:1px solid #D4AF3730;
+    background:#101114;
+    gap:12px;
+}
+
+.member-layout {
+    display:grid;
+    grid-template-columns:240px minmax(0,1fr);
+    min-height:90vh;
+}
+
+.member-sidebar {
+    padding:24px 15px;
+    background:#101114;
+    border-inline-end:1px solid #D4AF3725;
+}
+
+.member-sidebar a {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px;
+    margin-bottom:8px;
+    color:#B9B5AC;
+    text-decoration:none;
+    border:1px solid transparent;
+    border-radius:12px;
+    transition:.25s;
+}
+
+.member-sidebar a:hover,
+.member-sidebar a.active {
+    color:#F1D58A;
+    background:#D4AF3710;
+    border-color:#D4AF3740;
+}
+
+.member-icon {
+    color:#D4AF37;
+    font-size:23px;
+    text-shadow:0 0 15px #D4AF3770;
+}
+
+.member-main {
+    padding:35px;
+    min-width:0;
+}
+
+.member-banner {
+    position:relative;
+    padding:45px 30px;
+    border:1px solid #D4AF3750;
+    border-radius:22px;
+    background:
+        linear-gradient(90deg,#08090BF0,#08090B60),
+        url("../images/veltora/architecture/tower-01.jpg")
+        center/cover;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.member-banner h1 {
+    color:#F1D58A;
+    font-size:clamp(25px,4vw,40px);
+    margin:15px 0;
+}
+
+.member-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.member-card {
+    background:linear-gradient(145deg,#191B20,#101114);
+    border:1px solid #D4AF3730;
+    border-radius:18px;
+    padding:24px;
+    min-width:0;
+    transition:.25s;
+}
+
+.member-card:hover {
+    border-color:#D4AF3780;
+    box-shadow:0 0 25px #D4AF3715;
+    transform:translateY(-3px);
+}
+
+.member-card h3 {
+    color:#B9B5AC;
+    font-size:15px;
+    font-weight:normal;
+}
+
+.member-value {
+    font-size:30px;
+    color:#F1D58A;
+    font-weight:bold;
+}
+
+.member-section {
+    margin:25px 0;
+}
+
+.member-section h2 {
+    color:#F1D58A;
+    font-size:23px;
+}
+
+.digital-card {
+    position:relative;
+    background:linear-gradient(125deg,#08090B,#30271A,#101114);
+    border:1px solid #D4AF3780;
+    border-radius:20px;
+    padding:25px;
+    overflow:hidden;
+    min-height:210px;
+}
+
+.digital-card img {
+    width:55px;
+}
+
+.digital-card strong {
+    color:#F1D58A;
+    letter-spacing:4px;
+    font-size:22px;
+}
+
+.digital-card p {
+    color:#B9B5AC;
+}
+
+.project-image {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:12px;
+    filter:brightness(.85);
+}
+
+.member-empty {
+    padding:45px 20px;
+    text-align:center;
+    color:#B9B5AC;
+    line-height:1.8;
+}
+
+.member-notice {
+    color:#B9B5AC;
+    font-size:12px;
+    line-height:1.7;
+    padding:15px;
+    border:1px solid #D4AF3730;
+    border-radius:12px;
+    margin:20px 0;
+}
+
+.member-chart {
+    display:block;
+    width:100%;
+    height:250px;
+}
+
+.member-input {
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    background:#08090B;
+    border:1px solid #D4AF3740;
+    border-radius:10px;
+    color:#F5F1E8;
+    font:inherit;
+}
+
+html[dir="rtl"] .member-banner {
+    background:
+        linear-gradient(270deg,#08090BF0,#08090B60),
+        url("../images/veltora/architecture/tower-01.jpg")
+        center/cover;
+}
+
+@media(max-width:900px) {
+    .member-layout {grid-template-columns:1fr}
+    .member-sidebar {
+        display:flex;
+        overflow-x:auto;
+        gap:8px;
+        padding:12px;
+    }
+    .member-sidebar a {
+        white-space:nowrap;
+        margin:0;
+        padding:12px;
+    }
+    .member-main {padding:18px}
+    .member-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:550px) {
+    .member-grid {grid-template-columns:1fr}
+    .member-card {padding:18px}
+    .member-header .brand {letter-spacing:2px}
+    .member-header .brand img {width:38px}
+    .member-banner {padding:30px 20px}
+}

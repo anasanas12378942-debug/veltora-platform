@@ -1,0 +1,532 @@
+﻿body.atb-command-page {
+  --cmd-cyan: #70edff;
+  --cmd-blue: #8daaff;
+  --cmd-violet: #d6c4ff;
+  --cmd-gradient: linear-gradient(100deg,#ffffff,#70edff 35%,#8daaff 68%,#d6c4ff);
+  background: radial-gradient(ellipse at 85% 5%,#163352 0%,transparent 35%),
+              radial-gradient(ellipse at 5% 50%,#202343 0%,transparent 40%),
+              #060e1c !important;
+  color: #f2f7ff !important;
+  min-height: 100vh;
+}
+
+body.atb-command-page .atb-command {
+  max-width: 1440px !important;
+  width: 100%;
+  margin: 24px auto !important;
+  padding: 24px !important;
+  box-sizing: border-box;
+}
+
+.atb-command * {
+  box-sizing: border-box;
+}
+
+.atb-command svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.atbc-hero {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 42px;
+  gap: 30px;
+  overflow: hidden;
+  border: 1px solid #70edff40;
+  border-radius: 30px;
+  background: radial-gradient(circle at 20% 50%,#28527c70,transparent 45%),
+              linear-gradient(125deg,#101d35,#142e50,#20264b);
+  box-shadow: 0 25px 65px #0006,inset 0 1px 0 #ffffff18;
+}
+
+.atbc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#70edff09 1px,transparent 1px),
+    linear-gradient(90deg,#70edff09 1px,transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(90deg,#000,transparent);
+}
+
+.atbc-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.atbc-eyebrow,
+.atbc-heading > span {
+  color: #70edff !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  direction: ltr;
+  display: inline-block;
+}
+
+body.atb-command-page .atbc-hero h1 {
+  font-size: clamp(28px,4vw,48px) !important;
+  font-weight: 900;
+  line-height: 1.5;
+  margin: 15px 0 !important;
+  background: var(--cmd-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 18px #70edff40);
+}
+
+.atbc-hero p {
+  color: #c6d8ec !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.atbc-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid #70edff55;
+  background: #70edff12;
+  color: #e8faff !important;
+  box-shadow: 0 0 20px #70edff12;
+}
+
+.atbc-admin-badge svg {
+  width: 21px;
+  height: 21px;
+  color: #70edff;
+}
+
+.atbc-visual {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  flex: 0 0 270px;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+
+.atbc-core {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  direction: ltr;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffffff !important;
+  background: radial-gradient(circle at 30% 25%,#8daaff,#2864a5 32%,#101d35 75%);
+  border: 2px solid #70edff;
+  text-shadow: 0 0 18px #70edff;
+  box-shadow: 0 0 40px #459dff70,
+              inset 0 0 30px #70edff40,
+              0 0 80px #8daaff25;
+  animation: atbcCorePulse 4s ease-in-out infinite;
+}
+
+.atbc-orbit {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 1px solid #70edff80;
+  pointer-events: none;
+}
+
+.atbc-orbit::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  top: 50%;
+  left: -5px;
+  box-shadow: 0 0 15px 5px #70edff;
+}
+
+.atbc-orbit-one {
+  animation: atbcOrbitOne 8s linear infinite;
+}
+
+.atbc-orbit-two {
+  inset: 30px;
+  border-color: #d6c4ff90;
+  animation: atbcOrbitTwo 11s linear infinite;
+}
+
+.atbc-orbit-three {
+  inset: 0;
+  border-style: dashed;
+  border-color: #8daaff60;
+  animation: atbcSpin 25s linear infinite;
+}
+
+.atbc-heading {
+  margin: 38px 0 20px;
+}
+
+body.atb-command-page .atbc-heading h2 {
+  color: #ffffff !important;
+  font-size: 25px !important;
+  margin: 9px 0 !important;
+  font-weight: 800;
+}
+
+body.atb-command-page .atbc-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+  margin: 0 !important;
+}
+
+body.atb-command-page .atbc-stat {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  padding: 24px !important;
+  border-radius: 23px !important;
+  background: linear-gradient(145deg,#172e4c,#0c172a) !important;
+  border: 1px solid #8daaff30 !important;
+  box-shadow: 0 15px 30px #0004,inset 0 1px 0 #ffffff12;
+  transition: transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.atbc-stat::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--cmd-gradient);
+  opacity: .8;
+}
+
+.atbc-stat:hover {
+  transform: translateY(-5px);
+  border-color: #70edff90 !important;
+  box-shadow: 0 15px 35px #459dff25 !important;
+}
+
+.atbc-icon {
+  width: 57px;
+  height: 57px;
+  flex: 0 0 57px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #70edff;
+  background: linear-gradient(145deg,#23496d,#182640);
+  border: 1px solid #70edff50;
+  box-shadow: 0 5px 15px #0005,inset 0 1px 0 #ffffff25;
+}
+
+.atbc-icon svg {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: atbcIconGlow 4s ease-in-out infinite;
+}
+
+.atbc-stat:nth-child(2) .atbc-icon {
+  color: #8daaff;
+}
+
+.atbc-stat:nth-child(3) .atbc-icon {
+  color: #d6c4ff;
+}
+
+.atbc-stat:nth-child(4) .atbc-icon {
+  color: #a4f5ff;
+}
+
+.atbc-stat > span {
+  display: block;
+  margin-top: 17px;
+  color: #d4e5f7 !important;
+  font-size: 14px;
+}
+
+body.atb-command-page .atbc-stat strong {
+  display: block;
+  font-size: 36px !important;
+  font-weight: 900;
+  margin-top: 8px !important;
+  background: var(--cmd-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 10px #70edff30);
+}
+
+.atbc-rooms {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+body.atb-command-page .atbc-room {
+  position: relative;
+  overflow: hidden;
+  padding: 24px !important;
+  border-radius: 25px !important;
+  border: 1px solid #8daaff30 !important;
+  background: linear-gradient(145deg,#142943,#101b30) !important;
+  box-shadow: 0 18px 35px #0004,inset 0 1px 0 #ffffff12;
+  transition: border-color .3s,box-shadow .3s;
+}
+
+.atbc-room:hover {
+  border-color: #70edff70 !important;
+  box-shadow: 0 15px 35px #459dff20 !important;
+}
+
+.atbc-room-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.atbc-room-header small {
+  color: #8daaff !important;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+body.atb-command-page .atbc-room-header h2 {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  margin: 6px 0 0 !important;
+}
+
+.atbc-room:nth-child(2n) .atbc-icon {
+  color: #8daaff;
+}
+
+.atbc-room:nth-child(3n) .atbc-icon {
+  color: #d6c4ff;
+}
+
+.atbc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.atb-command-page .atbc-links a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 15px !important;
+  border: 1px solid #8daaff20 !important;
+  border-radius: 12px !important;
+  background: #08142690 !important;
+  color: #e8faff !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .25s,border-color .25s,transform .25s;
+}
+
+.atbc-links a::after {
+  content: "\2190";
+  color: #70edff;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: transform .25s;
+}
+
+body.atb-command-page .atbc-links a:hover {
+  background: #23496d !important;
+  border-color: #70edff80 !important;
+  transform: translateX(-3px);
+}
+
+.atbc-links a:hover::after {
+  transform: translateX(-4px);
+}
+
+body.atb-command-page #adminLogout {
+  background: #132541 !important;
+  border: 1px solid #8daaff50 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+}
+
+body.atb-command-page #adminMessage {
+  color: #ffb4b4 !important;
+}
+
+#adminMessage:empty {
+  display: none;
+}
+
+.atbc-footer {
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+  border-top: 1px solid #8daaff25;
+  color: #a7bad4;
+}
+
+.atbc-footer a {
+  display: inline-block;
+  margin: 7px 10px;
+  color: #c6d8ec !important;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.atbc-footer p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8daaff !important;
+}
+
+@keyframes atbcCorePulse {
+  0%,100% {
+    transform: translateY(0);
+    box-shadow: 0 0 35px #459dff60,inset 0 0 30px #70edff40;
+  }
+  50% {
+    transform: translateY(-7px);
+    box-shadow: 0 0 65px #70edff80,inset 0 0 45px #8daaff70;
+  }
+}
+
+@keyframes atbcOrbitOne {
+  from { transform: rotateX(60deg) rotateZ(0deg); }
+  to { transform: rotateX(60deg) rotateZ(360deg); }
+}
+
+@keyframes atbcOrbitTwo {
+  from { transform: rotateY(55deg) rotateZ(360deg); }
+  to { transform: rotateY(55deg) rotateZ(0deg); }
+}
+
+@keyframes atbcSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes atbcIconGlow {
+  0%,100% {
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 11px currentColor);
+  }
+}
+
+@media(max-width:1000px) {
+  .atbc-rooms {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  body.atb-command-page .atbc-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  body.atb-command-page .atb-command {
+    margin: 10px auto !important;
+    padding: 12px !important;
+  }
+
+  .atbc-hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 24px 16px;
+    gap: 5px;
+    border-radius: 23px;
+  }
+
+  .atbc-visual {
+    width: 190px;
+    height: 190px;
+    flex: 0 0 190px;
+  }
+
+  .atbc-core {
+    width: 115px;
+    height: 115px;
+    font-size: 26px;
+  }
+
+  .atbc-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .atbc-hero p {
+    font-size: 14px;
+  }
+
+  body.atb-command-page .atbc-stats {
+    gap: 10px;
+  }
+
+  body.atb-command-page .atbc-stat {
+    padding: 15px !important;
+    min-height: 155px;
+    border-radius: 18px !important;
+  }
+
+  .atbc-stat > span {
+    font-size: 12px;
+  }
+
+  body.atb-command-page .atbc-stat strong {
+    font-size: 29px !important;
+  }
+
+  .atbc-icon {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    border-radius: 13px;
+  }
+
+  .atbc-rooms {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+
+  body.atb-command-page .atbc-room {
+    padding: 18px !important;
+  }
+
+  body.atb-command-page .atbc-heading h2 {
+    font-size: 20px !important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .atb-command *,
+  .atb-command *::before,
+  .atb-command *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

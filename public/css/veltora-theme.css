@@ -1,0 +1,94 @@
+:root {
+    color-scheme: dark;
+
+    --brand-name: "VELTORA";
+
+    --background: #08090B;
+    --background-secondary: #101114;
+    --surface: #15171C;
+    --surface-hover: #1D2026;
+
+    --gold: #D4AF37;
+    --gold-light: #F1D58A;
+    --gold-dark: #B88645;
+
+    --text-primary: #F5F1E8;
+    --text-secondary: #B9B5AC;
+    --text-muted: #929292;
+
+    --success: #2ECC91;
+    --danger: #EF6464;
+    --warning: #E8B44F;
+
+    --border: rgba(212,175,55,0.22);
+
+    --gold-gradient: linear-gradient(
+        135deg,
+        #B88645,
+        #F1D58A,
+        #D4AF37
+    );
+
+    --gold-glow: 0 0 24px rgba(212,175,55,0.18);
+
+    --radius: 16px;
+    --transition: 220ms ease;
+}
+
+html {
+    background: var(--background);
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--background);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+.veltora-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.veltora-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--gold-gradient);
+    color: #08090B;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.veltora-button:hover {
+    box-shadow: var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

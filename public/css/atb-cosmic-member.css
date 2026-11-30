@@ -1,0 +1,165 @@
+﻿/* A.T.B. COSMIC MEMBER DASHBOARD */
+
+:root {
+  --navy: #e8f5ff;
+  --muted: #a9c4df;
+  --border: rgba(65,180,255,.22);
+  --blue: #00bfff;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  direction: rtl;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0,145,255,.24), transparent 48%),
+    radial-gradient(ellipse at 100% 65%, rgba(0,75,180,.16), transparent 45%),
+    linear-gradient(145deg,#020713,#06152e 55%,#020815) !important;
+  background-attachment: fixed !important;
+  color: #e8f5ff !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.topbar {
+  background: rgba(3,15,36,.88) !important;
+  border-bottom: 1px solid rgba(0,190,255,.25);
+  backdrop-filter: blur(16px);
+}
+
+.topbar .brand,
+.topbar strong {
+  color: #75dfff !important;
+}
+
+.dashboard {
+  max-width: 1200px;
+  width: 100%;
+  margin: 35px auto;
+}
+
+.dash-heading h1 {
+  color: #ffffff !important;
+  font-size: clamp(26px,4vw,42px);
+  text-shadow: 0 0 25px rgba(0,190,255,.35);
+}
+
+.dash-heading p {
+  color: #a9c4df !important;
+}
+
+.dash-card,
+.dash-link,
+.dash-message,
+#dashboardTaskProgress,
+#lastLoginCard,
+#dailyTaskSummary {
+  background: linear-gradient(
+    145deg,
+    rgba(9,32,68,.94),
+    rgba(3,14,35,.96)
+  ) !important;
+  border: 1px solid rgba(65,180,255,.24) !important;
+  border-radius: 18px !important;
+  color: #e8f5ff !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+.dash-card h2,
+.dash-card h3,
+.dash-card small,
+.dash-card p,
+.dash-link,
+#dashboardTaskProgress h2,
+#lastLoginCard h3,
+#dailyTaskSummary h2 {
+  color: #e8f5ff !important;
+}
+
+.account-balance-card {
+  background:
+    radial-gradient(circle at 50% 0%,rgba(0,190,255,.18),transparent 70%),
+    linear-gradient(145deg,#09264b,#031124) !important;
+  border: 1px solid rgba(0,200,255,.45) !important;
+  box-shadow: 0 0 45px rgba(0,150,255,.12);
+}
+
+.account-balance-card h2 {
+  color: #61ffcb !important;
+  font-size: clamp(30px,5vw,46px);
+  text-shadow: 0 0 20px rgba(0,255,190,.25);
+}
+
+.dash-link {
+  transition: transform .25s ease, border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.dash-link:hover {
+  transform: translateY(-4px);
+  border-color: #00c8ff !important;
+  box-shadow: 0 0 25px rgba(0,190,255,.2);
+}
+
+#dashboardProgressBar {
+  background: linear-gradient(90deg,#008dff,#00edff) !important;
+  box-shadow: 0 0 12px rgba(0,200,255,.4);
+}
+
+.market-entry {
+  background: linear-gradient(120deg,#06244c,#075b94) !important;
+  border: 1px solid rgba(0,200,255,.35);
+}
+
+a,button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media(max-width:750px) {
+  .dashboard {
+    padding: 0 14px;
+    margin: 22px auto;
+  }
+
+  .dash-grid,
+  .dash-links {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .dash-card {
+    padding: 16px;
+    min-width: 0;
+  }
+
+  .dash-link {
+    padding: 16px 10px;
+    font-size: 14px;
+  }
+}
+
+@media(max-width:450px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-heading {
+    align-items: flex-start;
+  }
+
+  .account-balance-card {
+    padding: 25px 15px;
+  }
+
+  .dash-card h2 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .dash-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,232 @@
+.atb-terminal {
+  direction:ltr;
+  position:relative;
+  width:100%;
+  box-sizing:border-box;
+  padding:20px;
+  border-radius:24px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at top right,#142e55 0%,transparent 45%),linear-gradient(145deg,#101f3d,#071226);
+  border:1px solid #538bdb55;
+  box-shadow:0 20px 60px #0006,0 0 30px #397cff22;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+.atb-terminal * {box-sizing:border-box}
+.atb-terminal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+.atb-terminal-header small {
+  color:#b8d5ff;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.atb-terminal-header h2 {
+  color:#fff!important;
+  font-size:23px!important;
+  margin:6px 0!important;
+}
+#atb-market-status {
+  color:#5ce5bb;
+  font-size:9px;
+  border:1px solid #5ce5bb55;
+  background:#5ce5bb12;
+  padding:8px;
+  border-radius:20px;
+}
+.atb-gold-panel {
+  padding:15px;
+  border:1px solid #538bdb44;
+  border-radius:18px;
+  background:linear-gradient(145deg,#397cff12,#ffffff03);
+}
+.atb-gold-heading {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.atb-gold-icon {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffe8a3,#9b6428);
+  color:#35200b;
+  font-size:21px;
+  font-weight:bold;
+  animation:atbGoldGlow 3s infinite alternate;
+}
+.atb-gold-heading small {
+  display:block;
+  color:#b8d5ff;
+  font-size:11px;
+}
+#atb-gold-price {
+  display:block;
+  font-size:30px;
+  color:#fff;
+  margin-top:5px;
+}
+#atb-gold-chart {
+  display:block;
+  width:100%;
+  height:125px;
+  margin-top:10px;
+}
+#atb-chart-status {
+  color:#a5aebb;
+  font-size:10px;
+}
+.atb-assets-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.atb-asset {
+  display:grid;
+  grid-template-columns:32px 1fr;
+  align-items:center;
+  gap:5px;
+  padding:12px;
+  border-radius:13px;
+  background:#ffffff07;
+  border:1px solid #ffffff12;
+}
+.atb-asset b {
+  grid-row:span 2;
+  font-size:23px;
+  text-align:center;
+  text-shadow:0 0 12px currentColor;
+}
+.atb-asset span {
+  font-size:10px;
+  color:#aeb9c6;
+}
+.atb-asset strong {
+  font-size:15px;
+  color:#fff;
+}
+.atb-asset.btc b {color:#ffad45}
+.atb-asset.eth b {color:#b3a1ff}
+.atb-asset.sol b {color:#55efc4}
+.atb-asset.silver b {color:#cbd5e1}
+.atb-terminal-footer {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:14px;
+  color:#8493a5;
+  font-size:9px;
+}
+@keyframes atbGoldGlow {
+  from {box-shadow:0 0 8px #ffc85a44}
+  to {box-shadow:0 0 24px #ffc85a99}
+}
+@media(max-width:600px) {
+  .atb-terminal {padding:12px}
+  .atb-terminal-header h2 {font-size:18px!important}
+  .atb-asset {padding:9px}
+  .atb-asset strong {font-size:13px}
+  #atb-gold-price {font-size:25px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .atb-gold-icon {animation:none}
+}
+/* ATB Animated Market Icons */
+
+.atb-terminal .atb-asset {
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.atb-terminal .atb-asset.btc { --coin-glow: #ffad45; }
+.atb-terminal .atb-asset.eth { --coin-glow: #b3a1ff; }
+.atb-terminal .atb-asset.sol { --coin-glow: #55efc4; }
+.atb-terminal .atb-asset.silver { --coin-glow: #cbd5e1; }
+
+.atb-terminal .atb-asset b {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--coin-glow);
+    background: radial-gradient(circle at 30% 20%, #ffffff25, #071226);
+    color: var(--coin-glow);
+    box-shadow: 0 0 12px var(--coin-glow);
+    animation: atbCoinFloat 3s ease-in-out infinite;
+}
+
+.atb-terminal .atb-asset.btc b {
+    animation: atbCoinRotate 4s ease-in-out infinite;
+}
+
+.atb-terminal .atb-asset.eth b {
+    animation-delay: .5s;
+}
+
+.atb-terminal .atb-asset.sol b {
+    animation: atbCoinPulse 2.5s ease-in-out infinite;
+}
+
+.atb-terminal .atb-asset.silver b {
+    animation: atbCoinFloat 3s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.atb-terminal .atb-asset::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        #ffffff12 50%,
+        transparent 65%
+    );
+    transform: translateX(-120%);
+    animation: atbCoinShine 6s infinite;
+}
+
+.atb-terminal .atb-asset:hover {
+    transform: translateY(-4px);
+    border-color: var(--coin-glow);
+    box-shadow: 0 0 18px var(--coin-glow);
+}
+
+@keyframes atbCoinFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes atbCoinRotate {
+    0%, 100% { transform: perspective(100px) rotateY(-20deg); }
+    50% { transform: perspective(100px) rotateY(20deg); }
+}
+
+@keyframes atbCoinPulse {
+    0%, 100% { transform: scale(1); opacity: .85; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes atbCoinShine {
+    0%, 65% { transform: translateX(-120%); }
+    90%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atb-terminal .atb-asset b,
+    .atb-terminal .atb-asset::after {
+        animation: none;
+    }
+}
+

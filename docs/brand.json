@@ -1,0 +1,10 @@
+{
+    "name": "VELTORA",
+    "tagline": "Building Value. Shaping Tomorrow.",
+    "publicLanguage": "en",
+    "memberLanguage": "en",
+    "adminLanguage": "ar",
+    "adminDirection": "rtl",
+    "theme": "black-gold",
+    "environment": "development"
+}

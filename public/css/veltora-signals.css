@@ -1,0 +1,112 @@
+﻿.signal-panel{
+background:linear-gradient(145deg,#191b20,#101115);
+border:1px solid #554629;
+border-radius:20px;
+padding:24px;
+margin:20px 0;
+}
+.signal-heading,.signal-controls{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+}
+.signal-heading h2,.signal-panel h2{
+color:#e4c675;
+}
+.simulation-badge{
+color:#d4af37;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:7px 12px;
+font-size:11px;
+}
+.signal-controls{
+justify-content:flex-start;
+margin:20px 0;
+}
+.signal-controls select,.signal-controls button{
+background:#111318;
+color:#f5f1e8;
+border:1px solid #806c39;
+border-radius:10px;
+padding:12px;
+}
+.signal-controls button{
+background:#d4af37;
+color:#08090b;
+cursor:pointer;
+font-weight:bold;
+}
+.signal-summary,.indicator-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:14px;
+}
+.signal-summary article,.indicator-grid article{
+padding:18px;
+background:#0d0f13;
+border:1px solid #353127;
+border-radius:12px;
+}
+.signal-summary span,.indicator-grid span{
+display:block;
+font-size:12px;
+color:#aaa;
+}
+.signal-summary strong,.indicator-grid strong{
+display:block;
+font-size:23px;
+margin-top:12px;
+color:#d4af37;
+overflow-wrap:anywhere;
+}
+.signal-buy{color:#2ecc91!important}
+.signal-sell{color:#ef6464!important}
+.signal-neutral{color:#d4af37!important}
+.signal-meter{
+height:7px;
+background:#303030;
+border-radius:10px;
+overflow:hidden;
+margin:20px 0;
+}
+#signalMeter{
+height:100%;
+width:0;
+background:#d4af37;
+transition:width .4s;
+}
+#signalChart{
+width:100%;
+height:340px;
+display:block;
+}
+#signalReasons p{
+border-bottom:1px solid #333;
+padding:12px 0;
+}
+.signal-table{overflow-x:auto}
+.signal-table table{
+width:100%;
+border-collapse:collapse;
+}
+.signal-table th,.signal-table td{
+text-align:start;
+padding:13px;
+border-bottom:1px solid #303036;
+white-space:nowrap;
+}
+.signal-table th{color:#d4af37}
+.signal-panel p{font-size:13px;color:#b9b9b9}
+@media(max-width:600px){
+.signal-panel{padding:15px}
+.signal-summary,.indicator-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.signal-summary strong,.indicator-grid strong{
+font-size:17px;
+}
+#signalChart{height:240px}
+}

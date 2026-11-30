@@ -1,0 +1,367 @@
+
+/* VELTORA ROYAL EXECUTIVE */
+
+body.vex {
+    --accent:#e7c77f;
+    background:
+        radial-gradient(ellipse at 10% 5%,#30271d,transparent 35%),
+        radial-gradient(ellipse at 80% 90%,#152622,transparent 40%),
+        #080a0e;
+}
+
+body.vex > header {
+    min-height:80px;
+    background:linear-gradient(110deg,#14171e,#101216);
+    box-shadow:0 10px 35px #0006;
+}
+
+body.vex #vexSidebar {
+    top:80px;
+    width:265px;
+    padding:18px 15px;
+    background:linear-gradient(165deg,#1c1e25,#0c0e13 65%);
+    border-left:1px solid #d4af3740;
+    box-shadow:-12px 0 40px #0003;
+}
+
+body.vex main {
+    margin-right:265px;
+    padding:30px;
+}
+
+.vex .vex-nav-brand {
+    padding:15px 0 30px;
+    border-bottom:1px solid #ffffff12;
+    margin-bottom:15px;
+}
+
+.vex .vex-logo {
+    width:105px;
+    height:105px;
+    display:grid;
+    place-items:center;
+    border-radius:28px;
+    background:linear-gradient(145deg,#493a20,#13161c);
+    border:1px solid #e7c77f88;
+    box-shadow:0 0 35px #d4af3722,inset 0 1px 2px #ffffff44;
+    animation:royalFloat 5s ease-in-out infinite;
+}
+
+.vex .vex-logo img {
+    width:80px;
+    height:80px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px #d4af3777);
+}
+
+.vex #vexSidebar button {
+    min-height:54px;
+    font-size:14px;
+    font-weight:600;
+    border-radius:13px;
+    padding:12px 15px;
+}
+
+.vex #vexSidebar button .vex-icon {
+    color:var(--room-color,#e7c77f);
+    width:25px;
+    height:25px;
+    filter:drop-shadow(0 0 7px currentColor);
+}
+
+.vex #vexSidebar button[aria-current="page"] {
+    color:white;
+    background:linear-gradient(110deg,#ffffff06,#ffffff12);
+    border-color:var(--room-color,#e7c77f);
+    box-shadow:0 5px 25px #0004;
+}
+
+.vex .vex-hero {
+    min-height:255px;
+    padding:38px;
+    border-radius:27px;
+    border-color:var(--accent);
+    background:
+        radial-gradient(circle at 15% 50%,#d4af3725,transparent 45%),
+        linear-gradient(125deg,#22262e,#101319);
+    isolation:isolate;
+}
+
+.vex .vex-hero::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(#ffffff06 1px,transparent 1px),
+        linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+    background-size:32px 32px;
+    z-index:-1;
+}
+
+.vex .vex-hero::after {
+    content:none;
+}
+
+.vex .vex-hero h1 {
+    color:#fff;
+    font-size:clamp(28px,4vw,43px);
+    text-shadow:0 0 24px #ffffff22;
+}
+
+.vex .vex-hero small {
+    color:var(--accent);
+}
+
+.vex .royal-emblem {
+    position:absolute;
+    left:45px;
+    top:50%;
+    transform:translateY(-50%);
+    width:170px;
+    height:170px;
+    display:grid;
+    place-items:center;
+    pointer-events:none;
+}
+
+.royal-emblem img {
+    width:100px;
+    height:100px;
+    filter:drop-shadow(0 0 22px #d4af3788);
+    animation:royalFloat 5s ease-in-out infinite;
+}
+
+.royal-emblem::before,
+.royal-emblem::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border:1px dashed #e7c77f66;
+    border-radius:50%;
+    animation:royalSpin 24s linear infinite;
+}
+
+.royal-emblem::after {
+    inset:15px;
+    border-style:solid;
+    border-color:#e7c77f33;
+    transform:rotateX(45deg);
+    animation:none;
+}
+
+.vex .statistics {
+    gap:20px;
+}
+
+.vex .statistics article {
+    --card-color:#e7c77f;
+    min-height:180px;
+    padding:24px;
+    overflow:hidden;
+    border-radius:23px;
+    border-color:#ffffff18;
+    background:linear-gradient(145deg,#252a33,#12151c);
+    box-shadow:0 15px 35px #0005,inset 0 1px 0 #ffffff12;
+}
+
+.vex .statistics article:nth-child(2) {
+    --card-color:#65e8b3;
+}
+
+.vex .statistics article:nth-child(3) {
+    --card-color:#ffbf70;
+}
+
+.vex .statistics article:nth-child(4) {
+    --card-color:#9bbfff;
+}
+
+.vex .statistics article:nth-child(5) {
+    --card-color:#ff929d;
+}
+
+.vex .statistics article:nth-child(6) {
+    --card-color:#c8afff;
+}
+
+.vex .statistics article::after {
+    content:"";
+    position:absolute;
+    inset:auto 0 0;
+    height:3px;
+    background:var(--card-color);
+    box-shadow:0 0 20px var(--card-color);
+}
+
+.vex .statistics article .vex-icon {
+    width:42px;
+    height:42px;
+    padding:8px;
+    border-radius:12px;
+    background:#ffffff08;
+    border:1px solid #ffffff18;
+    color:var(--card-color);
+    filter:drop-shadow(0 0 6px var(--card-color));
+}
+
+.vex .statistics article strong {
+    color:var(--card-color);
+    font-size:36px;
+    font-weight:800;
+    text-shadow:0 0 20px #ffffff12;
+}
+
+.vex .statistics article span {
+    font-size:14px;
+    color:#c8cbd2;
+}
+
+.vex .panel,
+.vex .vfo-panel,
+.vex .vs-panel,
+.vex .vc-panel,
+.vex #veltoraWeeklyFinance {
+    background:linear-gradient(145deg,#1c2028,#11141a);
+    border:1px solid #ffffff16;
+    border-top:2px solid var(--accent);
+    border-radius:24px;
+    box-shadow:0 18px 45px #0005;
+}
+
+.vex h2 {
+    color:#f8f6f1;
+    font-size:23px;
+    margin-bottom:22px;
+}
+
+.vex .panel-heading {
+    padding-bottom:12px;
+    border-bottom:1px solid #ffffff12;
+}
+
+.vex th {
+    background:#252a33;
+    color:var(--accent);
+}
+
+.vex td {
+    border-bottom:1px solid #ffffff0d;
+}
+
+.vex tbody tr:nth-child(even) {
+    background:#ffffff03;
+}
+
+.vex input:not([type="checkbox"]),
+.vex select,
+.vex textarea {
+    min-height:46px;
+    border-color:#ffffff20;
+    background:#0d1016;
+}
+
+.vex .royal-dashboard {
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:20px;
+    margin:25px 0;
+}
+
+.royal-card {
+    padding:26px;
+    border-radius:23px;
+    border:1px solid #ffffff18;
+    background:linear-gradient(145deg,#20252e,#11141b);
+    box-shadow:0 15px 35px #0004;
+}
+
+.royal-card h2 {
+    font-size:19px;
+    margin:0 0 25px;
+}
+
+.royal-metric {
+    margin:18px 0;
+}
+
+.royal-metric-label {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    color:#d5d8df;
+    font-size:13px;
+    margin-bottom:9px;
+}
+
+.royal-track {
+    height:9px;
+    border-radius:20px;
+    background:#ffffff09;
+    overflow:hidden;
+}
+
+.royal-fill {
+    height:100%;
+    width:0;
+    border-radius:20px;
+    background:var(--bar-color);
+    box-shadow:0 0 12px var(--bar-color);
+    transition:width .6s ease;
+}
+
+.royal-shortcuts {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.vex .royal-shortcuts button {
+    min-height:85px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    background:#ffffff06;
+    color:#f5f1e8;
+    border:1px solid #ffffff18;
+    border-radius:15px;
+}
+
+.vex .royal-shortcuts button:hover {
+    border-color:#e7c77f;
+    background:#d4af3712;
+}
+
+.royal-shortcuts .vex-icon {
+    color:#e7c77f;
+    width:28px;
+    height:28px;
+}
+
+@keyframes royalSpin {
+    to {transform:rotate(360deg)}
+}
+
+@keyframes royalFloat {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-7px)}
+}
+
+@media(max-width:1050px) {
+    body.vex main {
+        margin-right:0;
+        padding:20px;
+    }
+}
+
+@media(max-width:700px) {
+    body.vex main {padding:12px}
+    .vex .royal-dashboard {grid-template-columns:1fr}
+    .vex .royal-emblem {display:none}
+    .vex .vex-hero {min-height:180px;padding:24px}
+    .vex .statistics {gap:12px}
+    .vex .statistics article {min-height:150px;padding:16px}
+    .vex .statistics article strong {font-size:27px}
+    .royal-card {padding:18px}
+}

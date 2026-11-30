@@ -1,0 +1,170 @@
+.auth-page {
+    background:
+        radial-gradient(ellipse at 20% 20%,#b8864529,transparent 45%),
+        linear-gradient(120deg,#08090bc9,#08090b85),
+        url("/images/veltora/architecture/tower-01.jpg") center/cover fixed;
+    color:#f5f1e8;
+}
+
+.auth-card,.identity-card {
+    position:relative;
+    background:linear-gradient(145deg,#24272e,#111318 65%);
+    border:1px solid #d4af3780;
+    border-radius:28px;
+    box-shadow:0 25px 90px #000b,
+               0 0 35px #d4af3722,
+               inset 0 1px 0 #ffffff20;
+}
+
+.auth-card h1,.identity-card h1 {
+    color:#fff2cf;
+    text-shadow:0 0 18px #d4af3744;
+}
+
+.auth-description,.auth-note,.auth-links,
+.identity-card p {
+    color:#e4e0d7;
+}
+
+.auth-logo {
+    width:100px;
+    filter:drop-shadow(0 0 18px #d4af3790);
+    animation:vtFloat 4s ease-in-out infinite;
+}
+
+.auth-field label {
+    color:#f5dfaa;
+    font-weight:600;
+}
+
+.auth-field input,.auth-field select,
+#adminLogin input {
+    box-sizing:border-box;
+    background:#090b10;
+    color:#fff;
+    border:1px solid #9c793f;
+    border-radius:13px;
+    min-height:54px;
+}
+
+.auth-field input:focus,
+#adminLogin input:focus {
+    outline:none;
+    border-color:#ffe5a0;
+    box-shadow:0 0 18px #d4af3740;
+}
+
+.vt-password-wrap {
+    position:relative;
+    width:100%;
+}
+
+.vt-password-wrap input {
+    width:100%;
+    padding-inline-end:58px!important;
+}
+
+.vt-eye {
+    position:absolute;
+    inset-inline-end:7px;
+    top:50%;
+    transform:translateY(-50%);
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid #d4af3760;
+    border-radius:11px;
+    background:linear-gradient(145deg,#4a3b22,#17191f);
+    color:#ffe4a0;
+    cursor:pointer;
+    box-shadow:0 0 12px #d4af3725;
+}
+
+.vt-eye svg,.vt-field-icon svg {
+    width:21px;
+    height:21px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.vt-field-icon {
+    display:inline-grid;
+    place-items:center;
+    width:29px;
+    height:29px;
+    margin-inline-end:8px;
+    border-radius:8px;
+    color:#ffe4a0;
+    background:linear-gradient(145deg,#70552b,#211c14);
+    box-shadow:0 0 13px #d4af3740;
+    vertical-align:middle;
+}
+
+.auth-submit,.identity-card .gold-button {
+    background:linear-gradient(125deg,#a87825,#ffe3a0,#c3973c);
+    color:#151109!important;
+    font-weight:800;
+    border:1px solid #ffe4a0;
+    border-radius:13px;
+    box-shadow:0 5px 25px #d4af3740;
+    transition:transform .2s,box-shadow .2s;
+}
+
+.auth-submit:hover,.identity-card .gold-button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 7px 35px #d4af3770;
+}
+
+.identity-icon,.upload-icon {
+    filter:drop-shadow(0 0 12px #d4af3790);
+}
+
+.vt-document-preview {
+    display:block;
+    max-width:100%;
+    max-height:220px;
+    object-fit:contain;
+    margin:15px auto;
+    border:1px solid #d4af37;
+    border-radius:12px;
+}
+
+.vt-document-preview[hidden] {
+    display:none!important;
+}
+
+.vt-steps {
+    margin:18px 0;
+    padding:13px;
+    border:1px solid #d4af3750;
+    border-radius:12px;
+    color:#ffe5b0;
+    background:#d4af370c;
+    font-size:13px;
+    line-height:1.8;
+    text-align:center;
+}
+
+@keyframes vtFloat {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-7px)}
+}
+
+@media(max-width:600px) {
+    .auth-card,.identity-card {
+        border-radius:20px;
+        max-width:100%;
+        box-sizing:border-box;
+    }
+    .auth-page {background-attachment:scroll}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .auth-logo,.auth-card,.identity-card {
+        animation:none!important;
+    }
+}

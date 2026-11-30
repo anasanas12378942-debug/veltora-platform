@@ -1,0 +1,146 @@
+﻿.auth-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(110deg,#08090BF5,#08090BB0),
+        url("../images/veltora/architecture/tower-01.jpg")
+        center/cover fixed;
+}
+
+.auth-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 6%;
+    border-bottom:1px solid var(--border);
+    gap:15px;
+}
+
+.auth-header-actions {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.auth-header a {
+    color:var(--gold-light);
+    text-decoration:none;
+}
+
+.auth-container {
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:45px 16px;
+}
+
+.auth-card {
+    width:100%;
+    max-width:490px;
+    padding:38px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:rgba(21,23,28,.94);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 80px #0009,0 0 35px #D4AF3715;
+    animation:authReveal .6s ease both;
+}
+
+.auth-logo {
+    display:block;
+    width:85px;
+    margin:0 auto 25px;
+    filter:drop-shadow(0 0 14px #D4AF3750);
+}
+
+.auth-card h1 {
+    text-align:center;
+    font-size:30px;
+    letter-spacing:0;
+    color:var(--gold-light);
+}
+
+.auth-description {
+    text-align:center;
+    color:var(--text-secondary);
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.auth-field {
+    margin-bottom:20px;
+}
+
+.auth-field label {
+    display:block;
+    margin-bottom:9px;
+    color:var(--gold-light);
+    font-size:14px;
+}
+
+.auth-field input,
+.auth-field select {
+    width:100%;
+    min-height:52px;
+    background:#08090B;
+    color:var(--text-primary);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:13px;
+    font-size:15px;
+}
+
+.auth-field input:focus,
+.auth-field select:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 15px #D4AF3720;
+}
+
+.auth-submit {
+    width:100%;
+    margin-top:12px;
+    min-height:50px;
+    font-size:16px;
+}
+
+.auth-links {
+    text-align:center;
+    margin-top:25px;
+    line-height:2;
+    color:var(--text-secondary);
+}
+
+.auth-links a {
+    color:var(--gold-light);
+    text-decoration:none;
+}
+
+.auth-note {
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    text-align:center;
+    color:var(--text-secondary);
+    font-size:12px;
+    line-height:1.7;
+    margin-top:20px;
+}
+
+.auth-footer {
+    text-align:center;
+    color:var(--text-muted);
+    padding:25px;
+    font-size:12px;
+}
+
+@keyframes authReveal {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:600px) {
+    .auth-card {padding:24px}
+    .auth-header {padding:15px}
+    .auth-header-actions {gap:8px}
+    .auth-card h1 {font-size:25px}
+}

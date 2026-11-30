@@ -1,0 +1,528 @@
+.atb-premium {
+    direction: rtl;
+    margin: 24px 0;
+    color: #f1f6ff;
+    font-family: inherit;
+}
+
+.atb-premium * {
+    box-sizing: border-box;
+}
+
+.atb-premium-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 22px;
+    border: 1px solid #426ca766;
+    background: radial-gradient(ellipse at top left,#203f6b,transparent 65%),linear-gradient(145deg,#102343,#071226);
+    box-shadow: 0 12px 35px #0004;
+}
+
+.atb-premium h2 {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    margin: 0 0 16px !important;
+}
+
+.atb-premium p,
+.atb-premium small {
+    color: #b6c9e5 !important;
+}
+
+.atb-membership {
+    min-height: 240px;
+    border-color: #9db7dc88;
+}
+
+.atb-membership::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg,transparent 35%,#ffffff13 50%,transparent 65%);
+    transform: translateX(-120%);
+    animation: atbMemberShine 7s infinite;
+}
+
+.atb-member-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.atb-member-logo {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%,#365b90,#08152c);
+    border: 2px solid #c0d6f8;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #80baff66;
+    animation: atbMemberLogo 5s ease-in-out infinite;
+}
+
+.atb-member-number {
+    direction: ltr;
+    text-align: right;
+    font-size: 28px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    color: #e0ebff;
+    margin: 20px 0;
+}
+
+.atb-member-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.atb-member-details strong {
+    display: block;
+    color: white;
+    margin-top: 7px;
+}
+
+.atb-member-state {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid #8199bd66;
+    border-radius: 20px;
+    color: #b6c9e5;
+}
+
+.atb-member-state[data-active="true"] {
+    color: #55efc4;
+    border-color: #55efc477;
+    box-shadow: 0 0 14px #55efc433;
+}
+
+.atb-premium-balance {
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 12px 0;
+    direction: ltr;
+    text-align: right;
+}
+
+.atb-premium-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.atb-premium-filters button {
+    background: #172e50;
+    color: #dceaff;
+    border: 1px solid #466d9c;
+    border-radius: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.atb-premium-filters button.selected {
+    background: #315b92;
+    border-color: #9ac6ff;
+    color: white;
+}
+
+#atbMemberChart {
+    display: block;
+    width: 100%;
+    height: 210px;
+    direction: ltr;
+}
+
+.atb-financial-summary {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.atb-financial-summary div {
+    background: #ffffff07;
+    border: 1px solid #ffffff18;
+    border-radius: 12px;
+    padding: 13px;
+}
+
+.atb-financial-summary strong {
+    display: block;
+    color: white;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.atb-project-empty {
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px dashed #6b8fbd66;
+    border-radius: 15px;
+    background: #ffffff05;
+}
+
+.atb-building-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 12px #83baff88);
+    animation: atbBuildingFloat 3s ease-in-out infinite;
+}
+
+.atb-project-card {
+    border: 1px solid #6b8fbd66;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 15px;
+    background: #ffffff07;
+}
+
+.atb-project-card h3 {
+    color: white !important;
+}
+
+.atb-project-card img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.atb-project-card progress {
+    width: 100%;
+    accent-color: #55efc4;
+}
+
+@keyframes atbMemberShine {
+    0%,60% {transform:translateX(-120%)}
+    90%,100% {transform:translateX(120%)}
+}
+
+@keyframes atbMemberLogo {
+    0%,100% {transform:perspective(180px) rotateY(-15deg)}
+    50% {transform:perspective(180px) rotateY(15deg)}
+}
+
+@keyframes atbBuildingFloat {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-5px)}
+}
+
+@media(max-width:600px) {
+    .atb-premium-panel {padding:17px}
+    .atb-member-number {font-size:23px}
+    .atb-financial-summary {grid-template-columns:1fr}
+    .atb-premium-balance {font-size:28px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .atb-premium *,
+    .atb-premium *::after {
+        animation:none !important;
+    }
+}
+
+/* ATB LUXURY ANIMATED EMBLEM */
+
+.atb-premium .atb-member-logo {
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+    margin: 12px;
+    border-radius: 50%;
+    border: 3px solid #e5c780;
+    background:
+        radial-gradient(circle at 30% 20%,#ffffff55,transparent 40%),
+        radial-gradient(circle,#284d80 0%,#101e38 55%,#030914 100%);
+    color: #fff0c4;
+    font-family: Georgia,serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow:
+        0 1px 0 #b58a40,
+        0 2px 0 #8d6425,
+        0 3px 0 #533b16,
+        0 0 15px #ffda8b99;
+    box-shadow:
+        inset 0 0 0 5px #09172b,
+        inset 0 0 0 6px #c7a460,
+        inset 0 0 25px #5ca8ff55,
+        0 0 15px #e8c16b55,
+        0 0 40px #448aff44;
+    animation: atbLuxuryPulse 4s ease-in-out infinite;
+}
+
+.atb-premium .atb-member-logo::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px solid transparent;
+    border-top-color: #f6d68c;
+    border-bottom-color: #f6d68c;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px #ffce72);
+    animation: atbLuxuryOrbit 5s linear infinite;
+    pointer-events: none;
+}
+
+.atb-premium .atb-member-logo::after {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border: 1px solid #80caff33;
+    border-left: 3px solid #9deaff;
+    border-right: 3px solid #9deaff;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 0%,#ffffff 0 2px,#66d9ff 3px,transparent 7px),
+        radial-gradient(circle at 50% 100%,#ffffff 0 2px,#ffce72 3px,transparent 7px);
+    filter: drop-shadow(0 0 6px #66cfff);
+    animation: atbLuxuryOrbitReverse 8s linear infinite;
+    pointer-events: none;
+}
+
+.atb-premium .atb-membership {
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 30%,#3261a433,transparent 40%),
+        radial-gradient(circle at 90% 90%,#c8a45a15,transparent 35%),
+        linear-gradient(135deg,#172f52,#091426 65%,#142c4b);
+}
+
+@keyframes atbLuxuryOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes atbLuxuryOrbitReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes atbLuxuryPulse {
+    0%,100% {
+        transform: perspective(400px) rotateY(-8deg) scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: perspective(400px) rotateY(8deg) scale(1.06);
+        filter: brightness(1.25);
+    }
+}
+
+@media(max-width:600px) {
+    .atb-premium .atb-member-logo {
+        width: 82px;
+        height: 82px;
+        font-size: 21px;
+        margin: 15px;
+    }
+
+    .atb-premium .atb-member-logo::before {
+        inset: -8px;
+    }
+
+    .atb-premium .atb-member-logo::after {
+        inset: -14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .atb-premium .atb-member-logo,
+    .atb-premium .atb-member-logo::before,
+    .atb-premium .atb-member-logo::after {
+        animation: none !important;
+    }
+}
+
+/* END ATB LUXURY ANIMATED EMBLEM */
+
+
+/* ATB PURPLE NEON EFFECTS */
+
+.atb-premium .atb-building-icon {
+    color: #70edff;
+    filter: drop-shadow(0 0 12px #70edff);
+    animation: atbPurpleGlow 3s ease-in-out infinite;
+}
+
+.atb-premium .atb-premium-panel {
+    border-color: #70edff55;
+    box-shadow:
+        0 10px 35px #0004,
+        0 0 18px #459dff18,
+        inset 0 0 20px #459dff08;
+    transition: box-shadow .4s, border-color .4s;
+}
+
+.atb-premium .atb-premium-panel:hover {
+    border-color: #8daaff99;
+    box-shadow:
+        0 10px 35px #0004,
+        0 0 28px #70edff44;
+}
+
+.atb-premium .atb-premium-filters button {
+    background: linear-gradient(145deg,#172e4c,#151b35);
+    border: 1px solid #70edff66;
+    color: #e8faff;
+    transition: all .3s ease;
+}
+
+.atb-premium .atb-premium-filters button.selected {
+    background: linear-gradient(135deg,#2465ad,#49458c);
+    border-color: #70edff;
+    color: #ffffff;
+    animation: atbPurpleButton 3s ease-in-out infinite;
+}
+
+.atb-premium .atb-premium-filters button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px #70edff88;
+}
+
+.atb-premium .atb-financial-summary div {
+    border-color: #70edff44;
+    background: linear-gradient(145deg,#70edff10,#ffffff04);
+    transition: all .3s ease;
+}
+
+.atb-premium .atb-financial-summary div:hover {
+    border-color: #8daaff;
+    box-shadow: 0 0 20px #70edff44;
+    transform: translateY(-3px);
+}
+
+.atb-premium .atb-member-logo::after {
+    border-color: #70edff44;
+    border-left-color: #d6c4ff;
+    border-right-color: #8daaff;
+    filter: drop-shadow(0 0 9px #70edff);
+}
+
+.atb-premium .atb-project-empty {
+    border-color: #70edff66;
+    background: radial-gradient(
+        ellipse at center,
+        #459dff15,
+        transparent 75%
+    );
+}
+
+@keyframes atbPurpleGlow {
+    0%,100% {
+        filter: drop-shadow(0 0 5px #459dff);
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 12px #8daaff)
+            drop-shadow(0 0 24px #70edff);
+        transform: translateY(-5px) scale(1.08);
+    }
+}
+
+@keyframes atbPurpleButton {
+    0%,100% {
+        box-shadow: 0 0 7px #70edff44;
+    }
+    50% {
+        box-shadow: 0 0 20px #8daaff88;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .atb-premium .atb-building-icon,
+    .atb-premium .atb-premium-filters button.selected {
+        animation: none !important;
+    }
+}
+
+/* END ATB PURPLE NEON EFFECTS */
+
+
+/* ATB FORCED VIOLET DESIGN */
+
+#atbPremiumMember .atb-member-logo {
+    background: radial-gradient(
+        circle at 30% 20%,
+        #70edff,
+        #254c91 40%,
+        #071323 85%
+    ) !important;
+
+    color: #ffffff !important;
+    border: 3px solid #70edff !important;
+    font-weight: 900 !important;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 20px #8daaff !important;
+
+    animation: atbVioletPulse 2.8s ease-in-out infinite !important;
+}
+
+#atbPremiumMember .atb-member-logo::before {
+    border-top-color: #e8faff !important;
+    border-bottom-color: #70edff !important;
+    filter: drop-shadow(0 0 10px #8daaff) !important;
+}
+
+#atbPremiumMember .atb-member-logo::after {
+    border-left-color: #70edff !important;
+    border-right-color: #70edff !important;
+    filter: drop-shadow(0 0 12px #70edff) !important;
+}
+
+#atbPremiumMember .atb-membership {
+    border: 1px solid #8daaff !important;
+
+    background: linear-gradient(
+        135deg,#142e50,#10172e,#20264b
+    ) !important;
+
+    box-shadow:
+        0 0 25px #459dff55,
+        inset 0 0 30px #70edff22 !important;
+}
+
+@keyframes atbVioletPulse {
+    0%,100% {
+        box-shadow: 0 0 15px #459dff;
+        transform: scale(1);
+    }
+    50% {
+        box-shadow:
+            0 0 25px #8daaff,
+            0 0 45px #459dff;
+        transform: scale(1.06);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #atbPremiumMember .atb-member-logo {
+        animation: none !important;
+    }
+}/* ATB DASHBOARD STATUS MESSAGE */
+
+body #dashboardMessage {
+    background: linear-gradient(145deg, #14243d, #080f1e) !important;
+    color: #edf5ff !important;
+    border: 1px solid rgba(112, 237, 255, .35) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 16px rgba(112, 237, 255, .12) !important;
+}

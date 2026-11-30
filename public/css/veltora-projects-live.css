@@ -1,0 +1,112 @@
+.veltora-project-panel {
+    margin:24px 0;
+    padding:24px;
+    background:linear-gradient(145deg,#191a1e,#101114);
+    border:1px solid #d4af3740;
+    border-radius:20px;
+    color:#f5f1e8;
+}
+
+.veltora-project-panel h2 {
+    color:#e7ca7b;
+    margin-bottom:18px;
+}
+
+.vp-form {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+    margin:20px 0;
+}
+
+.vp-form input,
+.vp-form select,
+.vp-form textarea {
+    box-sizing:border-box;
+    width:100%;
+    padding:13px;
+    color:#f5f1e8;
+    background:#101114;
+    border:1px solid #d4af3740;
+    border-radius:10px;
+    font:inherit;
+    color-scheme:dark;
+}
+
+.vp-form textarea {
+    min-height:90px;
+    resize:vertical;
+}
+
+.veltora-project-panel button {
+    padding:11px 16px;
+    background:#d4af37;
+    color:#101114;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.veltora-project-panel button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.vp-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+}
+
+.vp-card {
+    padding:20px;
+    background:#ffffff05;
+    border:1px solid #d4af3730;
+    border-radius:16px;
+    overflow-wrap:anywhere;
+}
+
+.vp-card h3 {
+    color:#e7ca7b;
+}
+
+.vp-card p {
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.vp-card strong {
+    color:#d4af37;
+}
+
+.vp-card button {
+    margin:8px 4px;
+}
+
+.vp-table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.vp-table th,
+.vp-table td {
+    padding:12px;
+    border-bottom:1px solid #ffffff15;
+    text-align:start;
+}
+
+.vp-scroll {
+    overflow-x:auto;
+}
+
+@media(max-width:600px) {
+    .veltora-project-panel {
+        padding:15px;
+    }
+
+    .vp-form,
+    .vp-grid {
+        grid-template-columns:1fr;
+    }
+}

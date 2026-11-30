@@ -1,0 +1,71 @@
+﻿.wallet-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:18px;
+margin:24px 0;
+}
+.wallet-card,.wallet-panel{
+background:linear-gradient(145deg,#191b20,#101115);
+border:1px solid #66542e;
+border-radius:18px;
+padding:24px;
+}
+.wallet-card span{
+display:block;
+color:#d8d1c3;
+font-size:14px;
+}
+.wallet-card strong{
+display:block;
+color:#e4c675;
+font-size:30px;
+margin-top:16px;
+overflow-wrap:anywhere;
+}
+.wallet-panel{
+margin:20px 0;
+}
+.wallet-panel h2{
+color:#e4c675;
+}
+.wallet-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin:20px 0;
+}
+.wallet-buttons button{
+border:1px solid #d4af37;
+background:#d4af37;
+color:#111;
+padding:13px 22px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+.wallet-buttons button:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+.wallet-table{
+overflow-x:auto;
+}
+.wallet-table table{
+width:100%;
+border-collapse:collapse;
+}
+.wallet-table td,.wallet-table th{
+padding:14px;
+border-bottom:1px solid #333;
+text-align:start;
+white-space:nowrap;
+}
+.wallet-table th{
+color:#d4af37;
+}
+.wallet-credit{color:#2ecc91}
+.wallet-debit{color:#ef6464}
+@media(max-width:600px){
+.wallet-card,.wallet-panel{padding:16px}
+.wallet-card strong{font-size:24px}
+}

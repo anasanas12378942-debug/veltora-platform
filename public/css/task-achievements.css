@@ -1,0 +1,119 @@
+/* =========================================
+   A.T.B. - Premium Achievement Design
+   ========================================= */
+
+#taskAchievements {
+    background: linear-gradient(
+        145deg, #14243d, #080f1e
+    ) !important;
+
+    border: 1px solid rgba(141, 170, 255, .35) !important;
+    border-radius: 20px !important;
+    color: #edf5ff !important;
+    box-shadow: 0 0 24px rgba(112, 237, 255, .08);
+}
+
+#taskAchievements h2 {
+    color: #70edff !important;
+    text-shadow: 0 0 14px rgba(112, 237, 255, .45);
+}
+
+#taskAchievements p {
+    color: #dce8ff !important;
+}
+
+#taskAchievements .achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 1fr)
+    );
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#taskAchievements .achievement-item {
+    padding: 15px;
+    border: 1px solid rgba(141, 170, 255, .25);
+    border-radius: 16px;
+    transition: transform .25s, box-shadow .25s;
+}
+
+#taskAchievements .achievement-item p {
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+/* الشارات المكتسبة */
+
+#taskAchievements .achievement-item.unlocked {
+    background: linear-gradient(
+        135deg, #142e43, #252744
+    ) !important;
+
+    border: 1px solid #70edff !important;
+    box-shadow: 0 0 15px rgba(112, 237, 255, .20);
+    opacity: 1;
+}
+
+#taskAchievements .achievement-item.unlocked strong {
+    color: #70edff !important;
+    text-shadow: 0 0 10px rgba(112, 237, 255, .45);
+}
+
+/* الشارات المقفلة */
+
+#taskAchievements .achievement-item.locked {
+    background: #101a2d !important;
+    border: 1px solid rgba(141, 170, 255, .20) !important;
+    opacity: .8;
+}
+
+#taskAchievements .achievement-item.locked strong {
+    color: #a7bddb !important;
+}
+
+#taskAchievements .achievement-item small {
+    color: #d6c4ff !important;
+}
+
+/* التأثيرات الحركية */
+
+#taskAchievements .achievement-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(141, 170, 255, .25);
+}
+
+/* توافق الجوال */
+
+@media (max-width: 600px) {
+    #taskAchievements {
+        padding: 15px !important;
+    }
+
+    #taskAchievements .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #taskAchievements .achievement-item {
+        min-width: 0;
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 360px) {
+    #taskAchievements .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #taskAchievements .achievement-item {
+        transition: none;
+    }
+
+    #taskAchievements .achievement-item:hover {
+        transform: none;
+    }
+}

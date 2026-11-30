@@ -1,0 +1,86 @@
+﻿#atbPushSettings {
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid rgba(112,237,255,.25);
+    border-radius: 18px;
+    background: linear-gradient(135deg,#101d35,#172340,#20243e);
+    box-shadow: 0 0 25px rgba(112,170,255,.08);
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+#atbPushSettings h2 {
+    color: #d6e8ff !important;
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+#atbPushSettings p {
+    color: #c4d2e8 !important;
+    line-height: 1.8;
+}
+
+#atbPushSettings .atb-push-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    font-size: 28px;
+    background: linear-gradient(135deg,#70edff,#8daaff,#d6c4ff);
+    box-shadow: 0 0 22px rgba(141,170,255,.35);
+}
+
+#atbPushStatus {
+    display: block;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 10px;
+    background: rgba(255,255,255,.06);
+    color: #d6c4ff !important;
+}
+
+#atbPushSettings .atb-push-actions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+#atbPushSettings button {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+#atbPushEnable {
+    background: linear-gradient(100deg,#70edff,#8daaff,#d6c4ff) !important;
+    color: #101d35 !important;
+    border: 0;
+}
+
+#atbPushDisable {
+    background: rgba(255,255,255,.05) !important;
+    color: #d6e8ff !important;
+    border: 1px solid rgba(141,170,255,.35);
+}
+
+#atbPushSettings button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media(max-width:480px) {
+    #atbPushSettings {
+        padding: 15px;
+    }
+
+    #atbPushSettings .atb-push-actions {
+        grid-template-columns: minmax(0,1fr);
+    }
+}

@@ -1,0 +1,455 @@
+body.atb-clean-room {
+    --surface: #191c21;
+    --panel: #22262c;
+    --border: #41454c;
+    --accent: #c8b08a;
+    --text: #f0f0ed;
+    background: #101216 !important;
+    color: var(--text) !important;
+    font-family: Tahoma, Arial, sans-serif;
+    color-scheme: dark;
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.8;
+}
+
+body.atb-clean-room * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #66615a #191c21;
+}
+
+body.atb-clean-room::before,
+body.atb-clean-room::after {
+    display: none !important;
+}
+
+body.atb-clean-room .topbar {
+    min-height: 78px;
+    padding: 16px 30px !important;
+    background: #191c21 !important;
+    border-bottom: 1px solid #41454c !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room .brand {
+    color: #e4d4bb !important;
+    text-decoration: none;
+}
+
+body.atb-clean-room .brand strong {
+    color: #e4d4bb !important;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+body.atb-clean-room .atb-brand-orbit {
+    color: #c8b08a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room .atb-room-shell {
+    display: grid !important;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1600px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+body.atb-clean-room .atb-room-sidebar {
+    background: #191c21 !important;
+    border: 1px solid #41454c !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    position: sticky;
+    top: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+    align-self: start;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room .atb-room-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+body.atb-clean-room .atb-room-navlink {
+    display: block;
+    padding: 12px !important;
+    background: transparent !important;
+    color: #dededb !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    text-decoration: none;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room .atb-room-navlink:hover {
+    background: #292d33 !important;
+    border-color: #55514a !important;
+}
+
+body.atb-clean-room .atb-room-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 10px !important;
+}
+
+body.atb-clean-room h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #f0f0ed !important;
+    margin: 0 0 12px;
+}
+
+body.atb-clean-room h2,
+body.atb-clean-room h3 {
+    color: #dedbd4 !important;
+}
+
+body.atb-clean-room h1,
+body.atb-clean-room h2,
+body.atb-clean-room h3,
+body.atb-clean-room strong {
+    text-shadow: none !important;
+}
+
+body.atb-clean-room p,
+body.atb-clean-room small,
+body.atb-clean-room label {
+    color: #bfc1c5 !important;
+}
+
+body.atb-clean-room .card,
+body.atb-clean-room .dash-card,
+body.atb-clean-room .admin-card,
+body.atb-clean-room .auth-card,
+body.atb-clean-room .achievement-item,
+body.atb-clean-room #dashboardTaskProgress,
+body.atb-clean-room #dailyTaskSummary,
+body.atb-clean-room #lastLoginCard,
+body.atb-clean-room #atbPowerCard,
+body.atb-clean-room main > section[style] {
+    background: #22262c !important;
+    border: 1px solid #41454c !important;
+    border-radius: 14px !important;
+    color: #f0f0ed !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+body.atb-clean-room .admin-card {
+    padding: 24px !important;
+}
+
+body.atb-clean-room .admin-card strong {
+    display: block;
+    color: #f0f0ed !important;
+    font-size: 30px;
+    margin-top: 14px;
+}
+
+body.atb-clean-room .btn,
+body.atb-clean-room button {
+    background: #30343b !important;
+    border: 1px solid #555960 !important;
+    color: #f0f0ed !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.atb-clean-room button:hover,
+body.atb-clean-room .btn:hover {
+    background: #41454c !important;
+}
+
+body.atb-clean-room input,
+body.atb-clean-room select,
+body.atb-clean-room textarea {
+    background: #15171b !important;
+    color: #f0f0ed !important;
+    border: 1px solid #555960 !important;
+    border-radius: 9px !important;
+    accent-color: #c8b08a;
+}
+
+body.atb-clean-room input:focus,
+body.atb-clean-room select:focus {
+    border-color: #c8b08a !important;
+}
+
+body.atb-clean-room .auth-wrap {
+    max-width: 620px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.atb-clean-room .auth-card {
+    padding: 32px !important;
+}
+
+body.atb-clean-room .field {
+    margin-bottom: 18px;
+}
+
+body.atb-clean-room .captcha-box {
+    background: #191c21 !important;
+    border: 1px solid #41454c;
+}
+
+body.atb-clean-room a:not(.btn) {
+    color: #d4c3a7 !important;
+}
+
+body.atb-clean-room footer {
+    background: #191c21 !important;
+    border-color: #41454c !important;
+    padding: 24px !important;
+}
+
+body.atb-clean-room :focus-visible {
+    outline: 2px solid #c8b08a !important;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    body.atb-clean-room .atb-room-shell {
+        grid-template-columns: 1fr !important;
+        padding: 12px;
+        gap: 15px;
+    }
+
+    body.atb-clean-room .atb-room-sidebar {
+        position: static;
+        max-height: 320px;
+    }
+
+    body.atb-clean-room .atb-room-main {
+        padding: 0 !important;
+    }
+
+    body.atb-clean-room .auth-card {
+        padding: 22px !important;
+    }
+}
+body.atb-clean-room #dashboardTaskProgress,
+body.atb-clean-room #dailyTaskSummary,
+body.atb-clean-room .achievement-grid,
+body.atb-clean-room .achievement-item {
+    background: #22262c !important;
+    border-color: #41454c !important;
+    color: #e8e6e2 !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room #dashboardTaskProgress *,
+body.atb-clean-room #dailyTaskSummary *,
+body.atb-clean-room .achievement-item * {
+    color: #e8e6e2 !important;
+    border-color: #41454c !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room #dashboardProgressBar {
+    background: #9b9b91 !important;
+    box-shadow: none !important;
+}
+
+body.atb-clean-room.atb-rebuilt #dashboardTaskProgress,
+body.atb-clean-room.atb-rebuilt #dailyTaskSummary,
+body.atb-clean-room.atb-rebuilt #lastLoginCard {
+    background: linear-gradient(145deg,#242b33,#191f26) !important;
+    color: #f1eee8 !important;
+    border: 1px solid #9b8060 !important;
+    border-radius: 17px !important;
+    box-shadow: 0 10px 30px #0005 !important;
+}
+
+body.atb-clean-room.atb-rebuilt #dashboardTaskProgress *,
+body.atb-clean-room.atb-rebuilt #dailyTaskSummary *,
+body.atb-clean-room.atb-rebuilt #lastLoginCard * {
+    color: #eee9df !important;
+    text-shadow: none !important;
+}
+
+body.atb-clean-room.atb-rebuilt #dashboardTaskProgress h2,
+body.atb-clean-room.atb-rebuilt #dailyTaskSummary h2,
+body.atb-clean-room.atb-rebuilt #dailyTaskSummary h3 {
+    color: #d5b58a !important;
+}
+
+body.atb-clean-room.atb-rebuilt #dashboardTaskProgress p,
+body.atb-clean-room.atb-rebuilt #dailyTaskSummary p {
+    color: #c3c8cd !important;
+}
+
+body.atb-clean-room.atb-rebuilt #dashboardProgressBar {
+    background: linear-gradient(90deg,#8b7658,#d5b58a) !important;
+}
+
+
+/* =========================================
+   A.T.B. LIVING ARCHITECTURE
+   Visual layer only
+   ========================================= */
+
+body.atb-clean-room {
+    background:
+      radial-gradient(ellipse at 15% 15%,rgba(190,140,80,.09),transparent 42%),
+      radial-gradient(ellipse at 85% 70%,rgba(110,45,55,.08),transparent 40%),
+      #090a0d !important;
+}
+
+body.atb-clean-room .atb-virtual-world-layer {
+    opacity: .95 !important;
+    z-index: 0 !important;
+}
+
+body.atb-clean-room .atb-world-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Transparent glass panels */
+
+body.atb-clean-room .atb-room-sidebar,
+body.atb-clean-room .dash-card,
+body.atb-clean-room .admin-card,
+body.atb-clean-room .auth-card,
+body.atb-clean-room #dashboardTaskProgress,
+body.atb-clean-room #dailyTaskSummary,
+body.atb-clean-room #lastLoginCard,
+body.atb-clean-room #taskAchievements,
+body.atb-clean-room .achievement-item {
+    background: linear-gradient(
+      145deg,
+      rgba(34,29,24,.70),
+      rgba(15,16,18,.62)
+    ) !important;
+    border: 1px solid rgba(207,165,108,.32) !important;
+    backdrop-filter: blur(9px) saturate(125%);
+    -webkit-backdrop-filter: blur(9px) saturate(125%);
+    box-shadow:
+      0 12px 35px rgba(0,0,0,.22),
+      inset 0 1px rgba(255,230,190,.09) !important;
+}
+
+/* Keep navigation icon backgrounds transparent */
+
+body.atb-clean-room .atb-room-navlink {
+    background: rgba(10,12,14,.16) !important;
+}
+
+body.atb-clean-room .atb-room-navlink svg,
+body.atb-clean-room .atb-room-navlink i,
+body.atb-clean-room button svg,
+body.atb-clean-room button i {
+    background: transparent !important;
+    transition: filter .35s ease, transform .35s ease;
+}
+
+/* Crimson light */
+
+body.atb-clean-room .atb-room-navlink:nth-child(3n+1) :is(svg,i),
+body.atb-clean-room button:nth-child(3n+1) :is(svg,i) {
+    color: #ff536b !important;
+    filter: drop-shadow(0 0 5px rgba(255,55,85,.65));
+    animation: atbCrimsonPulse 2.8s ease-in-out infinite;
+}
+
+/* Emerald light */
+
+body.atb-clean-room .atb-room-navlink:nth-child(3n+2) :is(svg,i),
+body.atb-clean-room button:nth-child(3n+2) :is(svg,i) {
+    color: #55e5a0 !important;
+    filter: drop-shadow(0 0 6px rgba(55,230,145,.65));
+    animation: atbEmeraldPulse 3.2s ease-in-out infinite;
+}
+
+/* Metallic gold */
+
+body.atb-clean-room .atb-room-navlink:nth-child(3n) :is(svg,i),
+body.atb-clean-room button:nth-child(3n) :is(svg,i) {
+    color: #e8c48a !important;
+    filter: drop-shadow(0 0 7px rgba(225,180,105,.65));
+}
+
+/* Glass icons, not solid black boxes */
+
+body.atb-clean-room .atb-room-navlink :is(svg,i) {
+    background-color: transparent !important;
+    border: 0 !important;
+}
+
+/* Rotating logo emblem */
+
+body.atb-clean-room :is(.brand img,.logo img,.site-logo img,.navbar-brand img) {
+    animation: atbLogoRotation 18s linear infinite;
+    filter: drop-shadow(0 0 9px rgba(226,183,117,.65));
+    transform-origin: center;
+}
+
+body.atb-clean-room :is(.brand,.logo,.site-logo,.navbar-brand) {
+    color: #f0d5a7 !important;
+    text-shadow: 0 0 12px rgba(222,177,108,.3);
+}
+
+/* Achievements */
+
+body.atb-clean-room #taskAchievements {
+    background: rgba(24,23,21,.76) !important;
+    color: #f0e6d5 !important;
+}
+
+body.atb-clean-room #taskAchievements * {
+    color: #eee4d5;
+}
+
+body.atb-clean-room #taskAchievements h2 {
+    color: #e7c18b !important;
+}
+
+/* Icon animations */
+
+@keyframes atbCrimsonPulse {
+    0%,100% {
+        filter: drop-shadow(0 0 3px rgba(255,55,85,.35));
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(255,55,85,.95));
+    }
+}
+
+@keyframes atbEmeraldPulse {
+    0%,100% {
+        filter: drop-shadow(0 0 3px rgba(55,230,145,.35));
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(55,230,145,.95));
+    }
+}
+
+@keyframes atbLogoRotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body.atb-clean-room :is(.brand img,.logo img,.site-logo img,.navbar-brand img),
+    body.atb-clean-room .atb-room-navlink :is(svg,i),
+    body.atb-clean-room button :is(svg,i) {
+        animation: none !important;
+    }
+}

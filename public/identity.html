@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTORA | Identity Verification</title>
+<link rel="stylesheet" href="/css/veltora-theme.css">
+<link rel="stylesheet" href="/css/veltora-identity.css">
+<link rel="stylesheet" href="/css/veltora-membership.css">
+<link rel="stylesheet" href="/css/veltora-notifications.css">
+<link rel="stylesheet" href="/css/veltora-auth-luxury.css"><link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/css/veltora-legal-footer.css">
+</head>
+<body>
+
+<main class="identity-card">
+
+<div class="identity-top">
+    <strong>VELTORA</strong>
+    <button id="languageButton" type="button">العربية</button>
+</div>
+
+<div class="identity-icon">&#128737;</div>
+
+<h1 data-t="title">Identity Verification</h1>
+
+<p data-t="description">
+Complete your identity verification to continue.
+</p>
+
+<div id="identityStatus" class="identity-status" role="status">
+Loading...
+</div>
+
+<form id="identityForm" hidden>
+
+<label for="document" class="upload-area">
+
+<span class="upload-icon">&#128196;</span>
+
+<strong data-t="choose">
+Choose identity document
+</strong>
+
+<span>JPG / PNG / WEBP - 2 MB</span>
+
+<input id="document" type="file"
+accept="image/jpeg,image/png,image/webp" required>
+
+</label>
+
+<button id="uploadButton" class="gold-button" type="submit"
+data-t="upload">
+Submit document
+</button>
+
+</form>
+
+<p class="identity-notice" data-t="notice">
+Do not upload real personal documents at this stage.
+</p>
+
+<button id="refreshButton" class="secondary-button"
+data-t="refresh">
+Refresh status
+</button>
+
+<button id="logoutButton" class="secondary-button"
+data-t="logout">
+Sign out
+</button>
+
+<section id="joinPanel" class="join-panel" hidden>
+
+    <h2 id="joinTitle">Membership</h2>
+
+    <div class="join-amount">$500.00</div>
+
+    <div class="join-detail">
+        <span id="joinFeeLabel">Membership fee (10%)</span>
+        <strong>$50.00</strong>
+    </div>
+
+    <div class="join-detail">
+        <span id="joinNetLabel">Net membership amount</span>
+        <strong>$450.00</strong>
+    </div>
+
+    <p id="joinStatus" role="status"></p>
+
+    <p id="joinNotice"></p>
+
+    <button id="joinSubmit" type="button" class="gold-button">
+        Submit request
+    </button>
+
+</section>
+
+</main>
+
+<script src="/js/veltora-identity.js"></script>
+
+<script src="/js/veltora-membership.js"></script>
+<script src="/js/veltora-notifications.js"></script>
+<script src="/js/veltora-auth-luxury.js"></script><script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+</body>
+</html>

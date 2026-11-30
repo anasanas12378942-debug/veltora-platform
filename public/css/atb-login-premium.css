@@ -1,0 +1,82 @@
+body.atb-login-page{min-height:100vh;margin:0;color:#fff;background:radial-gradient(ellipse at 15% 25%,#1868ac66,transparent 45%),radial-gradient(ellipse at 85% 70%,#4b4b9166,transparent 45%),linear-gradient(145deg,#060b19,#10172e,#0c142b)!important}
+body.atb-login-page::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#8daaff 1px,transparent 2px),radial-gradient(circle,#ffffff88 1px,transparent 2px);background-size:91px 91px,147px 147px;opacity:.25;animation:atbLoginStars 35s linear infinite}
+body.atb-login-page .topbar{position:relative;background:#080e20cc!important;border-bottom:1px solid #70edff44!important}
+body.atb-login-page .auth-wrap{position:relative;width:100%;max-width:520px!important;margin:45px auto!important;padding:0 18px!important;box-sizing:border-box}
+body.atb-login-page .auth-card{position:relative;isolation:isolate;box-sizing:border-box;padding:35px!important;border-radius:30px!important;border:1px solid #8daaff99!important;background:linear-gradient(145deg,#142b49ed,#0c1429f5,#191d3ced)!important;backdrop-filter:blur(20px);box-shadow:0 25px 80px #0008,0 0 35px #459dff55,inset 0 0 35px #70edff10!important;animation:atbLoginEntrance .7s ease both}
+.atb-login-identity{display:flex;flex-direction:column;align-items:center;padding:25px 0 30px}
+.atb-login-emblem{position:relative;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;border:3px solid #70edff;background:radial-gradient(circle at 30% 20%,#70edff,#254c91 45%,#071323 85%);animation:atbLoginPulse 3s ease-in-out infinite}
+.atb-login-emblem span{color:#fff;font-family:Georgia,serif;font-size:30px;font-weight:900;letter-spacing:2px;text-shadow:0 0 15px #e8faff}
+.atb-login-emblem::before,.atb-login-emblem::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.atb-login-emblem::before{inset:-12px;border:2px solid transparent;border-top-color:#e8faff;border-bottom-color:#70edff;filter:drop-shadow(0 0 8px #8daaff);animation:atbLoginOrbit 4s linear infinite}
+.atb-login-emblem::after{inset:-21px;border:1px solid #70edff44;border-left:3px solid #70edff;border-right:3px solid #70edff;filter:drop-shadow(0 0 10px #70edff);animation:atbLoginOrbit 7s linear infinite reverse}
+.atb-login-caption{margin-top:35px;color:#70edff;font-size:10px;letter-spacing:3px;direction:ltr;text-align:center}
+body.atb-login-page .auth-card h1{color:#fff!important;font-size:30px!important;text-align:center;margin:0 0 10px!important}
+body.atb-login-page .auth-card>p{color:#c6d8ec!important;text-align:center;margin-bottom:30px!important}
+body.atb-login-page .field{position:relative;margin-bottom:22px!important}
+body.atb-login-page .field label{display:block;color:#f0f8ff!important;font-weight:700;margin-bottom:10px}
+body.atb-login-page .field label::before{content:"\0040";display:inline-block;margin-inline-end:8px;color:#70edff;text-shadow:0 0 12px #70edff}
+body.atb-login-page .field label[for=password]::before{content:"\26BF"}
+body.atb-login-page .field input{box-sizing:border-box;width:100%!important;min-height:54px;padding:14px 42px!important;background:#090e20!important;color:#fff!important;border:1px solid #70edff88!important;border-radius:14px!important;font-size:16px;transition:border-color .3s,box-shadow .3s}
+body.atb-login-page .field input:focus{outline:2px solid #8daaff55!important;border-color:#70edff!important;box-shadow:0 0 20px #70edff44!important}
+body.atb-login-page .auth-submit{position:relative;overflow:hidden;width:100%!important;min-height:55px;margin-top:10px;border:1px solid #70edff!important;border-radius:15px!important;background:linear-gradient(120deg,#155ca5,#459dff,#6157bd)!important;color:#fff!important;font-size:17px!important;font-weight:800;box-shadow:0 0 25px #459dff55!important}
+body.atb-login-page .auth-submit::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent,#ffffff44,transparent);animation:atbLoginShine 4s infinite}
+body.atb-login-page .auth-submit:disabled{opacity:.65;cursor:wait}
+body.atb-login-page .auth-links{text-align:center;margin-top:25px;color:#c6d8ec!important}
+body.atb-login-page .auth-links a{display:block;margin-top:13px;padding:13px;border:1px solid #70edff66;border-radius:13px;color:#e8faff!important;background:#70edff10;font-weight:700;text-decoration:none}
+body.atb-login-page .form-message{margin-top:15px;font-size:14px}
+body.atb-login-page footer{position:relative;border-top-color:#70edff44!important}
+body.atb-login-page footer a{color:#b9d8f5!important}
+@keyframes atbLoginOrbit{to{transform:rotate(360deg)}}
+@keyframes atbLoginPulse{0%,100%{box-shadow:0 0 18px #459dff88}50%{box-shadow:0 0 40px #70edff}}
+@keyframes atbLoginStars{to{background-position:91px 182px,147px 294px}}
+@keyframes atbLoginShine{0%,20%{transform:translateX(-150%)}65%,100%{transform:translateX(150%)}}
+@keyframes atbLoginEntrance{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){body.atb-login-page .auth-wrap{margin:25px auto!important}body.atb-login-page .auth-card{padding:24px!important;border-radius:23px!important}.atb-login-emblem{width:92px;height:92px}.atb-login-emblem span{font-size:25px}}
+@media(prefers-reduced-motion:reduce){body.atb-login-page::before,body.atb-login-page .auth-card,.atb-login-emblem,.atb-login-emblem::before,.atb-login-emblem::after,body.atb-login-page .auth-submit::before{animation:none!important}}
+
+/* ATB VIOLET BUTTONS FIX */
+
+body.atb-login-page #loginForm button.auth-submit {
+    background: linear-gradient(120deg,#1766bc,#70edff,#665fc4) !important;
+    color: #ffffff !important;
+    border: 1px solid #70edff !important;
+    box-shadow: 0 0 25px #70edff88 !important;
+    animation: atbVioletButton 3s ease-in-out infinite !important;
+}
+
+body.atb-login-page #loginForm .field button[type="button"] {
+    background: linear-gradient(135deg,#20264b,#254c91) !important;
+    color: #e8faff !important;
+    border: 1px solid #8daaff !important;
+    border-radius: 10px !important;
+    padding: 9px 15px !important;
+    box-shadow: 0 0 12px #70edff55 !important;
+    text-shadow: 0 0 8px #8daaff !important;
+    transition: all .3s ease !important;
+}
+
+body.atb-login-page #loginForm .field button[type="button"]:hover {
+    background: #665fc4 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 22px #8daaff !important;
+}
+
+body.atb-login-page .field::after {
+    top: 40px !important;
+    bottom: auto !important;
+}
+
+@keyframes atbVioletButton {
+    0%,100% {
+        box-shadow: 0 0 12px #459dff66;
+    }
+    50% {
+        box-shadow: 0 0 30px #8daaffaa;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body.atb-login-page #loginForm button.auth-submit {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,173 @@
+.vc-panel {
+    margin:25px 0;
+    padding:25px;
+    color:#f5f1e8;
+    border:1px solid #d4af3745;
+    border-radius:24px;
+    background:linear-gradient(145deg,#191a1e,#090a0d);
+}
+
+.vc-panel [hidden] {
+    display:none !important;
+}
+
+.vc-header {
+    text-align:center;
+    padding:20px;
+}
+
+.vc-header span {
+    color:#d4af37;
+    letter-spacing:4px;
+    font-size:12px;
+}
+
+.vc-header h2,
+.vc-panel h3 {
+    color:#f3d57d;
+}
+
+.vc-announcements,
+.vc-chat {
+    margin:18px 0;
+    padding:18px;
+    border:1px solid #d4af3730;
+    border-radius:16px;
+    background:#ffffff04;
+}
+
+.vc-announcement {
+    padding:16px;
+    margin:12px 0;
+    border:1px solid #ffffff15;
+    border-radius:12px;
+    background:#15171c;
+    overflow-wrap:anywhere;
+}
+
+.vc-announcement.pinned {
+    border-color:#d4af37;
+    box-shadow:0 0 15px #d4af3715;
+}
+
+.vc-announcement p,
+.vc-message p {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    line-height:1.7;
+}
+
+.vc-announcement small,
+.vc-message small {
+    color:#aaa;
+    font-size:11px;
+}
+
+.vc-panel button {
+    padding:10px 15px;
+    margin:4px;
+    border:1px solid #d4af3760;
+    border-radius:9px;
+    color:#f3d57d;
+    background:#1b1913;
+    cursor:pointer;
+}
+
+.vc-panel button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.vc-panel input:not([type="checkbox"]),
+.vc-panel textarea {
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    border:1px solid #d4af3740;
+    border-radius:10px;
+    background:#101114;
+    color:#f5f1e8;
+    font:inherit;
+}
+
+.vc-panel textarea {
+    min-height:85px;
+    resize:vertical;
+}
+
+#vcPublish {
+    display:grid;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.vc-messages {
+    height:400px;
+    overflow:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:15px;
+    background:#0b0c0f;
+    border-radius:12px;
+}
+
+.vc-message {
+    align-self:flex-start;
+    max-width:90%;
+    padding:13px;
+    border:1px solid #ffffff15;
+    border-radius:12px;
+    background:#202228;
+    overflow-wrap:anywhere;
+}
+
+.vc-message.own {
+    align-self:flex-end;
+    background:#d4af3715;
+    border-color:#d4af3750;
+}
+
+.vc-message strong {
+    color:#e7ca7b;
+    font-size:12px;
+}
+
+.vc-message.moderated {
+    opacity:.65;
+    border-color:#a85c5c;
+}
+
+#vcSend {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:end;
+    gap:10px;
+    margin-top:15px;
+}
+
+#vcChatNotice,
+#vcStatus {
+    color:#aaa;
+    font-size:13px;
+}
+
+@media(max-width:750px) {
+
+    .vc-panel {
+        padding:14px;
+    }
+
+    .vc-announcements,
+    .vc-chat {
+        padding:12px;
+    }
+
+    .vc-messages {
+        height:350px;
+    }
+
+    #vcSend {
+        grid-template-columns:1fr;
+    }
+}

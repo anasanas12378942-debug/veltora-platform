@@ -1,0 +1,95 @@
+.veltora-notification-bell {
+    position:fixed;
+    top:85px;
+    right:22px;
+    z-index:900;
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    border:1px solid #d4af37;
+    background:#171717;
+    color:#f5e5ad;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 0 24px #d4af3730;
+}
+
+[dir="rtl"] .veltora-notification-bell {
+    right:auto;
+    left:22px;
+}
+
+.veltora-notification-count {
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    min-width:22px;
+    padding:3px;
+    border-radius:20px;
+    background:#d4af37;
+    color:#111;
+    font-size:11px;
+    font-weight:800;
+}
+
+.veltora-notification-panel {
+    position:fixed;
+    top:150px;
+    right:22px;
+    width:min(390px,calc(100vw - 44px));
+    max-height:65vh;
+    overflow:auto;
+    padding:20px;
+    z-index:901;
+    background:#111318;
+    color:#f5f1e8;
+    border:1px solid #d4af3760;
+    border-radius:20px;
+    box-shadow:0 20px 70px #0009;
+}
+
+[dir="rtl"] .veltora-notification-panel {
+    right:auto;
+    left:22px;
+}
+
+.veltora-notification-panel[hidden] {
+    display:none !important;
+}
+
+.veltora-notification-item {
+    padding:15px;
+    margin:10px 0;
+    background:#ffffff06;
+    border:1px solid #ffffff15;
+    border-radius:12px;
+}
+
+.veltora-notification-item.unread {
+    border-color:#d4af3770;
+    background:#d4af3710;
+}
+
+.veltora-notification-item strong {
+    color:#e7ca7b;
+}
+
+.veltora-notification-item p {
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.veltora-notification-item small {
+    color:#aaa;
+}
+
+.veltora-notification-item button {
+    display:block;
+    margin-top:10px;
+    padding:7px 12px;
+    border:1px solid #d4af3750;
+    border-radius:8px;
+    background:#1b1b1b;
+    color:#e7ca7b;
+    cursor:pointer;
+}

@@ -1,0 +1,57 @@
+
+/* ATB ORIGINAL HOMEPAGE COLOR IDENTITY */
+
+:root {
+    --atb-cyan: #70edff;
+    --atb-blue: #8daaff;
+    --atb-purple: #d6c4ff;
+
+    --atb-original-gradient: linear-gradient(
+        100deg,
+        #ffffff,
+        #70edff 35%,
+        #8daaff 68%,
+        #d6c4ff
+    );
+}
+
+body.atb-login-page #loginForm button.auth-submit,
+body.atb-register-page #registerForm button.auth-submit,
+#atbPremiumMember .atb-premium-filters button.selected {
+    background: var(--atb-original-gradient) !important;
+    color: #071323 !important;
+    border-color: #70edff !important;
+    box-shadow: 0 0 25px #70edff55 !important;
+}
+
+body.atb-login-page .atb-login-caption,
+body.atb-register-page .atb-reg-caption {
+    background: var(--atb-original-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+html body .admin-page .admin-card strong {
+    background: var(--atb-original-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#atbRegisterSpace .atbs-tile {
+    background: linear-gradient(
+        145deg,#193b62,#10162d,#29284e
+    );
+    border-color: #70edff99;
+}
+
+#atbRegisterSpace .atbs-tile:nth-child(2) {
+    border-color: #8daaff;
+}
+
+#atbRegisterSpace .atbs-tile:nth-child(3) {
+    border-color: #d6c4ff;
+}
+
+/* END ATB ORIGINAL HOMEPAGE COLOR IDENTITY */

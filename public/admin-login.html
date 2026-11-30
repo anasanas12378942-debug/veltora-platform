@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTORA | الإدارة</title>
+<link rel="stylesheet" href="/css/veltora-identity.css">
+<link rel="stylesheet" href="/css/veltora-auth-luxury.css"><link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
+</head>
+<body>
+
+<main class="identity-card">
+
+<div class="identity-top">
+<strong>VELTORA</strong>
+</div>
+
+<div class="identity-icon">&#128274;</div>
+
+<h1>تسجيل دخول الإدارة</h1>
+
+<p>بوابة الإدارة المركزية</p>
+
+<form id="adminLogin">
+
+<input id="contact"
+type="email"
+autocomplete="username"
+placeholder="البريد الإلكتروني"
+required
+style="width:100%;padding:15px;margin:10px 0;border-radius:10px">
+
+<input id="password"
+type="password"
+autocomplete="current-password"
+placeholder="كلمة المرور"
+required
+minlength="16"
+style="width:100%;padding:15px;margin:10px 0;border-radius:10px">
+
+<button class="gold-button" id="submitButton">
+تسجيل الدخول
+</button>
+
+</form>
+
+<div id="message" class="identity-status" role="status">
+يرجى إدخال بيانات الإدارة
+</div>
+
+<button id="logoutButton" class="secondary-button" hidden>
+تسجيل الخروج
+</button>
+
+<p class="identity-notice">
+بيئة الإدارة المحلية التجريبية
+</p>
+
+</main>
+
+<script src="/js/veltora-admin-login.js"></script>
+
+<script src="/js/veltora-auth-luxury.js"></script><script src="/js/veltora-royal-global.js"></script></body>
+</html>

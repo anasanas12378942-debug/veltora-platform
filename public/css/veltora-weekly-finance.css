@@ -1,0 +1,65 @@
+#veltoraWeeklyFinance {
+    direction:rtl;
+    background:#15171c;
+    color:#f5f1e8;
+    border:1px solid #d4af3760;
+    border-radius:20px;
+    padding:24px;
+    margin:24px auto;
+    max-width:1200px;
+}
+#veltoraWeeklyFinance * {
+    box-sizing:border-box;
+}
+#veltoraWeeklyFinance h2 {
+    color:#d4af37;
+}
+#veltoraWeeklyFinance form {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+}
+#veltoraWeeklyFinance input,
+#veltoraWeeklyFinance button {
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    font:inherit;
+}
+#veltoraWeeklyFinance input {
+    background:#08090b;
+    color:#f5f1e8;
+    border:1px solid #555;
+}
+#veltoraWeeklyFinance button {
+    background:linear-gradient(135deg,#d4af37,#b88645);
+    color:#08090b;
+    border:0;
+    font-weight:bold;
+    cursor:pointer;
+}
+#veltoraWeeklyFinance button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+.vwf-card {
+    padding:18px;
+    background:#08090b;
+    border:1px solid #ffffff15;
+    border-radius:14px;
+    margin:12px 0;
+    overflow-wrap:anywhere;
+}
+.vwf-card p {
+    margin:8px 0;
+}
+#vwfStatus {
+    color:#f5f1e8;
+    padding:12px 0;
+}
+@media(max-width:600px) {
+    #veltoraWeeklyFinance {
+        padding:14px;
+        margin:12px;
+    }
+}

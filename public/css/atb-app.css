@@ -1,0 +1,193 @@
+﻿#atbMobileNav{display:none}
+@media(max-width:768px){
+body.atb-app-member{padding-bottom:calc(105px + env(safe-area-inset-bottom))!important}
+#atbMobileNav{
+position:fixed;bottom:0;right:0;left:0;z-index:9000;
+display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+gap:4px;padding:10px 6px calc(10px + env(safe-area-inset-bottom));
+background:linear-gradient(135deg,#0a172a,#192441);
+backdrop-filter:blur(24px);
+border-top:1px solid #70edff55;
+border-radius:23px 23px 0 0;
+box-shadow:0 -8px 35px #0006;direction:rtl
+}
+#atbMobileNav a{
+display:flex!important;flex-direction:column;
+align-items:center;justify-content:center;gap:6px;
+min-height:60px;padding:8px 2px!important;
+border-radius:15px;color:#a7bad4!important;
+background:transparent!important;text-decoration:none!important;
+font-size:11px;font-weight:700
+}
+#atbMobileNav svg{
+width:25px;height:25px;fill:none;stroke:currentColor;
+stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
+}
+#atbMobileNav a.active{
+background:linear-gradient(145deg,#70edff20,#8daaff25,#d6c4ff15)!important;
+color:white!important;box-shadow:inset 0 0 0 1px #70edff40
+}
+#atbMobileNav a.active svg{
+color:#70edff;animation:atbNavGlow 3s ease-in-out infinite
+}
+body.atb-app-member #atbInstallButton{
+bottom:calc(100px + env(safe-area-inset-bottom))!important
+}
+@keyframes atbNavGlow{
+0%,100%{filter:drop-shadow(0 0 4px #70edff)}
+50%{filter:drop-shadow(0 0 12px #8daaff)}
+}
+}
+@media(prefers-reduced-motion:reduce){
+#atbMobileNav svg{animation:none!important}
+}
+#atbAppSplash{
+position:fixed;inset:0;z-index:99999;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+background:radial-gradient(circle,#192e50,#060e1c 70%);
+transition:opacity .4s ease;
+pointer-events:none
+}
+#atbAppSplash .atb-splash-core{
+position:relative;width:150px;height:150px;
+display:grid;place-items:center
+}
+#atbAppSplash .atb-splash-ring{
+position:absolute;inset:0;border-radius:50%;
+border:2px solid transparent;
+border-top-color:#70edff;
+border-bottom-color:#8daaff;
+animation:atbSplashSpin 2s linear infinite;
+box-shadow:0 0 25px #70edff30
+}
+#atbAppSplash .atb-splash-ring:nth-child(2){
+inset:12px;border-top-color:#d6c4ff;
+animation-direction:reverse;
+animation-duration:3s
+}
+#atbAppSplash strong{
+font-size:38px;letter-spacing:5px;
+color:white;text-shadow:0 0 20px #70edff
+}
+#atbAppSplash p{
+margin-top:30px;color:#a7bad4;
+font-size:12px;letter-spacing:4px
+}
+#atbAppSplash.atb-hide{opacity:0}
+@keyframes atbSplashSpin{
+to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+#atbAppSplash *{animation:none!important}
+}
+#atbSmartBell{
+position:fixed;top:85px;left:18px;
+width:48px;height:48px;
+display:grid;place-items:center;
+z-index:8500;border-radius:16px;
+background:linear-gradient(145deg,#142740,#202e50);
+border:1px solid #70edff70;
+color:#70edff;
+box-shadow:0 0 20px #70edff25;
+text-decoration:none
+}
+#atbSmartBell svg{
+width:25px;height:25px;
+fill:none;stroke:currentColor;
+stroke-width:1.7;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+#atbSmartBell .atb-bell-count{
+position:absolute;top:-7px;right:-7px;
+min-width:22px;height:22px;
+padding:0 4px;box-sizing:border-box;
+border-radius:20px;
+display:grid;place-items:center;
+background:linear-gradient(100deg,#70edff,#8daaff,#d6c4ff);
+color:#081426;font-size:11px;font-weight:900
+}
+#atbSmartBell .atb-bell-count[hidden]{display:none}
+#atbSmartBell.has-unread svg{
+animation:atbBellPulse 2.5s ease-in-out infinite
+}
+@keyframes atbBellPulse{
+0%,100%{transform:rotate(0);filter:drop-shadow(0 0 3px #70edff)}
+45%{transform:rotate(12deg)}
+55%{transform:rotate(-12deg);filter:drop-shadow(0 0 10px #8daaff)}
+}
+@media(prefers-reduced-motion:reduce){
+#atbSmartBell svg{animation:none!important}
+}
+#atbTaskCountdown{
+margin:18px auto;
+padding:24px 18px;
+width:100%;max-width:100%;
+box-sizing:border-box;
+text-align:center;direction:rtl;
+border-radius:24px;
+border:1px solid #70edff45;
+background:radial-gradient(ellipse at top,#203c60,#0b172b 80%);
+box-shadow:0 0 25px #70edff12
+}
+#atbTaskCountdown .atb-clock-icon{
+font-size:30px;
+animation:atbClockGlow 3s infinite
+}
+#atbTaskCountdown h3{
+color:#fff;margin:10px 0;font-size:17px
+}
+#atbCountdownTime{
+font-size:clamp(32px,7vw,48px);
+font-weight:900;letter-spacing:4px;
+direction:ltr;font-variant-numeric:tabular-nums;
+background:linear-gradient(100deg,#fff,#70edff 35%,#8daaff 68%,#d6c4ff);
+-webkit-background-clip:text;
+background-clip:text;color:transparent
+}
+#atbCountdownLabel{
+color:#b5c9e5;font-size:13px;margin:12px 0
+}
+#atbTaskCountdown .atb-clock-link{
+display:inline-block;padding:10px 22px;
+border-radius:12px;border:1px solid #70edff55;
+color:#70edff!important;text-decoration:none;
+background:#70edff10
+}
+@keyframes atbClockGlow{
+0%,100%{filter:drop-shadow(0 0 4px #70edff)}
+50%{filter:drop-shadow(0 0 15px #8daaff)}
+}
+@media(prefers-reduced-motion:reduce){
+#atbTaskCountdown *{animation:none!important}
+}
+.atb-balance-toggle{
+display:inline-flex!important;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:9px 16px;
+margin:10px auto;
+border:1px solid #70edff55;
+border-radius:14px;
+background:linear-gradient(145deg,#142740,#202e50);
+color:#70edff!important;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 0 15px #70edff15
+}
+.atb-balance-toggle svg{
+width:21px;height:21px;
+fill:none;stroke:currentColor;
+stroke-width:1.7;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+body.atb-balance-hidden #accountBalance,
+body.atb-balance-hidden #atbPremiumBalance{
+filter:blur(12px)!important;
+user-select:none!important;
+pointer-events:none!important
+}

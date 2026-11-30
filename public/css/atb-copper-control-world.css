@@ -1,0 +1,82 @@
+/* A.T.B. COPPER CONTROL WORLD — last-loaded visual layer */
+:root{--navy:#e9eef6;--muted:#a8b5c7;--border:#b879455c;--blue:#e6a363;--atb-copper:#e7a566;--atb-bg:#070e19;color-scheme:dark}
+html{background:#070e19!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 65% 45% at 87% -5%,#a45a2530,transparent),radial-gradient(ellipse 60% 55% at -12% 70%,#20395570,transparent),linear-gradient(135deg,#070e19,#0d1c2c 52%,#080e18)!important;color:#f3eee8!important;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(#e3a36208 1px,transparent 1px),linear-gradient(90deg,#e3a36208 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#0008,transparent 85%)}
+body>*{position:relative} .topbar{position:relative!important;z-index:10;background:linear-gradient(100deg,#101d2ef5,#080f1bf2)!important;border-bottom:1px solid #dc96516b!important;box-shadow:0 12px 36px #0009!important;padding:15px clamp(16px,4vw,55px)!important;backdrop-filter:blur(18px)}
+.brand{color:#fff0d9!important;text-decoration:none!important}.brand strong{font-weight:900!important;letter-spacing:2px!important;color:#ffc68a!important;text-shadow:0 0 19px #dc873a99!important}.brand small{color:#d3a474!important}.brand-mark{background:linear-gradient(145deg,#f3bc7a,#925024)!important;border:1px solid #ffc98a!important;box-shadow:0 0 24px #e29b6480!important}
+main,.dashboard,.admin-page,.tasks-page,.withdraw-page,.page,.container{position:relative;z-index:1}main{max-width:1250px!important;margin-inline:auto!important;padding-inline:clamp(14px,3vw,30px)!important}
+h1,h2,h3,h4{color:#ffe0b8!important;letter-spacing:.15px}h1{font-size:clamp(28px,3.4vw,43px)!important;text-shadow:0 0 24px #d8903c38}p,small,label,li,td,th{color:inherit}main>p,.dash-heading p,.card-description{color:#adbacb!important}
+/* prominent layouts: reshape old boxes into modern dark panels */
+.dash-grid,.admin-grid,.tasks-grid,.admin-links,.dash-links{gap:18px!important}.dash-grid{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))!important}.admin-grid{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))!important}.dash-links,.admin-links{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))!important}
+.dash-card,.admin-card,.task-card,.withdraw-card,.dash-link,.admin-links a,.dash-message,.task-history,.withdraw-hero,.withdraw-summary,.withdraw-result,.withdraw-note,.atb-power-card,.card,.panel,.stat-card,.feature-card,.auth-card,.market-entry,#dashboardTaskProgress,#lastLoginCard,#nextTaskCountdown,main>section[style*="background"],main>div[style*="background"]{background:linear-gradient(145deg,#16283bf2,#0c1728f5)!important;color:#f5e9dc!important;border:1px solid #b87b475e!important;border-radius:19px!important;box-shadow:inset 0 1px #ffd6a011,0 15px 34px #0006,0 0 24px #d18a2310!important;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.dash-card:hover,.admin-card:hover,.dash-link:hover,.admin-links a:hover,.task-card:hover{transform:translateY(-4px)!important;border-color:#e8a767b3!important;box-shadow:0 18px 40px #0009,0 0 27px #d18a2330!important}
+.dash-card,.admin-card,.task-card{padding:clamp(20px,2.4vw,29px)!important}.account-balance-card{grid-column:1/-1!important;background:radial-gradient(ellipse at 50% 0%,#c58a2930,transparent 70%),linear-gradient(120deg,#15283d,#0c1726)!important;border:1px solid #e9a45fa3!important;padding:38px 22px!important}.account-balance-card small{color:#f5c18b!important}.account-balance-card h2{color:#ffca86!important;font-size:clamp(35px,5vw,55px)!important;text-shadow:0 0 28px #f3a84a5a}.dash-card h2,.admin-card strong,.task-card strong{color:#ffd09a!important}.dash-card small,.dash-card p,.account-balance-card p{color:#bac5d2!important}
+.dash-link,.admin-links a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:80px!important;text-align:center!important;font-weight:800!important;text-decoration:none!important;color:#f5d3aa!important;padding:17px!important;line-height:1.7}.admin-links a{justify-content:flex-start!important;text-align:right!important;font-size:15px!important}
+/* controls */
+.btn,.btn-primary,button[type="submit"],button.atb-password-toggle,.withdraw-submit,.task-button,input[type="submit"],#exportMyTasks,.admin-page button,.dashboard button{background:linear-gradient(125deg,#ad682e,#e4a15d 55%,#ffd39a)!important;color:#10141b!important;border:1px solid #f8c387!important;border-radius:11px!important;font-weight:800!important;box-shadow:0 5px 19px #c9823550!important;text-shadow:none!important;cursor:pointer}
+.btn-light{background:linear-gradient(125deg,#28374a,#3c3029)!important;color:#f8c48d!important;border-color:#a96d3f!important}.btn:disabled,button:disabled{opacity:.55!important;cursor:not-allowed!important}button:hover:not(:disabled),.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+input,textarea,select{background:#0a1626!important;color:#f7e6d2!important;border:1px solid #a8794d80!important;border-radius:10px!important}input:focus,textarea:focus,select:focus{outline:2px solid #e9a35b!important;outline-offset:1px!important}input::placeholder,textarea::placeholder{color:#9aa6b6!important}
+/* tables and notices */
+table{background:#101e2f!important;border-collapse:separate!important;border-spacing:0!important;border-radius:13px!important;overflow:hidden!important}th{background:#253344!important;color:#f6c58d!important}td{background:#101e2f!important;color:#e8e6e3!important}tr:nth-child(even) td{background:#17263a!important}td,th{border-color:#a66c3c40!important}a{color:#f4b979}a:hover{color:#ffdfae}footer{background:#091321!important;border-top:1px solid #c4894a50!important;color:#adb9c7!important}
+/* neutralize old blue inline backgrounds, specifically known dashboard and admin areas */
+.market-entry, a[href="/portfolio.html"],#dashboardTaskProgress,#lastLoginCard,#nextTaskCountdown,.admin-page section[style*="background"],.dashboard section[style*="background"]{background:linear-gradient(125deg,#182c40,#101a29)!important;color:#f5e8d7!important;border:1px solid #be85547c!important;border-radius:18px!important;box-shadow:0 14px 35px #0005!important}
+#dashboardTaskProgress h2,#lastLoginCard h3,.withdraw-card h2,.withdraw-card label,.withdraw-result strong,.withdraw-summary h3{color:#ffca91!important}#dashboardProgressBar{background:linear-gradient(90deg,#a15b28,#f6b56f)!important}
+.withdraw-hero{padding:clamp(25px,4vw,45px)!important}.withdraw-hero:after{color:#ffbd7511!important}.withdraw-result,.withdraw-note{color:#f2dcc6!important}.withdraw-card input{background:#0a1626!important}.withdraw-summary strong{color:#ffe0b8!important}
+/* existing svg icon palette, avoids replacing functional emoji or IDs */
+svg:not([data-no-theme]){color:#f6b66f!important}svg:not([data-no-theme]) [stroke]:not([stroke="none"]){stroke:#f6b66f!important}.nav-icon,.card-icon,.feature-icon,.stat-icon,[class*="-icon"]{color:#ffc383!important;text-shadow:0 0 12px #df914a77!important}
+@media(max-width:780px){.dash-grid,.admin-grid,.tasks-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}.dash-links,.admin-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}.withdraw-layout{grid-template-columns:1fr!important}}
+@media(max-width:480px){.dash-grid,.admin-grid,.tasks-grid,.dash-links,.admin-links{grid-template-columns:1fr!important}.topbar{flex-wrap:wrap!important}.admin-links a{min-height:64px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* A.T.B. Final Copper Color Fix */
+
+body:has(.atb-room),
+body:has(.dashboard),
+body:has(.admin-dashboard) {
+  --primary: #d99552 !important;
+  --primary-color: #d99552 !important;
+  --accent: #f5ad67 !important;
+  --blue: #d99552 !important;
+}
+
+/* Cards and progress */
+.progress-bar,
+.progress-fill,
+[class*="progress"] > div,
+[class*="achievement"],
+[class*="task-progress"] {
+  background: linear-gradient(135deg,#b76e32,#e9a45f,#ffcf91) !important;
+  border-color: #d99552 !important;
+}
+
+/* Buttons and icons */
+.btn-primary,
+button.primary,
+[class*="share"],
+[class*="font-size"],
+[class*="font-control"] {
+  background: linear-gradient(135deg,#b76e32,#e9a45f,#ffcf91) !important;
+  color: #101010 !important;
+  border-color: #ffc98a !important;
+}
+
+.btn-primary svg,
+[class*="share"] svg,
+[class*="font-control"] svg {
+  color: #101010 !important;
+  stroke: #101010 !important;
+}
+
+/* Admin overview */
+.admin-dashboard .card,
+.admin-dashboard .stat-card,
+[class*="overview"] {
+  border-color: rgba(217,149,82,.45) !important;
+}
+
+/* Logo and text accents */
+.brand,
+.logo,
+[class*="brand"] {
+  color: #ffc98a !important;
+}

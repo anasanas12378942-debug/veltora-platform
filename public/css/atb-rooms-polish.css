@@ -1,0 +1,43 @@
+/* A.T.B. room redesign polish: scoped to member/admin rooms; preserves dynamic IDs */
+body.atb-rebuilt{--ink:#edf5fa;--muted:#9eafc2;--copper:#f0a965;--mint:#65d8be;--violet:#b8a0ff;--line:rgba(244,183,115,.24);color:var(--ink)!important;background:radial-gradient(ellipse at 12% 8%,rgba(55,132,150,.19),transparent 40%),radial-gradient(ellipse at 92% 28%,rgba(224,130,67,.17),transparent 42%),#07111f!important;background-attachment:fixed!important;min-height:100vh}
+body.atb-rebuilt::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(119,168,187,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(119,168,187,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#0007,transparent 85%)}
+body.atb-rebuilt .atb-room-shell,body.atb-rebuilt .topbar,body.atb-rebuilt footer{position:relative;z-index:1}
+body.atb-rebuilt .atb-room-sidebar{background:linear-gradient(165deg,#111e30 0%,#0b1525 72%,#172233 100%)!important;border:1px solid var(--line)!important;box-shadow:0 24px 65px #0006,inset 0 1px #ffffff16!important;border-radius:23px!important}
+body.atb-rebuilt .atb-room-main{max-width:none!important;min-width:0}
+body.atb-rebuilt .atb-room-main>h1,body.atb-rebuilt .dash-heading h1{color:#fff4df!important;letter-spacing:.2px;text-shadow:0 0 28px #ed9f4b33}
+body.atb-rebuilt .atb-room-main>p,body.atb-rebuilt .dash-heading p{color:var(--muted)!important}
+body.atb-rebuilt .atb-room-navlink{border:1px solid transparent!important;background:transparent!important;color:#d5e3ee!important;border-radius:13px!important;transition:transform .25s,background .25s,border-color .25s!important}
+body.atb-rebuilt .atb-room-navlink:hover,body.atb-rebuilt .atb-room-navlink:focus-visible{background:linear-gradient(95deg,#d78b432b,#5dd0c119)!important;border-color:#e5a35e77!important;transform:translateX(-4px);color:#ffcf91!important}
+body.atb-rebuilt .dash-card,body.atb-rebuilt .admin-card,body.atb-rebuilt #dailyTaskSummary,body.atb-rebuilt #dashboardTaskProgress,body.atb-rebuilt #lastLoginCard,body.atb-rebuilt .atb-power-card{background:linear-gradient(155deg,#15253a,#0c182a 82%)!important;color:#edf4f9!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 14px 42px #0005,inset 0 1px #ffffff10!important;transition:transform .3s,box-shadow .3s,border-color .3s!important;overflow:hidden}
+body.atb-rebuilt .dash-card:hover,body.atb-rebuilt .admin-card:hover,body.atb-rebuilt .atb-power-card:hover{transform:translateY(-4px);border-color:#f2b66e99!important;box-shadow:0 20px 46px #0008,0 0 25px #d8953e20!important}
+body.atb-rebuilt .dash-card small,body.atb-rebuilt .dash-card p,body.atb-rebuilt .admin-card,body.atb-rebuilt #dailyTaskSummary p,body.atb-rebuilt #dashboardTaskProgress p{color:#b9cbd8!important}
+body.atb-rebuilt .dash-card h2,body.atb-rebuilt #dashboardTaskProgress h2,body.atb-rebuilt #lastLoginCard h3,body.atb-rebuilt #dailyTaskSummary h2{color:#f7d4a7!important}
+body.atb-rebuilt .admin-card strong{color:#75ddc6!important;text-shadow:0 0 18px #65d8be45;font-variant-numeric:tabular-nums;font-size:clamp(29px,3vw,42px)!important}
+body.atb-rebuilt .admin-card:nth-child(2) strong{color:#f1ae72!important;text-shadow:0 0 18px #f1ae7240}
+body.atb-rebuilt .admin-card:nth-child(3) strong{color:#c2b0ff!important;text-shadow:0 0 18px #c2b0ff40}
+body.atb-rebuilt .admin-card:nth-child(4) strong{color:#91caff!important;text-shadow:0 0 18px #91caff40}
+body.atb-rebuilt .account-balance-card{background:radial-gradient(circle at 85% 10%,#f0a96524,transparent 46%),linear-gradient(125deg,#16283b,#102132)!important;border-color:#f1ad6870!important}
+body.atb-rebuilt #accountBalance{color:#77e4c5!important;text-shadow:0 0 24px #77e4c542}
+body.atb-rebuilt #dailyTaskSummary{border-inline-start:4px solid #65d8be!important}
+body.atb-rebuilt #dashboardTaskProgress{border-inline-start:4px solid #f0a965!important}
+body.atb-rebuilt #lastLoginCard{border-inline-start:4px solid #b8a0ff!important}
+body.atb-rebuilt #dashboardProgressBar{background:linear-gradient(90deg,#46bba8,#f3b575)!important;box-shadow:0 0 18px #65d8be88}
+body.atb-rebuilt .dash-link,body.atb-rebuilt .admin-links a,body.atb-rebuilt .atb-room-entry{background:linear-gradient(145deg,#15253a,#101c2e)!important;color:#e9f1f7!important;border:1px solid #8bb6c332!important;border-radius:16px!important;transition:transform .25s,border-color .25s,box-shadow .25s!important}
+body.atb-rebuilt .dash-link:hover,body.atb-rebuilt .admin-links a:hover,body.atb-rebuilt .atb-room-entry:hover{transform:translateY(-3px);border-color:#f0a96599!important;box-shadow:0 0 25px #f0a96526!important}
+body.atb-rebuilt .btn-primary,body.atb-rebuilt a.btn-primary,body.atb-rebuilt button.btn-primary{background:linear-gradient(120deg,#b8793e,#efb06e)!important;color:#101923!important;border:1px solid #ffd29a!important;text-shadow:none!important;box-shadow:0 7px 20px #e49a5030!important}
+body.atb-rebuilt .btn-light,body.atb-rebuilt button:not(.btn-primary){border-color:#d5a66d66;color:#f1c18e}
+body.atb-rebuilt #shareInviteCode{background:linear-gradient(120deg,#217d6e,#55d0b1)!important;color:#081b1b!important;border-color:#83e9d1!important}
+body.atb-rebuilt #copyInviteCode,body.atb-rebuilt #copyInviteLink{background:#172b3d!important;color:#f1c18e!important;border:1px solid #d5a66d66!important}
+body.atb-rebuilt .atb-power-card{background:radial-gradient(circle at 85% 0%,#d9a25c2e,transparent 45%),linear-gradient(145deg,#17293c,#0c192b)!important}
+body.atb-rebuilt .atb-power-card [class*="badge"],body.atb-rebuilt .atb-power-card [class*="level"]{background:linear-gradient(110deg,#4d837e,#7a6ca5)!important;color:#f8f5ff!important}
+body.atb-rebuilt .atb-power-lights>*{background:#23394b!important;border-color:#bda37c66!important}
+body.atb-rebuilt .atb-power-lights>.active,body.atb-rebuilt .atb-power-lights>[class*="active"]{background:#f0a965!important;box-shadow:0 0 15px #f0a96580!important}
+body.atb-rebuilt .atb-brand-orbit{color:#f5b775!important;animation:atbHalo 12s linear infinite;text-shadow:0 0 18px #f0a96599}
+@keyframes atbHalo{to{transform:rotate(360deg)}}
+body.atb-rebuilt .admin-page>section[style*="background"],body.atb-rebuilt .admin-page>section[style*="eef5fc"]{background:linear-gradient(145deg,#14263a,#0c192a)!important;color:#e6f1f8!important;border:1px solid #d6a36b55;border-radius:20px!important}
+body.atb-rebuilt .admin-page a[style*="background"]{background:linear-gradient(115deg,#bd7d40,#efb16e)!important;color:#101923!important}
+body.atb-rebuilt footer{background:transparent!important;border-color:#f0a96522!important;color:#a9bbc9!important}
+body.atb-rebuilt footer a{color:#d6b18b!important}
+body.atb-rebuilt :focus-visible{outline:2px solid #f0a965!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.atb-rebuilt *,body.atb-rebuilt *::before,body.atb-rebuilt *::after{animation:none!important;transition:none!important}}
+@media(max-width:780px){body.atb-rebuilt .atb-room-sidebar{border-radius:16px!important}body.atb-rebuilt .dash-grid{grid-template-columns:1fr!important}body.atb-rebuilt .dash-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

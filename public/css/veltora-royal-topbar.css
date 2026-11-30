@@ -1,0 +1,188 @@
+
+body.vex > header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:15px;
+    min-height:86px;
+    padding:12px 25px;
+    background:linear-gradient(110deg,#181b23ed,#0b0d12f5);
+    backdrop-filter:blur(25px);
+    border-bottom:1px solid #e7c77f44;
+    box-shadow:0 12px 35px #0007;
+}
+
+.vrt-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.vrt-actions:last-child {
+    justify-content:flex-end;
+}
+
+.vrt-brand {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    direction:ltr;
+}
+
+.vrt-brand svg {
+    width:55px;
+    height:55px;
+    filter:drop-shadow(0 0 12px #d4af3766);
+    animation:vrtLogo 5s ease-in-out infinite;
+}
+
+.vrt-brand strong {
+    display:block;
+    font-size:clamp(17px,2.4vw,27px);
+    font-weight:900;
+    letter-spacing:5px;
+    background:linear-gradient(120deg,#a77b32,#fff2c6,#d4af37,#fff0b0);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.vrt-brand small {
+    display:block;
+    margin-top:5px;
+    color:#b6a78b;
+    font-size:9px;
+    letter-spacing:3px;
+    text-align:center;
+}
+
+body.vex > header .vrt-button {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:49px;
+    padding:12px 16px;
+    border-radius:15px;
+    background:linear-gradient(145deg,#282c35,#13161d);
+    border:1px solid #e7c77f44;
+    color:#f0d9a1;
+    box-shadow:0 6px 15px #0005,inset 0 1px 0 #ffffff12;
+    transition:transform .2s,box-shadow .2s;
+}
+
+.vrt-button svg {
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px currentColor);
+}
+
+body.vex > header .vrt-button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 0 22px #d4af3733;
+}
+
+body.vex > header #logout {
+    color:#ff9da7;
+    background:linear-gradient(145deg,#38232b,#19151c);
+    border-color:#ff929d44;
+}
+
+body.vex > header #logout:hover {
+    box-shadow:0 0 22px #ff929d33;
+}
+
+body.vex > header .veltora-notification-bell {
+    position:relative!important;
+    inset:auto!important;
+    width:49px!important;
+    height:49px!important;
+    padding:12px!important;
+    margin:0!important;
+    border-radius:15px!important;
+    font-size:0!important;
+    background:linear-gradient(145deg,#332b20,#17191e)!important;
+    border:1px solid #e7c77f66!important;
+    color:#ffe2a0!important;
+    overflow:visible!important;
+    box-shadow:0 0 20px #d4af3718!important;
+}
+
+.vrt-bell-icon {
+    width:25px;
+    height:25px;
+    fill:none;
+    stroke:#ffe2a0;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px #d4af3777);
+}
+
+body.vex > header .veltora-notification-bell > span {
+    font-size:11px!important;
+    background:linear-gradient(145deg,#ff647b,#b91d3d)!important;
+    color:#fff!important;
+    border:2px solid #15171c!important;
+    border-radius:20px!important;
+    min-width:20px;
+    min-height:20px;
+}
+
+body.vex #vexSidebar {
+    top:86px;
+}
+
+@keyframes vrtLogo {
+    0%,100% {
+        transform:translateY(0);
+        filter:drop-shadow(0 0 8px #d4af3744);
+    }
+    50% {
+        transform:translateY(-3px) rotateY(15deg);
+        filter:drop-shadow(0 0 18px #d4af3799);
+    }
+}
+
+@media(max-width:700px) {
+    body.vex > header {
+        padding:10px;
+        gap:7px;
+        min-height:76px;
+    }
+
+    .vrt-actions {gap:6px}
+    .vrt-brand {gap:5px}
+    .vrt-brand svg {width:34px;height:34px}
+    .vrt-brand strong {font-size:15px;letter-spacing:2px}
+    .vrt-brand small {font-size:6px;letter-spacing:1px}
+    .vrt-button span {display:none}
+
+    body.vex > header .vrt-button {
+        width:40px;
+        min-height:40px;
+        padding:9px;
+    }
+
+    body.vex > header .veltora-notification-bell {
+        width:40px!important;
+        height:40px!important;
+        padding:8px!important;
+    }
+
+    body.vex #vexSidebar {top:76px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .vrt-brand svg {animation:none!important}
+}

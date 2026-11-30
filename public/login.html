@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="images/veltora/logo.svg">
+<link rel="stylesheet" href="css/veltora-theme.css">
+<link rel="stylesheet" href="css/veltora-home.css">
+<link rel="stylesheet" href="css/veltora-architecture.css">
+<link rel="stylesheet" href="css/veltora-auth.css">
+<title>VELTORA</title>
+<link rel="stylesheet" href="/css/veltora-auth-luxury.css"><link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/css/veltora-legal-footer.css">
+</head>
+<body class="auth-page">
+
+<header class="auth-header">
+    <a class="brand" href="index.html">
+        <img src="images/veltora/logo.svg" alt="">
+        <span>VELTORA</span>
+    </a>
+
+    <div class="auth-header-actions">
+        <a href="index.html" data-i18n="home">Home</a>
+        <button type="button" id="languageButton"
+                class="language-button">العربية</button>
+    </div>
+</header>
+
+<main class="auth-container">
+<section class="auth-card">
+<img class="auth-logo" src="images/veltora/logo.svg" alt="VELTORA"><h1 data-i18n="welcome">Welcome Back</h1>
+<p class="auth-description" data-i18n="description">
+Sign in to access your account.
+</p>
+
+<form id="authForm">
+    <div class="auth-field">
+        <label for="contact" data-i18n="contact">
+            Phone Number or Email
+        </label>
+        <input id="contact" type="text"
+               autocomplete="username" required>
+    </div>
+
+    <div class="auth-field">
+        <label for="password" data-i18n="password">
+            Password
+        </label>
+        <input id="password" type="password"
+               autocomplete="current-password" required>
+    </div>
+
+    <button class="veltora-button auth-submit"
+            type="submit" data-i18n="login">Login</button>
+</form>
+
+<div class="auth-links">
+    <a href="forgot-password.html" data-i18n="forgotPassword">
+        Forgot your password?
+    </a>
+    <br>
+    <span data-i18n="noAccount">Don't have an account?</span>
+    <a href="register.html" data-i18n="register">
+        Create an Account
+    </a>
+</div><div class="auth-note" id="previewNote">
+Enter your account information.
+</div>
+</section>
+</main>
+<footer class="auth-footer">
+VELTORA &copy; 2026
+</footer>
+<script src="js/login-language.js"></script>
+<script src="js/veltora-auth-preview.js"></script>
+<script src="/js/veltora-auth-luxury.js"></script><script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+</body>
+</html>

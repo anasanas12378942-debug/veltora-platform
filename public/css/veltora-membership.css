@@ -1,0 +1,53 @@
+.join-panel {
+    margin:24px 0;
+    padding:22px;
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:20px;
+    background:linear-gradient(145deg,#191710,#101114);
+    text-align:start;
+}
+
+.join-panel[hidden] {
+    display:none !important;
+}
+
+.join-panel h2 {
+    color:#f5e5ad;
+}
+
+.join-amount {
+    color:#d4af37;
+    font-size:42px;
+    font-weight:800;
+    margin:20px 0;
+    text-align:center;
+}
+
+.join-detail {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #ffffff15;
+    color:#f5f1e8;
+}
+
+#joinStatus {
+    color:#e7ca7b;
+    line-height:1.7;
+}
+
+#joinNotice {
+    color:#aaa;
+    font-size:13px;
+    line-height:1.6;
+}
+
+#joinSubmit {
+    width:100%;
+    margin-top:12px;
+}
+
+#joinSubmit[hidden] {
+    display:none !important;
+}

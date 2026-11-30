@@ -1,0 +1,114 @@
+﻿.task-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+    margin:25px 0;
+}
+
+.task-card {
+    position:relative;
+    background:linear-gradient(145deg,#191B20,#101114);
+    border:1px solid #D4AF3740;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+}
+
+.task-symbol {
+    font-size:42px;
+    color:#F1D58A;
+    text-shadow:0 0 25px #D4AF3780;
+}
+
+.task-time {
+    color:#D4AF37;
+    font-size:25px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.task-status {
+    color:#B9B5AC;
+    font-size:13px;
+    margin:15px 0;
+}
+
+.task-card button {
+    width:100%;
+}
+
+.task-card button:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.task-progress {
+    height:12px;
+    border-radius:20px;
+    background:#08090B;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.task-progress-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#B88645,#F1D58A);
+    box-shadow:0 0 15px #D4AF37;
+    transition:width .5s ease;
+}
+
+.countdown {
+    font-size:clamp(28px,5vw,48px);
+    font-weight:bold;
+    color:#F1D58A;
+    letter-spacing:4px;
+    direction:ltr;
+    margin:20px 0;
+}
+
+.weekly-panel {
+    padding:35px;
+    border:1px solid #D4AF3760;
+    border-radius:22px;
+    background:radial-gradient(
+        ellipse at top right,
+        #30271A,
+        #101114 65%
+    );
+}
+
+.weekly-panel h2 {
+    color:#F1D58A;
+}
+
+.admin-table-wrap {
+    overflow-x:auto;
+}
+
+.admin-table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding:16px;
+    border-bottom:1px solid #D4AF3725;
+    text-align:start;
+}
+
+.admin-table th {
+    color:#F1D58A;
+}
+
+@media(max-width:750px) {
+    .task-grid {
+        grid-template-columns:1fr;
+    }
+
+    .weekly-panel {
+        padding:20px;
+    }
+}
