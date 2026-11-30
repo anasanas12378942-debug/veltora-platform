@@ -102,12 +102,6 @@ router.get("/status",requireMember,async(req,res) => {
 
 function validateUploadRequest(req,res,next) {
 
-    if (require("../config/runtime").production) {
-        return res.status(403).json({
-            success:false,
-            message:"Identity uploads are unavailable during the public preview."
-        });
-    }
 
     if (
         req.get("origin") !== require("../config/runtime").origin ||
