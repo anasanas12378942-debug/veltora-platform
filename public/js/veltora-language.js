@@ -32,7 +32,7 @@
         "Verified project information will appear here when available.": "ستظهر هنا معلومات المشاريع الموثقة عند توفرها.",
         "Coming Soon": "قريبا",
         "Building Value. Shaping Tomorrow.": "نبني القيمة ونصنع المستقبل.",
-        "Real financial services are currently unavailable.": "الخدمات المالية الحقيقية غير متاحة حالياً.",
+        "Financial services are in test mode.": "الخدمات المالية في المرحلة التجريبية.",
         "Illustrative architectural photography.": "صور معمارية توضيحية."
     };
 
