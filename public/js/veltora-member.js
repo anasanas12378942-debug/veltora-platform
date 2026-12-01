@@ -161,3 +161,54 @@
     }
 })();
 
+
+
+;(() => {
+    if(!location.pathname.endsWith("/dashboard.html")) return;
+
+    async function loadMemberName(){
+        try{
+            const response = await fetch("/api/auth/me",{
+                cache:"no-store",
+                credentials:"same-origin"
+            });
+
+            if(!response.ok) return;
+
+            const data = await response.json();
+            const name = data.user?.full_name;
+
+            if(!name) return;
+
+            const banner = document.querySelector(".member-banner");
+
+            if(!banner) return;
+
+            const title = document.createElement("h2");
+
+            title.id = "memberPersonalWelcome";
+            title.style.color = "#D4AF37";
+            title.style.fontSize = "26px";
+            title.style.marginTop = "12px";
+
+            function render(){
+                title.textContent =
+                    (document.documentElement.lang === "ar"
+                    ? "\u0645\u0631\u062d\u0628\u0627\u064b\u060c "
+                    : "Welcome, ") + name;
+            }
+
+            banner.appendChild(title);
+
+            new MutationObserver(render).observe(
+                document.documentElement,
+                {attributes:true,attributeFilter:["lang"]}
+            );
+
+            render();
+
+        }catch(error){}
+    }
+
+    loadMemberName();
+})();

@@ -10,7 +10,8 @@
 
     const dictionary={
         withdrawalNote:["This is the only balance available for withdrawal, subject to the platform's terms.","هذا هو الرصيد الوحيد المتاح للسحب وفقاً لشروط المنصة."],
-        total:["Total Balance","الرصيد الإجمالي"],
+        total:["My Balance","رصيدي"],
+balanceDetails:["Withdrawal details","تفاصيل السحب"],
         available:["Available Balance","الرصيد المتاح"],
         reserved:["Reserved Balance","الرصيد المحجوز"],
         operations:["Financial Operations","العمليات المالية"],

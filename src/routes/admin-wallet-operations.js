@@ -3,6 +3,66 @@ const { z } = require("zod");
 
 module.exports = function(router) {
 
+
+    router.get("/finance/requests/:requestId/barcode",async(req,res)=>{
+        res.set("Cache-Control","private, no-store");
+        res.set("X-Content-Type-Options","nosniff");
+        res.set("Cross-Origin-Resource-Policy","same-origin");
+
+        try {
+            const requestId = z.string().uuid()
+                .parse(req.params.requestId);
+
+            const result = await adminPool.query(
+                "SELECT * FROM finance.admin_withdrawal_barcode($1,$2)",
+                [req.admin.id,requestId]
+            );
+
+            const image = result.rows[0];
+
+            if(!image){
+                return res.sendStatus(404);
+            }
+
+            res.set("Content-Type",image.mime_type);
+            res.send(image.image_bytes);
+
+        } catch(error){
+            res.sendStatus(403);
+        }
+    });
+
+
+    router.post("/finance/requests/withdrawal/complete",async(req,res)=>{
+        res.set("Cache-Control","no-store");
+
+        if(req.get("origin") !== require("../config/runtime").origin ||
+           !req.is("application/json")){
+            return res.sendStatus(403);
+        }
+
+        try{
+            const data = z.object({
+                requestId:z.string().uuid(),
+                confirmed:z.literal(true)
+            }).strict().parse(req.body);
+
+            const result = await adminPool.query(
+                "SELECT finance.admin_complete_withdrawal($1,$2) AS id",
+                [req.admin.id,data.requestId]
+            );
+
+            res.json({
+                success:true,
+                journalId:result.rows[0].id,
+                realPayment:false
+            });
+
+        }catch(error){
+            res.status(409).json({success:false});
+        }
+    });
+
     router.post("/finance/requests/review", async(req,res) => {
         try {
             res.set("Cache-Control","no-store");

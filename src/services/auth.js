@@ -52,7 +52,7 @@ async function passwordJob(callback) {
     }
 }
 
-async function register(contact,password,invitationCode=null) {
+async function register(contact,password,invitationCode=null,fullName) {
     const normalized = normalizeContact(contact);
 
     if (!validatePassword(password)) {
@@ -64,14 +64,15 @@ async function register(contact,password,invitationCode=null) {
     );
 
     const result = await pool.query(`
-        SELECT community.register_with_invitation(
-            $1,$2,$3,$4
+        SELECT identity.register_named_member(
+            $1,$2,$3,$4,$5
         ) AS id
     `,[
         normalized.email,
         normalized.phone,
         passwordHash,
-        invitationCode
+        invitationCode,
+        fullName
     ]);
 
     return {
@@ -120,8 +121,14 @@ async function login(contact,password) {
 
 async function getMember(userId) {
     const result = await pool.query(`
-        SELECT *
-        FROM identity.get_member_context($1)
+        SELECT m.*,
+        CASE
+            WHEN m.role='member'
+             AND m.status IN ('pending','approved','active')
+            THEN identity.member_full_name(m.id)
+            ELSE NULL
+        END AS full_name
+     FROM identity.get_member_context($1) m
     `,[userId]);
 
     return result.rows[0] || null;

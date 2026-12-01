@@ -3,6 +3,16 @@
     const base = "/api/admin/management";
 
     async function post(url,data) {
+    if(url==="/identity/review" &&
+       data.decision==="approved"){
+
+        if(!confirm("هل راجعت الهوية وأكدت تسجيل دفعة الاشتراك التجريبية بقيمة 500 دولار؟")){
+            return;
+        }
+
+        data.paymentConfirmed=true;
+    }
+
 
         const response = await fetch(base+url,{
             method:"POST",
@@ -114,6 +124,17 @@
             member.document_submitted
         ) {
             cell.append(button("مراجعة الهوية",()=>review(member)));
+        }
+
+
+        if (
+            member.status === "approved" &&
+            member.identity_status === "approved"
+        ) {
+            const info = document.createElement("span");
+            info.textContent = "بانتظار اعتماد الاشتراك";
+            cell.append(info);
+            return;
         }
 
         const transitions = {

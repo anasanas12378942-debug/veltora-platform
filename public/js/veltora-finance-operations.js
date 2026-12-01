@@ -122,17 +122,119 @@
             );
 
             line(card,money(item.amount_cents));
+
+            if(admin && type==="withdrawal"){
+                line(card,"مبلغ السحب: "+money(item.amount_cents));
+                line(card,"عمولة السحب: "+money(item.fee_cents));
+
+                const net = document.createElement("h3");
+                net.textContent =
+                    "صافي المبلغ: "+money(item.net_cents);
+
+                net.style.color = "#22c55e";
+                net.style.fontWeight = "bold";
+
+                card.appendChild(net);
+
+                line(card,item.has_barcode
+                    ? "باركود شام كاش مرفق"
+                    : "الباركود غير مرفق"
+                );
+            }
+
             line(card,"Status / الحالة: "+item.status);
             line(card,String(item.created_at || ""));
 
             if(admin) {
-                line(card,"Member: "+String(item.member_id || ""));
+                line(card,"اسم العضو: "+String(item.full_name || "اسم غير مسجل"));
+            }
+
+
+            if(admin && type==="withdrawal" &&
+               ["pending","approved"].includes(item.status)){
+
+                button(card,"عرض باركود شام كاش",async()=>{
+
+                    const response = await fetch(
+                        base+"/requests/"+encodeURIComponent(id)+"/barcode",
+                        {
+                            credentials:"same-origin",
+                            cache:"no-store"
+                        }
+                    );
+
+                    if(!response.ok){
+                        throw new Error("تعذر تحميل الباركود");
+                    }
+
+                    const blob = await response.blob();
+
+                    if(!["image/jpeg","image/png","image/webp"]
+                        .includes(blob.type)){
+                        throw new Error("Invalid image");
+                    }
+
+                    const url = URL.createObjectURL(blob);
+
+                    const dialog = document.createElement("dialog");
+
+                    dialog.style.width = "90%";
+                    dialog.style.maxWidth = "600px";
+                    dialog.style.borderRadius = "20px";
+                    dialog.style.padding = "20px";
+                    dialog.style.textAlign = "center";
+
+                    const title = document.createElement("h3");
+                    title.textContent = "باركود شام كاش";
+
+                    const image = document.createElement("img");
+                    image.src = url;
+                    image.style.width = "100%";
+                    image.style.maxHeight = "65vh";
+                    image.style.objectFit = "contain";
+
+                    const close = document.createElement("button");
+                    close.textContent = "إغلاق";
+                    close.type = "button";
+                    close.onclick = ()=>dialog.close();
+
+                    dialog.append(title,image,close);
+
+                    dialog.addEventListener("close",()=>{
+                        URL.revokeObjectURL(url);
+                        dialog.remove();
+                    },{once:true});
+
+                    document.body.appendChild(dialog);
+                    dialog.showModal();
+                });
+            }
+
+
+            if(admin && type==="withdrawal" &&
+               item.has_barcode &&
+               ["pending","approved"].includes(item.status)){
+
+                button(card,"تأكيد تسوية السحب",async()=>{
+
+                    if(!confirm(
+                        "تأكيد التسوية الاختبارية بقيمة "+
+                        money(item.net_cents)+"؟"
+                    )) return;
+
+                    await api("/requests/withdrawal/complete",{
+                        requestId:id,
+                        confirmed:true
+                    });
+
+                    await refresh();
+                });
             }
 
             if(item.status === "pending") {
 
                 if(admin) {
-                    for(const decision of ["approved","rejected"]) {
+                    for(const decision of (type==="withdrawal" ? ["rejected"] : ["approved","rejected"])) {
 
                         button(card,
                             decision === "approved"
@@ -178,7 +280,7 @@
                 }
             }
 
-            if(admin && item.status === "approved") {
+            if(admin && type!=="withdrawal" && item.status === "approved") {
                 button(card,"تنفيذ التسوية الاختبارية",async() => {
 
                     const reference = prompt(
@@ -243,9 +345,41 @@
         const type = form.querySelector("[name=type]");
         const estimate = root.querySelector("[data-estimate]");
 
+        const barcodeBox = document.createElement("div");
+        barcodeBox.style.margin = "16px 0";
+        barcodeBox.hidden = true;
+
+        const barcodeLabel = document.createElement("label");
+        barcodeLabel.textContent =
+            "Sham Cash QR / باركود شام كاش";
+
+        const barcode = document.createElement("input");
+
+        barcode.type = "file";
+        barcode.id = "shamCashBarcode";
+        barcode.name = "barcode";
+        barcode.accept = "image/jpeg,image/png,image/webp";
+        barcode.style.display = "block";
+        barcode.style.width = "100%";
+        barcode.style.marginTop = "10px";
+
+        const hint = document.createElement("small");
+        hint.textContent =
+            "أرفق صورة باركود حسابك على شام كاش - 2 MB";
+
+        barcodeLabel.appendChild(barcode);
+        barcodeBox.append(barcodeLabel,hint);
+        form.prepend(barcodeBox);
+
+
         function updateEstimate() {
 
             const withdrawal = type.value === "withdrawal";
+
+            barcodeBox.hidden = !withdrawal;
+            barcode.required = withdrawal;
+            barcode.disabled = !withdrawal;
+
 
             amount.min = withdrawal ? "50" : "1";
             amount.max = withdrawal ? "500" : "1000000";
@@ -279,6 +413,7 @@
 
         amount.addEventListener("input",updateEstimate);
         type.addEventListener("change",updateEstimate);
+        updateEstimate();
 
         form.addEventListener("submit",event => {
             event.preventDefault();
@@ -318,7 +453,35 @@
                     throw new Error("Amount outside permitted range");
                 }
 
-                const key = type.value+":"+value;
+                let key = type.value+":"+value;
+                let image = null;
+
+                if(type.value==="withdrawal"){
+                    image = barcode.files[0];
+
+                    if(!image){
+                        throw new Error(
+                            "يرجى إرفاق باركود شام كاش"
+                        );
+                    }
+
+                    if(image.size>2097152 ||
+                       !["image/jpeg","image/png","image/webp"]
+                         .includes(image.type)){
+                        throw new Error(
+                            "صورة غير صالحة أو أكبر من 2 MB"
+                        );
+                    }
+
+                    const hash = await crypto.subtle.digest(
+                        "SHA-256",await image.arrayBuffer()
+                    );
+
+                    key += ":" + Array.from(new Uint8Array(hash))
+                        .map(n=>n.toString(16).padStart(2,"0"))
+                        .join("");
+                }
+
 
                 if(!pendingOperation || pendingOperation.key !== key) {
                     pendingOperation = {
@@ -327,11 +490,35 @@
                     };
                 }
 
-                await api("/requests/create",{
-                    type:type.value,
-                    amountCents:value.toString(),
-                    operationId:pendingOperation.id
-                });
+                if(image){
+                    const body = new FormData();
+
+                    body.append("barcode",image);
+                    body.append("amountCents",value.toString());
+                    body.append("operationId",pendingOperation.id);
+
+                    const response = await fetch(
+                        base+"/requests/withdrawal",
+                        {
+                            method:"POST",
+                            credentials:"same-origin",
+                            cache:"no-store",
+                            body
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if(!response.ok || !result.success){
+                        throw new Error("تعذر إرسال طلب السحب");
+                    }
+                } else {
+                    await api("/requests/create",{
+                        type:type.value,
+                        amountCents:value.toString(),
+                        operationId:pendingOperation.id
+                    });
+                }
 
                 pendingOperation = null;
                 form.reset();

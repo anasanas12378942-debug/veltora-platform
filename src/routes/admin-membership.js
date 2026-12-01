@@ -18,7 +18,7 @@ module.exports=function(router){
         try {
 
             const result=await adminPool.query(
-                "SELECT * FROM membership.admin_join_requests($1,$2)",
+                "SELECT r.*, identity.admin_member_full_name($1,r.member_id) AS full_name FROM membership.admin_join_requests($1,$2) r",
                 [req.admin.id,offset]
             );
 

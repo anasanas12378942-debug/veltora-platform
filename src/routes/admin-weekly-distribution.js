@@ -29,6 +29,116 @@ module.exports = function(router) {
         }
     });
 
+
+
+    router.get("/finance/weekly-distribution/task-history",
+        async(req,res)=>{
+        try{
+            const r = await adminPool.query(
+                "SELECT finance.admin_task_distribution_history($1) AS history",
+                [req.admin.id]
+            );
+
+            res.json({
+                success:true,
+                history:r.rows[0].history
+            });
+
+        }catch(error){
+            res.status(503).json({success:false});
+        }
+    });
+
+    router.post("/finance/weekly-distribution/task-approve",
+        async(req,res)=>{
+        try{
+
+            const data = z.object({
+                friday:z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
+
+                pointValueCents:z.string()
+                    .regex(/^(0|[1-9][0-9]{0,8})$/),
+
+                budgetCents:z.string()
+                    .regex(/^(0|[1-9][0-9]{0,14})$/),
+
+                reference:z.string()
+                    .trim().min(3).max(500),
+
+                expectedPoints:z.string()
+                    .regex(/^(0|[1-9][0-9]{0,14})$/),
+
+                confirmed:z.literal(true)
+
+            }).strict().parse(req.body);
+
+            const r = await adminPool.query(
+                "SELECT finance.admin_approve_task_distribution($1,$2,$3,$4,$5,$6) AS id",
+                [
+                    req.admin.id,
+                    data.friday,
+                    data.pointValueCents,
+                    data.budgetCents,
+                    data.reference,
+                    data.expectedPoints
+                ]
+            );
+
+            res.json({
+                success:true,
+                id:r.rows[0].id,
+                realPayment:false
+            });
+
+        }catch(error){
+
+            const allowed = [
+                "WEEK ALREADY DISTRIBUTED",
+                "BUDGET EXCEEDS VERIFIED PROFIT",
+                "DISTRIBUTION EXCEEDS BUDGET",
+                "PREVIEW CHANGED",
+                "NO COMPLETED TASKS",
+                "PENDING FINANCIAL RECORDS",
+                "OVERLAPPING DISTRIBUTION"
+            ];
+
+            res.status(409).json({
+                success:false,
+                code:allowed.includes(error.message)
+                    ? error.message
+                    : "DISTRIBUTION_FAILED"
+            });
+        }
+    });
+
+    router.post("/finance/weekly-distribution/task-preview",
+        async(req,res)=>{
+        try{
+
+            const data = z.object({
+                friday:z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
+                pointValueCents:z.string().regex(/^(0|[1-9][0-9]{0,8})$/)
+            }).strict().parse(req.body);
+
+            const result = await adminPool.query(
+                "SELECT finance.admin_named_task_preview($1,$2,$3) AS preview",
+                [
+                    req.admin.id,
+                    data.friday,
+                    data.pointValueCents
+                ]
+            );
+
+            res.json({
+                success:true,
+                preview:result.rows[0].preview
+            });
+
+        }catch(error){
+            res.status(409).json({success:false});
+        }
+    });
+
     router.post("/finance/weekly-distribution/prepare", async(req,res) => {
         try {
             const data = z.object({

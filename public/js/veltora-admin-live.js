@@ -103,7 +103,7 @@
             renderRows(
                 "members",
                 members.members.map(member => [
-                    member.email || member.phone,
+                    member.full_name || "اسم غير مسجل",
                     translate(member.status),
                     translate(member.identity_status),
                     member.document_submitted ? "مرفقة" : "غير مرفقة",

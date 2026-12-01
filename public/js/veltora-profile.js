@@ -15,7 +15,7 @@
         status:["Account status","حالة الحساب"],
         role:["Membership type","نوع العضوية"],
         identity:["Identity status","حالة الهوية"],
-        contact:["Contact","بيانات التواصل"],
+        contact:["Full Name","الاسم الكامل"],
         refresh:["Refresh","تحديث البيانات"],
         logout:["Sign out","تسجيل الخروج"]
     };
@@ -55,7 +55,7 @@
         $("vpAccountStatus").textContent=label(user.status);
         $("vpRole").textContent=label(user.role);
         $("vpIdentity").textContent=label(user.identity_status);
-        $("vpContact").textContent=user.email||user.phone||"—";
+        $("vpContact").textContent=user.full_name||"--";
     }
 
     async function refresh(){

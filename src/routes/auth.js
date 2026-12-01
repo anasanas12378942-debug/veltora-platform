@@ -43,6 +43,9 @@ const loginSchema = z.object({
 }).strict();
 
 const registerSchema = loginSchema.extend({
+    fullName:z.string().trim().min(2).max(100)
+        .regex(/\p{L}/u)
+        .refine(v=>!/[\u0000-\u001f\u007f]/.test(v)),
     acceptTerms:z.literal(true),
     acceptPrivacy:z.literal(true),
     confirmPassword:z.string().min(12).max(144),
@@ -61,7 +64,7 @@ router.post("/register",registerLimiter,async(req,res) => {
         }
 
         const result = await auth.register(
-            input.contact,input.password,input.invitationCode
+            input.contact,input.password,input.invitationCode,input.fullName
         );
 
         return res.status(201).json({

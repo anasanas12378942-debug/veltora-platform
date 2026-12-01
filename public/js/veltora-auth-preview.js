@@ -109,8 +109,25 @@
                 password:password.value
             };
 
+
+            const identityFile = isRegister
+                ? document.getElementById("identityDocument")?.files[0]
+                : null;
+
+            if (isRegister && (
+                !identityFile ||
+                identityFile.size > 2 * 1024 * 1024 ||
+                !["image/jpeg","image/png","image/webp"].includes(identityFile.type)
+            )) {
+                show("registrationFailed");
+                return;
+            }
+
             if (isRegister) {
-                payload.confirmPassword = confirm.value;
+                payload.fullName =
+                document.getElementById("fullName").value.trim();
+
+            payload.confirmPassword = confirm.value;
                 payload.acceptTerms =
                     document.getElementById("acceptTerms")?.checked === true;
                 payload.acceptPrivacy =
@@ -208,9 +225,42 @@
                 return;
             }
 
+
             if (isRegister) {
+
+                const loginResponse = await fetch("/api/auth/login",{
+                    method:"POST",
+                    credentials:"same-origin",
+                    headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify({
+                        contact:payload.contact,
+                        password:payload.password
+                    })
+                });
+
+                if(!loginResponse.ok){
+                    location.assign("/login.html");
+                    return;
+                }
+
+                const documentData = new FormData();
+                documentData.append("document",identityFile);
+
+                const uploadResponse = await fetch("/api/identity/upload",{
+                    method:"POST",
+                    credentials:"same-origin",
+                    body:documentData
+                });
+
+                if (!uploadResponse.ok) {
+                    location.assign("/identity.html");
+                    return;
+                }
+
+
                 form.reset();
-                show("registered"); setTimeout(()=>location.assign("/login.html"),1200);
+
+                location.assign("/identity.html");
                 return;
             }
 

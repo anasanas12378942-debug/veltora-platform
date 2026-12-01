@@ -55,6 +55,24 @@ router.use(async(req,res,next)=>{
     }
 });
 
+
+router.get("/weekly-points",async(req,res)=>{
+    try{
+        const r = await pool.query(
+            "SELECT tasks.member_weekly_points($1) AS points",
+            [req.member.id]
+        );
+
+        res.json({
+            success:true,
+            points:r.rows[0].points
+        });
+
+    }catch(error){
+        res.status(503).json({success:false});
+    }
+});
+
 router.get("/status",async(req,res)=>{
 
     try {

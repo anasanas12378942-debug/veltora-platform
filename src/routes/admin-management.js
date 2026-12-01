@@ -94,7 +94,7 @@ router.get("/members",async(req,res) => {
     try {
 
         const result = await adminPool.query(
-            "SELECT * FROM identity.admin_list_members($1,100,$2)",
+            "SELECT m.*, identity.admin_member_full_name($1,m.id) AS full_name FROM identity.admin_list_members($1,100,$2) m",
             [req.admin.id,offset]
         );
 

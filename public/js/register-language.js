@@ -1,6 +1,7 @@
 ﻿(() => {
   const translations = {
     en: {
+      fullName: "Full Name",
       home: "Home",
       title: "Create a New Account",
       description: "Enter your details to create your VELTORA account.",
@@ -26,6 +27,7 @@
     },
 
     ar: {
+      fullName: "الاسم الكامل",
       home: "الرئيسية",
       title: "إنشاء حساب جديد",
       description: "أدخل بياناتك لإنشاء حسابك في منصة VELTORA",

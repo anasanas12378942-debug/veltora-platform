@@ -67,7 +67,8 @@ module.exports = function(router) {
         const parsed = z.object({
             memberId:uuid,
             documentId:uuid,
-            decision:z.enum(["approved","rejected"])
+            decision:z.enum(["approved","rejected"]),
+            paymentConfirmed:z.boolean().optional()
         }).strict().safeParse(req.body);
 
         if (!parsed.success) {
@@ -78,8 +79,17 @@ module.exports = function(router) {
 
         try {
 
+
+            if(data.decision==="approved" &&
+               data.paymentConfirmed!==true){
+                return res.status(400).json({
+                    success:false,
+                    code:"PAYMENT_CONFIRMATION_REQUIRED"
+                });
+            }
+
             const result=await adminPool.query(
-                "SELECT identity.admin_review_identity($1,$2,$3,$4) AS changed",
+                "SELECT membership.admin_review_registration($1,$2,$3,$4) AS changed",
                 [
                     req.admin.id,
                     data.memberId,

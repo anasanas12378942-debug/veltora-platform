@@ -71,12 +71,23 @@
 </section>
 <div class="wallet-grid">
 
-<article class="wallet-card">
-<span data-w="total">Total Balance</span>
-<strong id="walletTotal">—</strong>
-</article>
 
-<article class="wallet-card">
+<article class="wallet-card" style="grid-column:1/-1;text-align:center;padding:35px">
+
+    <span data-w="total">My Balance</span>
+
+    <strong id="walletTotal"
+        style="display:block;font-size:42px;color:#D4AF37">
+        --
+    </strong>
+
+    <details style="margin-top:20px">
+        <summary style="cursor:pointer" data-w="balanceDetails">
+            Withdrawal details
+        </summary>
+
+        <div style="padding:12px">
+
 <span data-w="available">Available Balance</span>
 <strong id="walletAvailable">—</strong>
 <p id="walletWithdrawalNote"
@@ -85,12 +96,23 @@
    hidden>
 This is the only balance available for withdrawal, subject to the platform's terms.
 </p>
-</article>
 
-<article class="wallet-card">
+        </div>
+
+        <div style="padding:12px">
+
 <span data-w="reserved">Reserved Balance</span>
 <strong id="walletReserved">—</strong>
+
+        </div>
+    </details>
+
 </article>
+
+
+
+
+
 
 </div>
 

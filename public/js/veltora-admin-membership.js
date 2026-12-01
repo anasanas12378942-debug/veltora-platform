@@ -45,30 +45,14 @@
 
         if(busy)return;
 
-        let reference="";
 
-        if(decision==="approved"){
+        const reference = decision === "approved"
+            ? "TEST-" + crypto.randomUUID()
+            : "";
 
-            reference=prompt(
-                "أدخل مرجع دفعة اختبارية يبدأ بـ TEST-",
-                "TEST-"
-            );
-
-            if(!reference)return;
-
-            if(!reference.startsWith("TEST-")){
-                alert("المرجع التجريبي غير صالح");
-                return;
-            }
-        }
-
-        const note=prompt(
-            "أدخل ملاحظة المراجعة",
-            decision==="approved"?
-                "مراجعة اشتراك تجريبي":"رفض الطلب"
-        );
-
-        if(!note||note.trim().length<3)return;
+        const note = decision === "approved"
+            ? "Administrative approval"
+            : "Administrative rejection";
 
         if(!confirm("تأكيد قرار المراجعة؟"))return;
 
@@ -140,7 +124,7 @@
                 const row=body.insertRow();
 
                 const values=[
-                    item.email||item.phone||"—",
+                    item.full_name || "اسم غير مسجل",
                     money(item.amount_cents),
                     money(item.fee_cents),
                     money(item.net_cents),

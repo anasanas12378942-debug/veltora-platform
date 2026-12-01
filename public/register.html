@@ -84,7 +84,20 @@ Enter your details to create your VELTORA account.
     </div>
 
     <div class="auth-field">
-        <label for="contact" id="contactLabel">Phone Number</label>
+        <label for="fullName" data-i18n="fullName">
+                Full Name
+            </label>
+            <input id="fullName"
+                   name="fullName"
+                   type="text"
+                   minlength="2"
+                   maxlength="100"
+                   autocomplete="name"
+                   required>
+            </div>
+
+            <div class="auth-field">
+            <label for="contact" id="contactLabel">Phone Number</label>
         <input id="contact" type="text" required>
     </div>
 
@@ -121,6 +134,22 @@ Enter your details to create your VELTORA account.
            dir="ltr">
 
 </div>
+
+<div class="auth-field">
+    <label for="identityDocument" data-i18n="identity">
+        Identity Document
+    </label>
+
+    <input id="identityDocument"
+           type="file"
+           accept="image/jpeg,image/png,image/webp"
+           required>
+
+    <small data-i18n="identityHelp">
+        JPG / PNG / WEBP - 2 MB
+    </small>
+</div>
+
 <div class="vlt-consent">
     <label class="vlt-consent-row">
         <input type="checkbox" id="acceptTerms" required>
