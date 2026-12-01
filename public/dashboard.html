@@ -14,6 +14,15 @@
 <link rel="stylesheet" href="/css/veltora-communications.css">
 <link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
 <link rel="stylesheet" href="/css/veltora-legal-footer.css">
+<link rel="stylesheet" href="/css/veltora-syrian-market.css">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="VELTORA">
+<link rel="apple-touch-icon" href="/images/veltora/app/icon-180.png">
+
 </head>
 <body class="member-body">
 
@@ -96,13 +105,61 @@
     </div>
 </section>
 
-<section class="member-card member-section">
-    <h2 data-t="marketCenter">Market Intelligence</h2>
-    <canvas id="memberChart" class="member-chart"></canvas>
-    <p class="member-notice" data-t="simulation">
-        Market simulation only. Not live prices.
-    </p>
+
+<section class="member-card vfx-panel" data-syrian-market>
+    <div class="vfx-heading">
+        <div>
+            <small>VELTORA EXCHANGE</small>
+            <h2 data-fx="title"></h2>
+            <span>USD / SYP</span>
+        </div>
+        <div class="vfx-dollar">$</div>
+    </div>
+
+    <div class="vfx-grid">
+        <article class="vfx-card">
+            <h3 data-fx="market"></h3>
+            <div class="vfx-rates">
+                <div>
+                    <span data-fx="buy"></span>
+                    <strong data-rate="market.buy">—</strong>
+                    <small data-old="market.buy"></small>
+                </div>
+                <div>
+                    <span data-fx="sell"></span>
+                    <strong data-rate="market.sell">—</strong>
+                    <small data-old="market.sell"></small>
+                </div>
+            </div>
+            <p data-time="market"></p>
+        </article>
+
+        <article class="vfx-card">
+            <h3 data-fx="official"></h3>
+            <div class="vfx-rates">
+                <div>
+                    <span data-fx="buy"></span>
+                    <strong data-rate="official.buy">—</strong>
+                    <small data-old="official.buy"></small>
+                </div>
+                <div>
+                    <span data-fx="sell"></span>
+                    <strong data-rate="official.sell">—</strong>
+                    <small data-old="official.sell"></small>
+                </div>
+            </div>
+            <p data-time="official"></p>
+        </article>
+    </div>
+
+    <div class="vfx-footer">
+        <span data-fx-status role="status"></span>
+        <button type="button" data-fx-refresh data-fx="refresh"></button>
+    </div>
+
+    <p class="vfx-source" data-fx="source"></p>
 </section>
+
 
 <section class="member-section">
     <h2 data-t="projects">Real Estate Projects</h2>
@@ -125,7 +182,7 @@
 </section>
 
 <div class="member-notice" data-t="demoNotice">
-Real financial transactions are currently unavailable.
+Test account - non-cash balances.
 </div>
 <section class="vpwr-panel" id="veltoraPowerPanel">
 
@@ -332,6 +389,7 @@ Real financial transactions are currently unavailable.
 
 <script src="/js/veltora-ai.js"></script>
 <script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+<script src="/js/veltora-syrian-market.js"></script>
 </body>
 </html>
 

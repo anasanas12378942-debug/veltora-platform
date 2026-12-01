@@ -11,6 +11,15 @@
 <link rel="stylesheet" href="css/veltora-member.css">
 <link rel="stylesheet" href="css/veltora-operations.css"><link rel="stylesheet" href="css/veltora-signals.css"><link rel="stylesheet" href="/css/veltora-royal-global.css"><meta name="google" content="notranslate">
 <link rel="stylesheet" href="/css/veltora-legal-footer.css">
+<link rel="stylesheet" href="/css/veltora-syrian-market.css">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="VELTORA">
+<link rel="apple-touch-icon" href="/images/veltora/app/icon-180.png">
+
 </head>
 <body class="member-body">
 
@@ -69,98 +78,65 @@
 <main class="member-main"><section class="member-banner">
     <h1 data-t="markets">Markets</h1>
 </section>
-<section class="signal-panel">
 
-<div class="signal-heading">
-    <h2 data-s="center">VELTORA Market Intelligence</h2>
-    <span class="simulation-badge" data-s="demo">SIMULATION</span>
-</div>
+<section class="member-card vfx-panel" data-syrian-market>
+    <div class="vfx-heading">
+        <div>
+            <small>VELTORA EXCHANGE</small>
+            <h2 data-fx="title"></h2>
+            <span>USD / SYP</span>
+        </div>
+        <div class="vfx-dollar">$</div>
+    </div>
 
-<div class="signal-controls">
+    <div class="vfx-grid">
+        <article class="vfx-card">
+            <h3 data-fx="market"></h3>
+            <div class="vfx-rates">
+                <div>
+                    <span data-fx="buy"></span>
+                    <strong data-rate="market.buy">—</strong>
+                    <small data-old="market.buy"></small>
+                </div>
+                <div>
+                    <span data-fx="sell"></span>
+                    <strong data-rate="market.sell">—</strong>
+                    <small data-old="market.sell"></small>
+                </div>
+            </div>
+            <p data-time="market"></p>
+        </article>
 
-<select id="signalAsset" aria-label="Asset">
-<option value="XAUUSD">GOLD / USD</option>
-<option value="XAGUSD">SILVER / USD</option>
-<option value="BTCUSD">BITCOIN / USD</option>
-<option value="ETHUSD">ETHEREUM / USD</option>
-<option value="EURUSD">EUR / USD</option>
-<option value="GBPUSD">GBP / USD</option>
-<option value="USOIL">OIL / USD</option>
-</select>
+        <article class="vfx-card">
+            <h3 data-fx="official"></h3>
+            <div class="vfx-rates">
+                <div>
+                    <span data-fx="buy"></span>
+                    <strong data-rate="official.buy">—</strong>
+                    <small data-old="official.buy"></small>
+                </div>
+                <div>
+                    <span data-fx="sell"></span>
+                    <strong data-rate="official.sell">—</strong>
+                    <small data-old="official.sell"></small>
+                </div>
+            </div>
+            <p data-time="official"></p>
+        </article>
+    </div>
 
-<select id="signalTimeframe" aria-label="Timeframe">
-<option value="M15">15 MIN</option>
-<option value="H1" selected>1 HOUR</option>
-<option value="H4">4 HOURS</option>
-<option value="D1">1 DAY</option>
-</select>
+    <div class="vfx-footer">
+        <span data-fx-status role="status"></span>
+        <button type="button" data-fx-refresh data-fx="refresh"></button>
+    </div>
 
-<button id="signalRefresh" data-s="refresh">Refresh</button>
-
-</div>
-
-<div class="signal-summary">
-<article>
-<span data-s="price">Simulated price</span>
-<strong id="signalPrice">—</strong>
-</article>
-
-<article>
-<span data-s="direction">Technical direction</span>
-<strong id="signalDirection">—</strong>
-</article>
-
-<article>
-<span data-s="score">Indicator agreement</span>
-<strong id="signalScore">—</strong>
-</article>
-</div>
-
-<div class="signal-meter">
-<div id="signalMeter"></div>
-</div>
-
-<canvas id="signalChart"></canvas>
-
-<p id="signalStatus" role="status"></p>
-
-<p data-s="notice">
-Synthetic market data. Indicator scores are not success probabilities.
-</p>
-
-</section>
-
-<section class="signal-panel">
-<h2 data-s="indicators">Technical Indicators</h2>
-<div id="signalIndicators" class="indicator-grid"></div>
-</section>
-
-<section class="signal-panel">
-<h2 data-s="reasons">Analysis Explanation</h2>
-<div id="signalReasons"></div>
-</section>
-
-<section class="signal-panel">
-<h2 data-s="history">Signal History</h2>
-<div class="signal-table">
-<table>
-<thead>
-<tr>
-<th data-s="direction">Direction</th>
-<th data-s="price">Price</th>
-<th data-s="score">Agreement</th>
-<th data-s="date">Date</th>
-</tr>
-</thead>
-<tbody id="signalHistory"></tbody>
-</table>
-</div>
+    <p class="vfx-source" data-fx="source"></p>
 </section>
 
 <div class="member-notice" data-t="demoNotice"></div></main>
 </div>
 <script src="js/veltora-member.js"></script>
-<script src="js/veltora-signals.js"></script><link rel="stylesheet" href="/css/veltora-ai.css">
+<link rel="stylesheet" href="/css/veltora-ai.css">
 
 <div id="veltoraAI">
     <section id="vaiPanel" hidden aria-label="VELTORA AI">
@@ -190,6 +166,7 @@ Synthetic market data. Indicator scores are not success probabilities.
 
 <script src="/js/veltora-ai.js"></script>
 <script src="/js/veltora-royal-global.js"></script><script src="/js/veltora-legal-footer.js"></script>
+<script src="/js/veltora-syrian-market.js"></script>
 </body>
 </html>
 

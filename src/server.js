@@ -83,6 +83,7 @@ app.use("/api/admin/auth", require("./routes/admin-auth"));
 app.use("/api/admin/management", require("./routes/admin-management"));
 app.use("/api/identity", require("./routes/identity"));
 app.use("/api/tasks", require("./routes/tasks"));
+app.use("/api/syrian-market", require("./routes/syrian-market"));
 app.use("/api/market", require("./routes/market"));
 app.use("/api/wallet", require("./routes/wallet"));
 app.use("/api/notifications", require("./routes/notifications"));

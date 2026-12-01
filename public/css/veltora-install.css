@@ -1,0 +1,47 @@
+
+#veltoraInstall {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    left: 18px;
+    z-index: 1000;
+    max-width: calc(100vw - 36px);
+    font-family: inherit;
+}
+
+#veltoraInstallButton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px 10px 10px;
+    background: linear-gradient(135deg,#211b0d,#090909);
+    color: #efd18a;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #0008;
+}
+
+#veltoraInstallButton img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+#veltoraInstall p {
+    max-width: 290px;
+    padding: 15px;
+    background: #101010;
+    color: #efd18a;
+    border: 1px solid #d4af3766;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (display-mode: standalone) {
+    #veltoraInstall {
+        display: none;
+    }
+}

@@ -44,7 +44,7 @@
         assistant:["VELTORA Digital Assistant","مساعد VELTORA الرقمي"],
         assistantNote:["Your personal VELTORA assistant.","مساعدك الشخصي في منصة VELTORA."],
         simulation:["Market simulation only. Not live prices.","محاكاة للأسواق فقط وليست أسعارا مباشرة."],
-        demoNotice:["Real financial transactions are currently unavailable.","العمليات المالية الحقيقية غير متاحة حالياً."]
+        demoNotice:["Test account - non-cash balances.","حساب تجريبي - الأرصدة غير نقدية."]
     };
 
     let language = "en";
