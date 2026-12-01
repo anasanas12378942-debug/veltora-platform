@@ -212,3 +212,21 @@
 
     loadMemberName();
 })();
+
+(() => {
+    const el = document.getElementById("investmentSlogan");
+    if (!el) return;
+
+    function update() {
+        el.textContent = document.documentElement.lang === "ar"
+            ? "الاستثمار العقاري والتمويل الإسلامي"
+            : "Real Estate & Islamic Finance";
+    }
+
+    update();
+
+    new MutationObserver(update).observe(
+        document.documentElement,
+        {attributes:true,attributeFilter:["lang"]}
+    );
+})();
