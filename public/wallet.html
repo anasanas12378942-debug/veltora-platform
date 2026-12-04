@@ -90,6 +90,13 @@
         --
     </strong>
 
+    <div class="wallet-buttons" style="justify-content:center">
+        <button id="withdrawalShortcut" type="button" aria-controls="veltoraFinanceOperations" style="display:inline-flex;align-items:center;gap:10px">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 7v9m-4-4 4 4 4-4"/></svg>
+            <span data-w="withdrawalRequest" style="color:inherit">Request withdrawal</span>
+        </button>
+    </div>
+    <p id="withdrawalAgeStatus" role="status" style="color:#e4c675;font-size:13px;line-height:1.7" data-w="withdrawalAgeLoading">Checking withdrawal eligibility…</p>
     <details style="margin-top:20px">
         <summary style="cursor:pointer" data-w="balanceDetails">
             Withdrawal details

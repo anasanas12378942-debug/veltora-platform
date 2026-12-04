@@ -17,13 +17,34 @@
     let pendingWithdrawal = false;
     let withdrawableCents = 0n;
     let walletLoaded = false;
+    let agePolicy = null;
+    let syncForm = () => {};
+
+    const ageStatus = root.ownerDocument.getElementById("withdrawalAgeStatus");
+    const arabic = () => document.documentElement.lang === "ar";
+    function ageMessage() {
+        if(!agePolicy || typeof agePolicy.withdrawalAgeEligible !== "boolean") {
+            return arabic() ? "تعذر التحقق من أهلية السحب أو ما زال التحقق جارياً." : "Checking withdrawal eligibility or temporarily unavailable.";
+        }
+        if(agePolicy.withdrawalAgeEligible) {
+            return arabic() ? "اكتملت مدة التسجيل (25 يوماً). يخضع الطلب للرصيد والشروط الأخرى." : "25-day registration period completed. Balance and other conditions still apply.";
+        }
+        const date = new Date(agePolicy.withdrawalAvailableAt);
+        const when = Number.isNaN(date.getTime()) ? "" : date.toLocaleString(arabic()?"ar-SY":"en-GB",{timeZone:"Asia/Damascus"});
+        return arabic() ? "يمكن تقديم طلب السحب بعد 25 يوماً من التسجيل. الموعد: " + when : "Withdrawal requests open 25 days after registration: " + when;
+    }
+    function showAge() { if(ageStatus) ageStatus.textContent = ageMessage(); }
+
 
     async function refreshWithdrawalBalance() {
         if(admin) return;
 
         walletLoaded = false;
 
-        const data = await api("/overview");
+        agePolicy = null;
+        const [data, eligibility] = await Promise.all([api("/overview"),api("/financial-policy")]);
+        agePolicy = eligibility.policy;
+        showAge();
 
         const available = BigInt(data.balance.available_cents);
 
@@ -337,6 +358,7 @@
             root.querySelectorAll("button").forEach(
                 b => b.disabled = false
             );
+            syncForm();
         }
     }
 
@@ -372,6 +394,18 @@
         form.prepend(barcodeBox);
 
 
+        const shortcut = document.getElementById("withdrawalShortcut");
+        const submit = form.querySelector('[type="submit"]');
+        function openWithdrawal() {
+            type.value = "withdrawal";
+            updateEstimate();
+            root.scrollIntoView({block:"start",behavior:"smooth"});
+            amount.focus({preventScroll:true});
+        }
+        if(shortcut) shortcut.addEventListener("click",openWithdrawal);
+        if(location.hash === "#veltoraFinanceOperations") type.value="withdrawal";
+        new MutationObserver(()=>{showAge();updateEstimate();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+        syncForm = () => {showAge();updateEstimate();};
         function updateEstimate() {
 
             const withdrawal = type.value === "withdrawal";
@@ -384,6 +418,12 @@
             amount.min = withdrawal ? "50" : "1";
             amount.max = withdrawal ? "500" : "1000000";
 
+            const ageBlocked = withdrawal && agePolicy?.withdrawalAgeEligible !== true;
+            if(submit) submit.disabled = busy || ageBlocked;
+            if(ageBlocked) {
+                estimate.textContent = ageMessage();
+                return;
+            }
             if(withdrawal && pendingWithdrawal) {
                 estimate.textContent =
                     "An unresolved withdrawal request already exists. / لديك طلب سحب قيد المعالجة.";
@@ -431,6 +471,9 @@
 
                     await refreshWithdrawalBalance();
 
+                    if(agePolicy?.withdrawalAgeEligible !== true) {
+                        throw new Error(ageMessage());
+                    }
                     if(!walletLoaded) {
                         throw new Error("Balance unavailable. / تعذر تحميل الرصيد.");
                     }

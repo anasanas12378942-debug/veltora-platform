@@ -9,6 +9,7 @@
     const ar=()=>document.documentElement.lang==="ar";
 
     const dictionary={
+        withdrawalRequest:["Request withdrawal","طلب سحب"],
         withdrawalNote:["This is the only balance available for withdrawal, subject to the platform's terms.","هذا هو الرصيد الوحيد المتاح للسحب وفقاً لشروط المنصة."],
         total:["My Balance","رصيدي"],
 balanceDetails:["Withdrawal details","تفاصيل السحب"],
