@@ -11,7 +11,7 @@
 
     const dictionary={
         center:["VELTORA Market Intelligence","مركز التحليل الفني"],
-        demo:["SIMULATION","محاكاة السوق"],
+        demo:["MARKET PREVIEW","معاينة السوق"],
         refresh:["Refresh","تحديث التحليل"],
         price:["Simulated price","السعر التوضيحي"],
         direction:["Technical direction","الاتجاه الفني"],
@@ -22,7 +22,7 @@
         date:["Date","التاريخ"],
         notice:[
             "Synthetic market data. Indicator scores are not success probabilities.",
-            "البيانات السعرية محاكاة السوق. درجة توافق المؤشرات ليست احتمال نجاح الصفقة."
+            "البيانات السعرية توضيحية وليست أسعارا مباشرة. درجة توافق المؤشرات ليست احتمال نجاح الصفقة."
         ]
     };
 
@@ -266,7 +266,7 @@
             render();
 
             id("signalStatus").textContent=
-                ar()?"تم تحديث تحليل المحاكاة":"Market analysis updated";
+                ar()?"تم تحديث تحليل السوق التوضيحي":"Market analysis updated";
 
         }catch{
 

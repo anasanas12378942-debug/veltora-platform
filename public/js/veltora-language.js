@@ -16,8 +16,8 @@
         "Discover VELTORA": "اكتشف VELTORA",
         "GLOBAL MARKET EXPERIENCE": "تجربة الأسواق العالمية",
         "Market Intelligence": "مركز الأسواق المالية",
-        "MARKET SIMULATION": "محاكاة الأسواق",
-        "Illustrative market data for demonstration. Not live prices or actual trading activity.": "بيانات سوق توضيحية للمحاكاة وليست أسعارا مباشرة أو عمليات تداول فعلية.",
+        "MARKET OVERVIEW": "نظرة عامة على الأسواق",
+        "Illustrative market data for demonstration. Not live prices or actual trading activity.": "بيانات سوق توضيحية، وليست أسعارا مباشرة أو عمليات تداول فعلية.",
         "THE VELTORA VISION": "رؤية VELTORA",
         "Designed for the Future": "مصممة للمستقبل",
         "Real Estate": "العقارات",
@@ -32,7 +32,7 @@
         "Verified project information will appear here when available.": "ستظهر هنا معلومات المشاريع الموثقة عند توفرها.",
         "Coming Soon": "قريبا",
         "Building Value. Shaping Tomorrow.": "نبني القيمة ونصنع المستقبل.",
-        "Financial services are in test mode.": "الخدمات المالية في المرحلة التجريبية.",
+        "Financial services are in test mode.": "لا تتوفر مدفوعات نقدية فعلية حاليا.",
         "Illustrative architectural photography.": "صور معمارية توضيحية."
     };
 

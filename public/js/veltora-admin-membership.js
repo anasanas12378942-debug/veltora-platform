@@ -140,7 +140,7 @@
 
                 if(item.status==="pending"){
 
-                    action(cell,"موافقة تجريبية",item,"approved");
+                    action(cell,"اعتماد غير نقدي",item,"approved");
                     action(cell,"رفض",item,"rejected");
 
                 }else{

@@ -43,8 +43,8 @@
         profileNote:["Manage your account information.","إدارة معلومات حسابك."],
         assistant:["VELTORA Digital Assistant","مساعد VELTORA الرقمي"],
         assistantNote:["Your personal VELTORA assistant.","مساعدك الشخصي في منصة VELTORA."],
-        simulation:["Market simulation only. Not live prices.","محاكاة للأسواق فقط وليست أسعارا مباشرة."],
-        demoNotice:["Test account - non-cash balances.","حساب تجريبي - الأرصدة غير نقدية."]
+        simulation:["Illustrative market data. Not live prices.","بيانات سوق توضيحية وليست أسعارا مباشرة."],
+        demoNotice:["Balances are non-cash and not redeemable for money.","الأرصدة غير نقدية ولا يمكن صرفها كأموال فعلية."]
     };
 
     let language = "en";
