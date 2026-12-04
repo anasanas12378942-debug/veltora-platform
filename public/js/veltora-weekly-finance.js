@@ -107,6 +107,20 @@
     rate.required = true;
     rate.placeholder = "قيمة النقطة بالدولار";
 
+    const budget = element("input");
+    budget.type = "number";
+    budget.min = "0";
+    budget.step = "0.01";
+    budget.required = true;
+    budget.placeholder = "ميزانية الأرباح الموثقة بالدولار";
+
+    const reference = element("input");
+    reference.type = "text";
+    reference.required = true;
+    reference.minLength = 3;
+    reference.maxLength = 500;
+    reference.placeholder = "مرجع سجل الأرباح الموثقة";
+
     const previewButton = element("button","معاينة التوزيع");
     previewButton.type = "submit";
 
@@ -128,6 +142,10 @@
         date,
         element("label","قيمة النقطة بالدولار"),
         rate,
+        element("label","ميزانية التوزيع من الأرباح الموثقة بالدولار"),
+        budget,
+        element("label","مرجع سجل الأرباح"),
+        reference,
         previewButton,
         approveButton,
         previewBox
@@ -142,6 +160,8 @@
 
     date.addEventListener("input",invalidate);
     rate.addEventListener("input",invalidate);
+    budget.addEventListener("input",invalidate);
+    reference.addEventListener("input",invalidate);
 
     async function refresh(){
         const data = await api("/task-history");
@@ -176,6 +196,8 @@
         previewButton.disabled = true;
         approveButton.disabled = true;
         rate.disabled = true;
+        budget.disabled = true;
+        reference.disabled = true;
         date.disabled = true;
         status.textContent = "جاري التنفيذ...";
 
@@ -188,10 +210,12 @@
             busy = false;
             previewButton.disabled = false;
             rate.disabled = false;
+            budget.disabled = false;
+            reference.disabled = false;
             date.disabled = false;
 
             approveButton.disabled =
-                !current || BigInt(current.totalPoints)<=0n;
+                !current || BigInt(current.totalPoints)<=0n || BigInt(current.totalDistributionCents)>BigInt(current.budgetCents);
         }
     }
 
@@ -203,6 +227,11 @@
 
             const selectedDate = date.value;
             const selectedRate = cents(rate.value);
+            const selectedBudget = cents(budget.value);
+            const selectedReference = reference.value.trim();
+            if (selectedReference.length < 3 || selectedReference.length > 500) {
+                throw new Error("أدخل مرجع سجل الأرباح الموثقة");
+            }
 
             const data = await api("/task-preview",{
                 friday:selectedDate,
@@ -213,7 +242,9 @@
 
             current = {
                 ...p,
-                friday:selectedDate
+                friday:selectedDate,
+                budgetCents:selectedBudget,
+                reference:selectedReference
             };
 
             previewBox.hidden = false;
@@ -223,7 +254,11 @@
                 element("p","من "+p.periodStart+" إلى "+p.periodEnd),
                 element("p","قيمة النقطة: "+money(p.pointValueCents)),
                 element("p","مجموع النقاط: "+p.totalPoints),
-                element("h3","إجمالي التوزيع: "+money(p.totalDistributionCents))
+                element("h3","إجمالي التوزيع: "+money(p.totalDistributionCents)),
+                element("p","ميزانية التوزيع: "+money(selectedBudget)),
+                element("p", BigInt(p.totalDistributionCents)>BigInt(selectedBudget)
+                    ? "التوزيع يتجاوز الميزانية المدخلة؛ خفّض قيمة النقطة."
+                    : "المبلغ المتبقي من الميزانية: "+money(BigInt(selectedBudget)-BigInt(p.totalDistributionCents)))
             );
 
             for(const member of p.members){
@@ -243,6 +278,7 @@
 
     approveButton.onclick = ()=>run(async()=>{
         if(!current) return;
+        if(BigInt(current.totalDistributionCents)>BigInt(current.budgetCents)) throw new Error("المبلغ يتجاوز الميزانية");
 
         if(!confirm(
             "تأكيد إضافة "+money(current.totalDistributionCents)+
@@ -252,14 +288,16 @@
         await api("/task-approve",{
             friday:current.friday,
             pointValueCents:current.pointValueCents,
-            budgetCents:current.totalDistributionCents,
+            budgetCents:current.budgetCents,
             expectedPoints:current.totalPoints,
-            reference:"TASK-WEEK-"+current.friday,
+            reference:current.reference,
             confirmed:true
         });
 
         invalidate();
         rate.value = "";
+        budget.value = "";
+        reference.value = "";
 
         await refresh();
     });

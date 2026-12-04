@@ -1,17 +1,8 @@
-﻿(() => {
+(() => {
 
     const base = "/api/admin/management";
 
     async function post(url,data) {
-    if(url==="/identity/review" &&
-       data.decision==="approved"){
-
-        if(!confirm("هل راجعت الهوية وأكدت تسجيل دفعة الاشتراك التجريبية بقيمة 500 دولار؟")){
-            return;
-        }
-
-        data.paymentConfirmed=true;
-    }
 
 
         const response = await fetch(base+url,{
@@ -76,7 +67,7 @@
             "background:#15171c;color:white;border:1px solid #d4af37;max-width:90vw;border-radius:15px;padding:20px";
 
         const title = document.createElement("h2");
-        title.textContent = "مراجعة وثيقة الهوية التجريبية";
+        title.textContent = "مراجعة وثيقة الهوية";
 
         const image = document.createElement("img");
 

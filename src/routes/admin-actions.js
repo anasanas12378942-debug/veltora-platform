@@ -80,13 +80,6 @@ module.exports = function(router) {
         try {
 
 
-            if(data.decision==="approved" &&
-               data.paymentConfirmed!==true){
-                return res.status(400).json({
-                    success:false,
-                    code:"PAYMENT_CONFIRMATION_REQUIRED"
-                });
-            }
 
             const result=await adminPool.query(
                 "SELECT membership.admin_review_registration($1,$2,$3,$4) AS changed",

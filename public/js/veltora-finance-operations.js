@@ -27,8 +27,8 @@
 
         const available = BigInt(data.balance.available_cents);
 
-        withdrawableCents = available > 65000n
-            ? available - 65000n
+        withdrawableCents = available > 50000n
+            ? available - 50000n
             : 0n;
 
         walletLoaded = true;
